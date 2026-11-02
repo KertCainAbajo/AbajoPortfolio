@@ -21,21 +21,22 @@ export function initInteractions() {
     targets().forEach((el) => observer.observe(el))
   }
 
-  // Spotlight position, at most once per frame
+  // Spotlight position, at most once per frame. The card is measured in the pointer event (start of a frame,
+  // where reading layout is free) and written in the frame callback, so the two never force an extra restyle.
   let pending = null
   let queued = false
   const applySpot = () => {
     queued = false
     if (!pending) return
     const { card, x, y } = pending
-    const box = card.getBoundingClientRect()
-    card.style.setProperty('--mx', `${Math.round(x - box.left)}px`)
-    card.style.setProperty('--my', `${Math.round(y - box.top)}px`)
+    card.style.setProperty('--mx', `${x}px`)
+    card.style.setProperty('--my', `${y}px`)
   }
   const onPointer = (event) => {
     const card = event.target.closest?.('.card')
     if (!card) return
-    pending = { card, x: event.clientX, y: event.clientY }
+    const box = card.getBoundingClientRect()
+    pending = { card, x: Math.round(event.clientX - box.left), y: Math.round(event.clientY - box.top) }
     if (!queued) { queued = true; requestAnimationFrame(applySpot) }
   }
   window.addEventListener('pointermove', onPointer, { passive: true })

@@ -1,4 +1,4 @@
-import { docTop, onLayoutChange } from './layoutCache'
+import { docTop, getScrollY, onLayoutChange } from './layoutCache'
 
 // Motion layer: custom cursor, magnetic buttons, 3D tilt, depth parallax, stat counters,
 // scroll progress and the velocity-driven statement band. Everything is skipped for reduced motion.
@@ -98,7 +98,7 @@ export function initEffects() {
   function scrollPass() {
     scrollQueued = false
     const vh = window.innerHeight
-    const y = window.scrollY
+    const y = getScrollY()
     if (bar) bar.style.transform = `scaleX(${geo.max > 0 ? Math.min(1, y / geo.max) : 0})`
     if (!reduced) scrubs.forEach((el, i) => {
       const top = geo.scrubs[i] - y
@@ -144,7 +144,7 @@ export function initEffects() {
   // Statement band: constant drift, faster and skewed with scroll velocity
   const track = document.querySelector('.statement-track')
   let bandX = 0
-  let lastY = window.scrollY
+  let lastY = getScrollY()
   let velocity = 0
   let half = track ? track.scrollWidth / 2 : 0
   const measureBand = () => { if (track) half = track.scrollWidth / 2 }
@@ -207,7 +207,7 @@ export function initEffects() {
       }
     }
     if (track && half && bandVisible) {
-      const y = window.scrollY
+      const y = getScrollY()
       velocity += ((y - lastY) - velocity) * 0.12
       lastY = y
       bandX -= 0.7 + Math.min(Math.abs(velocity), 60) * 0.35

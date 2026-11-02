@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { scrollToSection } from '../lib/smoothScroll.js'
-import { docTop, onLayoutChange } from '../lib/layoutCache.js'
+import { docTop, getScrollY, onLayoutChange } from '../lib/layoutCache.js'
 import { Menu, X, ChevronsLeft, ChevronsRight, Github, Mail, MapPin, House, UserRound, Layers3, Zap, Award, FolderKanban, Lightbulb, Cpu, Activity, Send } from 'lucide-react'
 
 const groups = [
@@ -19,6 +19,7 @@ export default function Sidebar() {
     try { return window.localStorage.getItem('sidebar-compact') === '1' } catch { return false }
   })
   const navRef = useRef(null)
+  const progressRef = useRef(null)
   const [indicator, setIndicator] = useState({ top: 0, height: 0 })
   const activeId = links.some(([id]) => id === active) ? active : links[0][0]
 
@@ -36,13 +37,16 @@ export default function Sidebar() {
       if (frame) return
       frame = window.requestAnimationFrame(() => {
         frame = 0
-        const marker = window.scrollY + window.innerHeight * 0.38
+        const marker = getScrollY() + window.innerHeight * 0.38
         let current = sections[0]
         for (const section of sections) if (section.top <= marker) current = section
         if (!current) return
         setActive((previous) => previous === current.id ? previous : current.id)
-        // How far through the active section the reader is (fills the bar inside the active pill)
-        if (navRef.current) navRef.current.style.setProperty('--progress', String(Math.min(1, Math.max(0, (marker - current.top) / current.height))))
+        // How far through the active section the reader is (fills the bar inside the active pill).
+        // Written on the bar itself, not the nav, so only the bar restyles each frame.
+        const bar = progressRef.current
+        const value = Math.min(1, Math.max(0, (marker - current.top) / current.height)).toFixed(3)
+        if (bar && bar.dataset.p !== value) { bar.dataset.p = value; bar.style.setProperty('--progress', value) }
       })
     }
     const stopMeasuring = onLayoutChange(() => {
@@ -93,7 +97,7 @@ export default function Sidebar() {
         </a>
 
         <nav aria-label="Main navigation" className="side-nav" ref={navRef}>
-          <span className="side-rail" aria-hidden="true"><span className="side-indicator" style={{ transform: `translateY(${indicator.top}px)`, height: indicator.height }}><i className="side-progress" /></span></span>
+          <span className="side-rail" aria-hidden="true"><span className="side-indicator" style={{ transform: `translateY(${indicator.top}px)`, height: indicator.height }}><i className="side-progress" ref={progressRef} /></span></span>
           {groups.map((group) => (
             <div className="side-group" key={group.label}>
               <span className="side-group-label">{group.label}</span>
