@@ -4,6 +4,7 @@ import CrochetDemo, { CrochetUrl } from './CrochetDemo.jsx'
 import GymDemo from './GymDemo.jsx'
 import MechanicDemo, { MechanicUrl } from './MechanicDemo.jsx'
 import RefluxDemo, { RefluxUrl } from './RefluxDemo.jsx'
+import MatakoDemo from './MatakoDemo.jsx'
 import PosDemo from './PosDemo.jsx'
 import ItsoDemo, { ItsoUrl } from './ItsoDemo.jsx'
 import ProjectModal from './ProjectModal.jsx'
@@ -74,8 +75,12 @@ function Device({ project }) {
     return (
       <div className="device phone">
         <span className="phone-notch" />
-        <div className="device-screen"><div className="app-bar"><b>{project.title}</b><i /></div><MockScreen variant={project.mock} /></div>
-        <span className="ui-cursor" />
+        {project.demo === 'matako' ? <MatakoDemo /> : (
+          <>
+            <div className="device-screen"><div className="app-bar"><b>{project.title}</b><i /></div><MockScreen variant={project.mock} /></div>
+            <span className="ui-cursor" />
+          </>
+        )}
       </div>
     )
   }

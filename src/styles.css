@@ -2660,3 +2660,54 @@ html:not([data-theme="dark"]) .preloader { --pre-bg: #fafafa; --pre-fg: #0a0a0a;
 .rdemo .md-ripple { border-color: #14b8a6 }
 .rdemo .cd-step:before { background: #0f766e }
 .rdemo .md-steps { background: rgb(4 26 22 / .82) }
+
+/* MataKo "how to use" video (phone): 8 real app screens on a 24s loop, a touch marker tapping
+   each screen's real button, and a step caption. Generated timings: 3s per screen. */
+.phone .device-screen.mkdemo { --T: 24s; position: relative; display: block; background: #f6f4ef }
+.mk-scene { position: absolute; inset: 0; opacity: 0; will-change: opacity }
+.mk-scene img { display: block; width: 100%; height: 100%; object-fit: fill }
+.mkdemo .mk-scene, .mkdemo .mk-caption i { animation-duration: var(--T); animation-timing-function: linear; animation-iteration-count: infinite }
+.mk-track { position: absolute; inset: 0; z-index: 4; pointer-events: none; will-change: transform; animation: mk-move var(--T) cubic-bezier(.45, 0, .25, 1) infinite }
+.mk-touch { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+  background: rgb(255 255 255 / .55); border: 2px solid rgb(17 24 39 / .55); box-shadow: 0 4px 12px rgb(0 0 0 / .25); animation: mk-press var(--T) linear infinite }
+.mk-touch i { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #f97316; opacity: 0; animation: mk-ripple var(--T) linear infinite }
+.mk-caption { position: absolute; z-index: 5; left: 10px; right: 10px; top: 30px; height: 24px; pointer-events: none }
+.mk-caption i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; opacity: 0;
+  background: rgb(15 23 42 / .82); color: #fff; font: 600 9.5px var(--body); font-style: normal; white-space: nowrap; box-shadow: 0 6px 14px -6px rgb(0 0 0 / .5) }
+.mk-caption b { padding: 2px 6px; border-radius: 999px; background: #f97316; font: 700 8.5px var(--mono) }
+
+.mkdemo .mk-on0 { animation-name: mk-on0 }
+@keyframes mk-on0 { 0%, 11.7% { opacity: 1 } 12.5%, 99.2% { opacity: 0 } 100% { opacity: 1 } }
+.mkdemo .mk-on1 { animation-name: mk-on1 }
+@keyframes mk-on1 { 0%, 11.7% { opacity: 0 } 12.5%, 24.2% { opacity: 1 } 25%, 100% { opacity: 0 } }
+.mkdemo .mk-on2 { animation-name: mk-on2 }
+@keyframes mk-on2 { 0%, 24.2% { opacity: 0 } 25%, 36.7% { opacity: 1 } 37.5%, 100% { opacity: 0 } }
+.mkdemo .mk-on3 { animation-name: mk-on3 }
+@keyframes mk-on3 { 0%, 36.7% { opacity: 0 } 37.5%, 49.2% { opacity: 1 } 50%, 100% { opacity: 0 } }
+.mkdemo .mk-on4 { animation-name: mk-on4 }
+@keyframes mk-on4 { 0%, 49.2% { opacity: 0 } 50%, 61.7% { opacity: 1 } 62.5%, 100% { opacity: 0 } }
+.mkdemo .mk-on5 { animation-name: mk-on5 }
+@keyframes mk-on5 { 0%, 61.7% { opacity: 0 } 62.5%, 74.2% { opacity: 1 } 75%, 100% { opacity: 0 } }
+.mkdemo .mk-on6 { animation-name: mk-on6 }
+@keyframes mk-on6 { 0%, 74.2% { opacity: 0 } 75%, 86.7% { opacity: 1 } 87.5%, 100% { opacity: 0 } }
+.mkdemo .mk-on7 { animation-name: mk-on7 }
+@keyframes mk-on7 { 0%, 86.7% { opacity: 0 } 87.5%, 99.2% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes mk-move {
+  0% { transform: translate(50%, 60%) }
+  5.5%, 10.5% { transform: translate(50%, 92.8%) }
+  18%, 23% { transform: translate(50%, 67%) }
+  30.5%, 35.5% { transform: translate(50%, 81%) }
+  43%, 48% { transform: translate(48%, 33.5%) }
+  55.5%, 60.5% { transform: translate(72%, 95%) }
+  68%, 73% { transform: translate(50%, 55.8%) }
+  80.5%, 85.5% { transform: translate(89%, 96.8%) }
+  93%, 98% { transform: translate(84%, 41%) }
+  100% { transform: translate(50%, 60%) }
+}
+@keyframes mk-press { 0%, 100% { transform: scale(1) } 7.7%, 9.3% { transform: scale(1) } 8.5% { transform: scale(.75) } 20.2%, 21.8% { transform: scale(1) } 21% { transform: scale(.75) } 32.7%, 34.3% { transform: scale(1) } 33.5% { transform: scale(.75) } 45.2%, 46.8% { transform: scale(1) } 46% { transform: scale(.75) } 57.7%, 59.3% { transform: scale(1) } 58.5% { transform: scale(.75) } 70.2%, 71.8% { transform: scale(1) } 71% { transform: scale(.75) } 82.7%, 84.3% { transform: scale(1) } 83.5% { transform: scale(.75) } }
+@keyframes mk-ripple { 0%, 100% { opacity: 0; transform: scale(.6) } 8.49% { opacity: 0; transform: scale(.6) } 8.5% { opacity: 1; transform: scale(.7) } 10.7% { opacity: 0; transform: scale(2.2) } 20.99% { opacity: 0; transform: scale(.6) } 21% { opacity: 1; transform: scale(.7) } 23.2% { opacity: 0; transform: scale(2.2) } 33.49% { opacity: 0; transform: scale(.6) } 33.5% { opacity: 1; transform: scale(.7) } 35.7% { opacity: 0; transform: scale(2.2) } 45.99% { opacity: 0; transform: scale(.6) } 46% { opacity: 1; transform: scale(.7) } 48.2% { opacity: 0; transform: scale(2.2) } 58.49% { opacity: 0; transform: scale(.6) } 58.5% { opacity: 1; transform: scale(.7) } 60.7% { opacity: 0; transform: scale(2.2) } 70.99% { opacity: 0; transform: scale(.6) } 71% { opacity: 1; transform: scale(.7) } 73.2% { opacity: 0; transform: scale(2.2) } 83.49% { opacity: 0; transform: scale(.6) } 83.5% { opacity: 1; transform: scale(.7) } 85.7% { opacity: 0; transform: scale(2.2) } }
+@media (prefers-reduced-motion: reduce) {
+  .mkdemo *, .mkdemo { animation: none !important }
+  .mkdemo .mk-scene.mk-on0, .mkdemo .mk-caption .mk-on0 { opacity: 1 }
+  .mkdemo .mk-track { display: none }
+}

@@ -158,6 +158,28 @@ const projects = [
         ['Hosting', [['Render', siRender]]],
       ],
     }, mock: 'log', url: '', title: 'RefluxCare', category: 'Acid reflux tracker', symbol: '≈', description: 'A private health tracker for acid reflux. Patients log meals, symptoms and sleep, and it shows what might be causing their flare-ups.', tags: ['Health tracking', 'Trigger detection', 'Logging'] },
+  { platform: 'mobile', number: 9, accent: '#f97316', live: 'https://matako.onrender.com/#download', demo: 'matako', details: {
+      overview: 'MataKo is a free Android app that helps students and working professionals spot digital eye strain early. A short self-assessment gives a clear result with a care plan, and the app adds guided eye exercises, screen-break tracking and eye-friendly display modes, in English, Filipino and Cebuano. A Laravel API and a web admin console run everything behind it, so questions, tips and exercises can be changed without updating the app.',
+      facts: [['Users', 'Students · Professionals · Admins'], ['Check-up', '16 questions'], ['Languages', 'English · Filipino · Cebuano'], ['Database', 'PostgreSQL (Neon)'], ['Hosting', 'Docker on Render'], ['Get it', 'Free APK for Android']],
+      features: [
+        ['Guided self-assessment', 'A 16-question check-up with a friendly character for each symptom, tailored to students or professionals.'],
+        ['Clear results and care plans', 'Your strain level, a score breakdown and practical tips matched to it.'],
+        ['Eye exercises', 'Five guided exercises, each with its own timer.'],
+        ['Progress tracking', 'Screen breaks, time in the app, assessment history and milestones.'],
+        ['Comfort display modes', 'Dark mode, high contrast, monochrome and a text-contrast slider for tired eyes.'],
+        ['Three languages', 'The whole app works in English, Filipino and Cebuano.'],
+        ['Web admin console', 'Admins edit questions, tips and exercises in one place and the changes reach the app right away, with suggested pictures and draft translations.'],
+        ['Built to be safe', 'Two-factor sign-in for admins, account lockout after wrong passwords, a strict browser security policy and 98 automated tests.'],
+      ],
+      flow: ['Pick a language', 'Choose student or professional', 'Answer the 16-question check-up', 'See your result and care plan', 'Follow the tips and eye exercises'],
+      stack: [
+        ['Mobile app', [['React Native', siReact], ['Expo', siExpo], ['Google sign-in', siGoogle], ['Secure on-device storage']]],
+        ['Backend & admin', [['Laravel 13', siLaravel], ['PHP 8.4', siPhp], ['Laravel Sanctum'], ['Blade templates'], ['Tailwind CSS 4', siTailwindcss], ['Vite', siVite]]],
+        ['Database', [['PostgreSQL (Neon)', siPostgresql]]],
+        ['Hosting', [['Docker', siDocker], ['Render', siRender], ['Apache', siApache]]],
+        ['Security & testing', [['Two-factor sign-in (Google2FA)'], ['PHPUnit · 98 tests']]],
+      ],
+    }, mock: 'habit', url: '', title: 'MataKo', category: 'Eye strain check-up app', symbol: '◉', description: 'A free Android app that checks for digital eye strain in a few minutes, then gives a care plan, eye exercises and eye-friendly display modes.', tags: ['Android app', 'Eye health', 'Three languages'] },
   { platform: 'web', number: 2, accent: '#6366f1', mock: 'calendar', url: 'RPIC · Defense schedule', title: 'RPIC Research Management System', category: 'Research management', symbol: 'R/', description: 'Keeps research papers, defense schedules, files, and publications in one place, so nothing gets lost along the way.', tags: ['Research', 'Scheduling', 'Data organization'] },
   { platform: 'mobile', number: 6, accent: '#10b981', mock: 'habit', url: '', details: { stack: [['Mobile app', [['Flutter', siFlutter], ['Dart', siDart]]]] }, title: 'TechSustain', category: 'Flutter app', symbol: '↗', description: 'A Flutter app that helps people build small eco-friendly habits, with simple tips and a personal tracker.', tags: ['Flutter', 'Sustainability', 'Habit tracking'] },
 
@@ -188,7 +210,7 @@ const leadership = [
   { years: '2024 — 2025', role: 'Officer · Auditor', org: 'College of Computer Studies', mark: 'CCS' },
   { years: '2023 — 2024', role: 'Officer · Legislative', org: 'Society of Information Technology Education Students', mark: 'SITES' },
 ]
-const stats = [['08', 'Projects built'], ['16', 'Tools & technologies'], ['02', 'Leadership roles']]
+const stats = [['09', 'Projects built'], ['16', 'Tools & technologies'], ['02', 'Leadership roles']]
 const statement = ['Web development', 'Mobile apps', 'System design', 'Clean design', 'Problem solving']
 const floaters = [{ tech: siReact, label: 'React', cls: 'float-a', depth: 30 }, { tech: siFlutter, label: 'Flutter', cls: 'float-b', depth: -40 }, { tech: siLaravel, label: 'Laravel', cls: 'float-c', depth: 24 }]
 
@@ -320,7 +342,7 @@ function App() {
           <Leadership items={leadership} />
         </Section>
 
-        <Section id="projects" number="05" title="Selected projects" eyebrow="Work" description="Seven web apps and a mobile app I built from 2023 to 2026, each one for a real need." className="projects-section">
+        <Section id="projects" number="05" title="Selected projects" eyebrow="Work" description="Seven web apps and two mobile apps I built from 2023 to 2026, each one for a real need." className="projects-section">
           <ProjectShowcase projects={projects} />
         </Section>
 
