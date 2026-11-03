@@ -2644,3 +2644,19 @@ html:not([data-theme="dark"]) .preloader { --pre-bg: #fafafa; --pre-fg: #0a0a0a;
 .pre-avatar + .pre-kicker { margin-top: 12px }
 @media (max-width: 760px) { .pre-avatar-frame { width: 116px; height: 148px } }
 @media (max-height: 640px) { .pre-avatar { display: none } }
+
+/* RefluxCare walkthrough: shares the Mechanic demo timeline; its own pointer stops
+   (Create account → Sign in → Forgot password? → the reset form) and the portal's teal */
+.rdemo .md-track.rd-track { animation-name: rd-move }
+@keyframes rd-move {
+  0% { transform: translate(62%, 58%) }
+  9%, 21% { transform: translate(83.1%, 11.8%) }
+  29% { transform: translate(72%, 34%) }
+  35%, 43% { transform: translate(84.8%, 11.8%) }
+  53%, 63% { transform: translate(82.8%, 66.9%) }
+  76%, 94% { transform: translate(47%, 55%) }
+  100% { transform: translate(62%, 58%) }
+}
+.rdemo .md-ripple { border-color: #14b8a6 }
+.rdemo .cd-step:before { background: #0f766e }
+.rdemo .md-steps { background: rgb(4 26 22 / .82) }

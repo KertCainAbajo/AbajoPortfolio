@@ -136,27 +136,31 @@ const projects = [
         ['Hosting & analytics', [['Cloudflare', siCloudflare], ['Google Analytics', siGoogleanalytics]]],
       ],
     }, mock: 'tracker', url: 'ITSO · Applications', title: 'ITSO IP Management System', category: 'Office workflow', symbol: 'IP', description: 'Lets the university’s Innovation and Technology Support Office receive applications online and follow each one from submission to approval.', tags: ['Document tracking', 'Status monitoring', 'Workflows'] },
-  { platform: 'web', number: 2, accent: '#6366f1', mock: 'calendar', url: 'RPIC · Defense schedule', title: 'RPIC Research Management System', category: 'Research management', symbol: 'R/', description: 'Keeps research papers, defense schedules, files, and publications in one place, so nothing gets lost along the way.', tags: ['Research', 'Scheduling', 'Data organization'] },
-  { platform: 'mobile', number: 6, accent: '#10b981', mock: 'habit', url: '', details: { stack: [['Mobile app', [['Flutter', siFlutter], ['Dart', siDart]]]] }, title: 'TechSustain', category: 'Flutter app', symbol: '↗', description: 'A Flutter app that helps people build small eco-friendly habits, with simple tips and a personal tracker.', tags: ['Flutter', 'Sustainability', 'Habit tracking'] },
-  { platform: 'mobile', number: 7, accent: '#f59e0b', details: {
-      overview: 'A Laravel REST API with a web portal where patients log their meals, symptoms, sleep and stress, then see insights, likely triggers and recommendations over time. Admins manage users and food categories and review analytics.',
-      facts: [['Users', 'Patients · Admins'], ['Tracks', 'Food · symptoms · sleep & stress'], ['Database', 'MySQL']],
+  { platform: 'web', number: 7, accent: '#0d9488', live: 'https://refluxcare-74st.onrender.com/', demo: 'reflux', details: {
+      overview: 'RefluxCare is a private health workspace for people with acid reflux. Patients log their meals, symptoms, sleep and stress, and the app finds the patterns behind their flare-ups: likely triggers, an explainable risk score and personal recommendations. It runs on a Laravel REST API with a web portal, and admins manage users and food categories and review analytics.',
+      facts: [['Users', 'Patients · Admins'], ['Tracks', 'Food · symptoms · sleep & stress'], ['Database', 'MySQL'], ['Hosting', 'Render']],
       features: [
         ['Quick daily logging', 'Patients log food, symptoms, and sleep and stress straight from their dashboard.'],
-        ['Insights and triggers', 'An insight service summarises the logs and lists likely triggers.'],
-        ['Recommendations', 'Personal recommendations based on what the patient has logged.'],
-        ['Timeline and history', 'A timeline of past entries, with history filtered by date range.'],
-        ['Accounts', 'Register or sign in with email or Google; API clients sign in with secure tokens.'],
+        ['Trigger detection', 'Shows which foods are usually followed by symptoms, so patients can see what sets them off.'],
+        ['Explainable risk score', 'A daily reflux risk with the reasons behind it, not just a number.'],
+        ['Recommendations', 'Personal steps built from what the patient has logged.'],
+        ['Doctor-ready export', 'The full history can be downloaded as a CSV file to share with a doctor.'],
+        ['Private by default', 'Logs are only visible to the patient, insights are worked out on the RefluxCare server, and data is never sold.'],
+        ['Accounts', 'Register or sign in with email or Google, with a password-strength check and password reset by email.'],
         ['Admin tools', 'User management, analytics, activity logs and food-category management.'],
       ],
-      flow: ['Sign up or sign in with Google', 'Log meals, symptoms and sleep', 'Review the timeline and history', 'See insights and likely triggers', 'Follow the recommendations'],
+      flow: ['Sign up with Google or email', 'Log meals, symptoms and sleep', 'Review the timeline and history', 'See triggers and the risk score', 'Follow the recommendations'],
       stack: [
         ['Backend', [['Laravel 13', siLaravel], ['PHP 8.3', siPhp], ['Laravel Sanctum'], ['REST API']]],
         ['Frontend', [['Blade templates'], ['Tailwind CSS 4', siTailwindcss], ['Vite', siVite], ['Lenis (smooth scrolling)']]],
         ['Database', [['MySQL', siMysql]]],
         ['Sign-in', [['Google sign-in (Socialite)', siGoogle]]],
+        ['Hosting', [['Render', siRender]]],
       ],
-    }, mock: 'log', url: '', title: 'Acid Reflux Tracker', category: 'Health tracker', symbol: '≈', description: 'A personal log for meals and symptoms that helps spot what might be causing flare-ups over time.', tags: ['Health tracking', 'Patterns', 'Logging'] },
+    }, mock: 'log', url: '', title: 'RefluxCare', category: 'Acid reflux tracker', symbol: '≈', description: 'A private health tracker for acid reflux. Patients log meals, symptoms and sleep, and it shows what might be causing their flare-ups.', tags: ['Health tracking', 'Trigger detection', 'Logging'] },
+  { platform: 'web', number: 2, accent: '#6366f1', mock: 'calendar', url: 'RPIC · Defense schedule', title: 'RPIC Research Management System', category: 'Research management', symbol: 'R/', description: 'Keeps research papers, defense schedules, files, and publications in one place, so nothing gets lost along the way.', tags: ['Research', 'Scheduling', 'Data organization'] },
+  { platform: 'mobile', number: 6, accent: '#10b981', mock: 'habit', url: '', details: { stack: [['Mobile app', [['Flutter', siFlutter], ['Dart', siDart]]]] }, title: 'TechSustain', category: 'Flutter app', symbol: '↗', description: 'A Flutter app that helps people build small eco-friendly habits, with simple tips and a personal tracker.', tags: ['Flutter', 'Sustainability', 'Habit tracking'] },
+
 ]
 
 const skills = [
@@ -316,7 +320,7 @@ function App() {
           <Leadership items={leadership} />
         </Section>
 
-        <Section id="projects" number="05" title="Selected projects" eyebrow="Work" description="Six web apps and two mobile apps I built from 2023 to 2026, each one for a real need." className="projects-section">
+        <Section id="projects" number="05" title="Selected projects" eyebrow="Work" description="Seven web apps and a mobile app I built from 2023 to 2026, each one for a real need." className="projects-section">
           <ProjectShowcase projects={projects} />
         </Section>
 
