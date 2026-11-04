@@ -2711,3 +2711,23 @@ html:not([data-theme="dark"]) .preloader { --pre-bg: #fafafa; --pre-fg: #0a0a0a;
   .mkdemo .mk-scene.mk-on0, .mkdemo .mk-caption .mk-on0 { opacity: 1 }
   .mkdemo .mk-track { display: none }
 }
+
+/* PocketPlan walkthrough: shares the MataKo phone timeline, with its own pointer stops and taps */
+.ppdemo .mk-track { animation-name: pp-move }
+.ppdemo .mk-touch { animation-name: pp-press }
+.ppdemo .mk-touch i { border-color: #eab308; animation-name: pp-ripple }
+.ppdemo .mk-caption b { background: #ca8a04 }
+@keyframes pp-move {
+  0% { transform: translate(50%, 62%) }
+  5.5%, 10.5% { transform: translate(50%, 86.6%) }
+  18%, 23% { transform: translate(50%, 92.6%) }
+  30.5%, 35.5% { transform: translate(14.8%, 54.7%) }
+  43%, 48% { transform: translate(50%, 66%) }
+  55.5%, 60.5% { transform: translate(50%, 95.3%) }
+  68%, 73% { transform: translate(69%, 95.3%) }
+  80.5%, 85.5% { transform: translate(30.9%, 95.3%) }
+  93%, 98% { transform: translate(50%, 72%) }
+  100% { transform: translate(50%, 62%) }
+}
+@keyframes pp-press { 0%, 100% { transform: scale(1) } 7.7%, 9.3% { transform: scale(1) } 8.5% { transform: scale(.75) } 20.2%, 21.8% { transform: scale(1) } 21% { transform: scale(.75) } 32.7%, 34.3% { transform: scale(1) } 33.5% { transform: scale(.75) } 57.7%, 59.3% { transform: scale(1) } 58.5% { transform: scale(.75) } 70.2%, 71.8% { transform: scale(1) } 71% { transform: scale(.75) } 82.7%, 84.3% { transform: scale(1) } 83.5% { transform: scale(.75) } }
+@keyframes pp-ripple { 0%, 100% { opacity: 0; transform: scale(.6) } 8.49% { opacity: 0; transform: scale(.6) } 8.5% { opacity: 1; transform: scale(.7) } 10.7% { opacity: 0; transform: scale(2.2) } 20.99% { opacity: 0; transform: scale(.6) } 21% { opacity: 1; transform: scale(.7) } 23.2% { opacity: 0; transform: scale(2.2) } 33.49% { opacity: 0; transform: scale(.6) } 33.5% { opacity: 1; transform: scale(.7) } 35.7% { opacity: 0; transform: scale(2.2) } 58.49% { opacity: 0; transform: scale(.6) } 58.5% { opacity: 1; transform: scale(.7) } 60.7% { opacity: 0; transform: scale(2.2) } 70.99% { opacity: 0; transform: scale(.6) } 71% { opacity: 1; transform: scale(.7) } 73.2% { opacity: 0; transform: scale(2.2) } 83.49% { opacity: 0; transform: scale(.6) } 83.5% { opacity: 1; transform: scale(.7) } 85.7% { opacity: 0; transform: scale(2.2) } }

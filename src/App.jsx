@@ -180,6 +180,28 @@ const projects = [
         ['Security & testing', [['Two-factor sign-in (Google2FA)'], ['PHPUnit · 98 tests']]],
       ],
     }, mock: 'habit', url: '', title: 'MataKo', category: 'Eye strain check-up app', symbol: '◉', description: 'A free Android app that checks for digital eye strain in a few minutes, then gives a care plan, eye exercises and eye-friendly display modes.', tags: ['Android app', 'Eye health', 'Three languages'] },
+  { platform: 'mobile', number: 10, accent: '#ca8a04', live: 'https://pocketplan-ibuc.onrender.com/', demo: 'pocket', details: {
+      overview: 'PocketPlan is a free budgeting app for students. It divides what is left of an allowance by the days left, so you always know what you can safely spend today, and the amount updates every time you log something. There is no bank to connect and no password to remember: you sign in with a 6-digit code sent to your email and type in your own numbers.',
+      facts: [['Users', 'Students · Admins'], ['Sign-in', '6-digit email code'], ['Database', 'MySQL (Aiven)'], ['Hosting', 'Docker on Render'], ['Get it', 'Free APK for Android']],
+      features: [
+        ['Daily safe-to-spend limit', 'Worked out from your budget, what you have spent and the days left, and updated as you log.'],
+        ['Budgets per allowance', 'Each daily, weekly, monthly or yearly allowance gets its own budget, split into categories with a warning before one runs out.'],
+        ['Repeating allowances', 'Enter it once and each new allowance is added for you, with a fresh budget.'],
+        ['Income and expense tracking', 'Log money in and out by category, account (cash, bank or e-wallet), date and time.'],
+        ['Savings goals', 'Set goals, add to them and see your progress. Unspent allowance moves to savings when a period ends.'],
+        ['Activity history', 'Search, filters and day-by-day totals.'],
+        ['Sign-in without a password', 'An email code signs you in, and a 4-digit PIN or fingerprint can lock the app.'],
+        ['Your data stays yours', 'Export your transactions as a CSV file, or delete your account from settings.'],
+      ],
+      flow: ['Sign in with an email code', 'Enter your allowance', 'Set your budget categories', 'Log what you spend', 'Check what is safe to spend today'],
+      stack: [
+        ['Mobile app', [['React Native', siReact], ['Expo', siExpo], ['TypeScript', siTypescript], ['NativeWind', siTailwindcss], ['TanStack Query', siReactquery], ['Axios', siAxios], ['Zustand']]],
+        ['Backend', [['Laravel 12', siLaravel], ['PHP 8.4', siPhp], ['Laravel Sanctum'], ['REST API']]],
+        ['Database', [['MySQL (Aiven)', siMysql]]],
+        ['Email', [['Brevo', siBrevo]]],
+        ['Hosting', [['Docker', siDocker], ['Render', siRender]]],
+      ],
+    }, mock: 'habit', url: '', title: 'PocketPlan', category: 'Student budgeting app', symbol: '₱', description: 'A free budgeting app that turns a student allowance into a clear daily limit, so the money lasts until the next one.', tags: ['Android app', 'Budgeting', 'For students'] },
   { platform: 'web', number: 2, accent: '#6366f1', mock: 'calendar', url: 'RPIC · Defense schedule', title: 'RPIC Research Management System', category: 'Research management', symbol: 'R/', description: 'Keeps research papers, defense schedules, files, and publications in one place, so nothing gets lost along the way.', tags: ['Research', 'Scheduling', 'Data organization'] },
   { platform: 'mobile', number: 6, accent: '#10b981', mock: 'habit', url: '', details: { stack: [['Mobile app', [['Flutter', siFlutter], ['Dart', siDart]]]] }, title: 'TechSustain', category: 'Flutter app', symbol: '↗', description: 'A Flutter app that helps people build small eco-friendly habits, with simple tips and a personal tracker.', tags: ['Flutter', 'Sustainability', 'Habit tracking'] },
 
@@ -210,7 +232,7 @@ const leadership = [
   { years: '2024 — 2025', role: 'Officer · Auditor', org: 'College of Computer Studies', mark: 'CCS' },
   { years: '2023 — 2024', role: 'Officer · Legislative', org: 'Society of Information Technology Education Students', mark: 'SITES' },
 ]
-const stats = [['09', 'Projects built'], ['16', 'Tools & technologies'], ['02', 'Leadership roles']]
+const stats = [['10', 'Projects built'], ['16', 'Tools & technologies'], ['02', 'Leadership roles']]
 const statement = ['Web development', 'Mobile apps', 'System design', 'Clean design', 'Problem solving']
 const floaters = [{ tech: siReact, label: 'React', cls: 'float-a', depth: 30 }, { tech: siFlutter, label: 'Flutter', cls: 'float-b', depth: -40 }, { tech: siLaravel, label: 'Laravel', cls: 'float-c', depth: 24 }]
 
@@ -342,7 +364,7 @@ function App() {
           <Leadership items={leadership} />
         </Section>
 
-        <Section id="projects" number="05" title="Selected projects" eyebrow="Work" description="Seven web apps and two mobile apps I built from 2023 to 2026, each one for a real need." className="projects-section">
+        <Section id="projects" number="05" title="Selected projects" eyebrow="Work" description="Seven web apps and three mobile apps I built from 2023 to 2026, each one for a real need." className="projects-section">
           <ProjectShowcase projects={projects} />
         </Section>
 
