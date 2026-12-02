@@ -85,6 +85,10 @@ body:after { content: ""; position: fixed; inset: 0; pointer-events: none; z-ind
 /* A one-off animation (not a transition) so cards keep their own hover transitions afterwards */
 .reveal-ready .reveal:not(.is-visible) { opacity: 0 }
 .reveal-ready .reveal.is-visible { animation: reveal-up .8s var(--ease) var(--d, 0ms) backwards }
+/* Animations inside a section that has not faded in yet wait for it. Started while still invisible, Chrome
+   decides they have "no visible change" and keeps them off the GPU for good, so they cost main-thread work every
+   frame (the live-dot pulses alone kept the Projects section busy); started once visible, they run on the GPU. */
+.reveal-ready .reveal:not(.is-visible) *, .reveal-ready .reveal:not(.is-visible) *::before, .reveal-ready .reveal:not(.is-visible) *::after { animation-name: none !important }
 @keyframes reveal-up { from { opacity: 0; transform: translateY(18px) } }
 
 /* ── Cards: glass surface, hairline border, pointer spotlight ──────── */
@@ -2731,3 +2735,235 @@ html:not([data-theme="dark"]) .preloader { --pre-bg: #fafafa; --pre-fg: #0a0a0a;
 }
 @keyframes pp-press { 0%, 100% { transform: scale(1) } 7.7%, 9.3% { transform: scale(1) } 8.5% { transform: scale(.75) } 20.2%, 21.8% { transform: scale(1) } 21% { transform: scale(.75) } 32.7%, 34.3% { transform: scale(1) } 33.5% { transform: scale(.75) } 57.7%, 59.3% { transform: scale(1) } 58.5% { transform: scale(.75) } 70.2%, 71.8% { transform: scale(1) } 71% { transform: scale(.75) } 82.7%, 84.3% { transform: scale(1) } 83.5% { transform: scale(.75) } }
 @keyframes pp-ripple { 0%, 100% { opacity: 0; transform: scale(.6) } 8.49% { opacity: 0; transform: scale(.6) } 8.5% { opacity: 1; transform: scale(.7) } 10.7% { opacity: 0; transform: scale(2.2) } 20.99% { opacity: 0; transform: scale(.6) } 21% { opacity: 1; transform: scale(.7) } 23.2% { opacity: 0; transform: scale(2.2) } 33.49% { opacity: 0; transform: scale(.6) } 33.5% { opacity: 1; transform: scale(.7) } 35.7% { opacity: 0; transform: scale(2.2) } 58.49% { opacity: 0; transform: scale(.6) } 58.5% { opacity: 1; transform: scale(.7) } 60.7% { opacity: 0; transform: scale(2.2) } 70.99% { opacity: 0; transform: scale(.6) } 71% { opacity: 1; transform: scale(.7) } 73.2% { opacity: 0; transform: scale(2.2) } 83.49% { opacity: 0; transform: scale(.6) } 83.5% { opacity: 1; transform: scale(.7) } 85.7% { opacity: 0; transform: scale(2.2) } }
+
+/* Pickle Rally walkthrough: the shared 8-frame scene timeline in a browser frame (16:10 game frames) */
+.browser .device-screen.mkdemo.pkdemo { --T: 24s; position: relative; display: block; height: auto; aspect-ratio: 16 / 10; overflow: hidden; background: #1d4f9a }
+.pkdemo .mk-caption { top: 10px; left: 50%; right: auto; width: 210px; margin-left: -105px }
+.pkdemo .mk-track { animation-name: pk-move }
+.pkdemo .mk-touch { animation-name: pk-press }
+.pkdemo .mk-touch i { border-color: #bef264; animation-name: pk-ripple }
+.pkdemo .mk-caption b { background: #65a30d }
+@keyframes pk-move {
+  0% { transform: translate(40%, 62%); opacity: 1 }
+  5.5%, 10.5% { transform: translate(14%, 44%); opacity: 1 }
+  18%, 23% { transform: translate(80%, 94%); opacity: 1 }
+  30.5%, 35.5% { transform: translate(50%, 60%); opacity: 0 }
+  43%, 48% { transform: translate(50%, 60%); opacity: 0 }
+  55.5%, 60.5% { transform: translate(50%, 60%); opacity: 0 }
+  68%, 73% { transform: translate(50%, 60%); opacity: 0 }
+  80.5%, 85.5% { transform: translate(59%, 22%); opacity: 1 }
+  93%, 98% { transform: translate(80%, 70%); opacity: 1 }
+  100% { transform: translate(40%, 62%); opacity: 1 }
+}
+@keyframes pk-press { 0%, 100% { transform: scale(1) } 7.7%, 9.3% { transform: scale(1) } 8.5% { transform: scale(.75) } 20.2%, 21.8% { transform: scale(1) } 21% { transform: scale(.75) } 82.7%, 84.3% { transform: scale(1) } 83.5% { transform: scale(.75) } }
+@keyframes pk-ripple { 0%, 100% { opacity: 0; transform: scale(.6) } 8.49% { opacity: 0; transform: scale(.6) } 8.5% { opacity: 1; transform: scale(.7) } 10.7% { opacity: 0; transform: scale(2.2) } 20.99% { opacity: 0; transform: scale(.6) } 21% { opacity: 1; transform: scale(.7) } 23.2% { opacity: 0; transform: scale(2.2) } 83.49% { opacity: 0; transform: scale(.6) } 83.5% { opacity: 1; transform: scale(.7) } 85.7% { opacity: 0; transform: scale(2.2) } }
+
+/* ══ Project brief + rail (redesign) ════════════════════════════════
+   Brief: a ghost index number, three key facts, numbered highlights and named tool chips.
+   Rail: a scrollable row of thumbnail cards (real screens) with faded edges and a progress line. */
+.theater-info { position: relative; overflow: hidden; isolation: isolate }
+.ti-ghost { position: absolute; z-index: -1; right: -10px; bottom: -48px; font: 800 220px/1 var(--display); letter-spacing: -.06em; color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--pc) 22%, transparent); pointer-events: none; user-select: none }
+.ti-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 0 }
+.ti-facts div { min-width: 0; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface-2) 80%, transparent) }
+.ti-facts dt { font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-3) }
+.ti-facts dd { margin: 4px 0 0; font: 650 13px/1.35 var(--display); color: var(--text) }
+.ti-block { display: flex; flex-direction: column; gap: 10px }
+.ti-highlights { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border) }
+.ti-highlights li { display: flex; align-items: center; gap: 14px; padding: 11px 2px; border-bottom: 1px solid var(--border); font: 600 15px var(--body); color: var(--text) }
+.ti-highlights li span { font: 700 11px var(--mono); color: var(--pc) }
+.ti-tools { display: flex; flex-wrap: wrap; gap: 6px }
+.ti-tool { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px 0 7px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font: 600 12px var(--body); color: var(--text-2); white-space: nowrap }
+.ti-tool svg { width: 16px; height: 16px; padding: 2px; border-radius: 50%; background: #fff; fill: var(--brand); box-sizing: content-box }
+.ti-tool-more { padding: 0 11px; font: 700 11px var(--mono); color: var(--text-3) }
+.ti-side .showcase-actions { margin-top: 4px }
+
+.theater-rail-wrap { display: flex; flex-direction: column; gap: 12px; min-width: 0 }
+.theater-rail-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 2px }
+.rail-count { font: 600 12px var(--mono); color: var(--text-3) }
+.rail-count b { color: var(--text) }
+.theater-strip.theater-rail { display: flex; grid-template-columns: none; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
+  padding: 6px 2px 10px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent) }
+.theater-rail::-webkit-scrollbar { display: none }
+.rail-card { flex: 0 0 206px; gap: 0; padding: 0; overflow: hidden; scroll-snap-align: center; border-radius: 16px; text-align: left;
+  transition: transform .35s var(--ease), border-color .3s ease, background .3s ease }
+.rail-card:after { z-index: 2 }
+.rail-thumb { position: relative; display: block; height: 108px; overflow: hidden; background: radial-gradient(120% 90% at 20% 0%, color-mix(in srgb, var(--pc) 40%, transparent), transparent 70%), color-mix(in srgb, var(--pc) 14%, var(--surface-2)); border-bottom: 1px solid var(--border) }
+.rail-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .6s var(--ease) }
+.rail-thumb[data-mobile] img { width: 46%; margin: 10px auto 0; height: auto; border-radius: 10px 10px 0 0; box-shadow: 0 10px 24px -10px rgb(0 0 0 / .5) }
+.rail-thumb i { display: grid; place-items: center; height: 100%; font: 800 34px var(--display); font-style: normal; color: var(--pc) }
+.rail-live { position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; background: rgb(10 10 10 / .72); color: #fff; font: 600 10px var(--body) }
+.rail-text { display: flex; flex-direction: column; gap: 3px; padding: 11px 13px 13px }
+.rail-card .strip-no { font-size: 10.5px; letter-spacing: .04em }
+.rail-card b { min-height: 0; -webkit-line-clamp: 1; font-size: 14px }
+.rail-card:hover { transform: translateY(-3px) }
+.rail-card:hover .rail-thumb img { transform: scale(1.05) }
+.rail-card[data-on] { box-shadow: 0 18px 36px -22px color-mix(in srgb, var(--pc) 80%, transparent), 0 0 0 1.5px var(--pc) }
+.rail-progress { position: relative; height: 2px; border-radius: 2px; overflow: hidden; background: var(--border) }
+.rail-progress i { position: absolute; inset: 0; background: var(--text); transform-origin: left; transition: transform .2s linear }
+@media (max-width: 1100px) { .ti-ghost { font-size: 160px } }
+@media (max-width: 760px) {
+  .ti-facts { grid-template-columns: 1fr 1fr }
+  .ti-facts div:nth-child(3) { display: none }
+  .rail-card { flex-basis: 170px }
+  .rail-thumb { height: 92px }
+  .ti-ghost { font-size: 120px; bottom: -30px }
+}
+
+/* ══ Projects at a glance (redesign of the summary bar) ═════════════
+   Left: the total, a ring for how many are live, and a web/mobile split bar.
+   Right: every live project as a small card with its real screen, name and address. */
+.glance { display: grid; grid-template-columns: minmax(260px, .8fr) minmax(0, 2fr); gap: 0; margin-bottom: 28px; border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden;
+  background: var(--surface-2); box-shadow: var(--shadow) }
+:root[data-theme="dark"] .glance { background: linear-gradient(150deg, #151518, #0e0e11) }
+html:not([data-theme="dark"]) .glance { background: linear-gradient(160deg, #ffffff, #fbf8f3) }
+.glance-stats { display: flex; flex-direction: column; gap: 18px; padding: 24px 26px; border-right: 1px solid var(--border);
+  background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--text) 5%, transparent), transparent 60%) }
+.glance-total { display: flex; align-items: flex-end; gap: 12px }
+.glance-total b { font: 800 64px/.85 var(--display); letter-spacing: -.06em; color: var(--text) }
+.glance-total span { display: flex; flex-direction: column; gap: 3px; padding-bottom: 4px; font: 600 15px var(--body); color: var(--text-2) }
+.glance-total small { font: 500 11px var(--mono); letter-spacing: .06em; color: var(--text-3) }
+.glance-meters { display: flex; flex-direction: column; gap: 16px }
+.glance-ring { display: flex; align-items: center; gap: 12px }
+.glance-ring svg { width: 46px; height: 46px; flex: none; transform: rotate(-90deg) }
+.glance-ring circle { fill: none; stroke-width: 4.5; stroke: var(--border) }
+.glance-ring circle + circle { stroke: #22c55e; stroke-linecap: round; stroke-dasharray: calc(var(--p) * 100) 100 }
+.glance-ring span { display: flex; flex-direction: column; font: 600 14px var(--body); color: var(--text-2) }
+.glance-ring span b { display: inline; font: 750 20px var(--display); color: var(--text) }
+.glance-ring small { font: 500 12px var(--body); color: var(--text-3) }
+.glance-split { display: flex; flex-direction: column; gap: 8px }
+.glance-bar { display: flex; gap: 3px; height: 8px }
+.glance-bar i { border-radius: 4px; background: var(--text) }
+.glance-bar i + i { background: color-mix(in srgb, var(--text) 30%, transparent) }
+.glance-legend { display: flex; gap: 16px; font: 500 12.5px var(--body); color: var(--text-3) }
+.glance-legend span { display: inline-flex; align-items: center; gap: 6px }
+.glance-legend i { width: 8px; height: 8px; border-radius: 2px; background: var(--text) }
+.glance-legend span + span i { background: color-mix(in srgb, var(--text) 30%, transparent) }
+.glance-live { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; min-width: 0 }
+.glance-live-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px }
+.glance-hint { font: 500 12px var(--body); color: var(--text-3) }
+.glance-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+.glance-card { position: relative; display: flex; align-items: center; gap: 11px; min-width: 0; padding: 8px 12px 8px 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
+  text-align: left; color: var(--text); cursor: pointer; transition: transform .3s var(--ease), border-color .3s ease, box-shadow .3s ease }
+.glance-card:hover { transform: translateY(-2px); border-color: var(--pc); box-shadow: 0 14px 28px -18px var(--pc) }
+.glance-thumb { width: 42px; height: 42px; flex: none; overflow: hidden; border-radius: 10px; background: color-mix(in srgb, var(--pc) 16%, var(--surface-2)); box-shadow: inset 0 0 0 1px var(--border) }
+.glance-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s var(--ease) }
+.glance-card:hover .glance-thumb img { transform: scale(1.12) }
+.glance-thumb i { display: grid; place-items: center; height: 100%; font: 800 16px var(--display); font-style: normal; color: var(--pc) }
+.glance-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 }
+.glance-text b { font: 650 13.5px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.glance-text small { font: 500 11px var(--mono); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.glance-card .live-dot { flex: none }
+@media (max-width: 1100px) {
+  .glance { grid-template-columns: 1fr }
+  .glance-stats { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 18px 28px; border-right: 0; border-bottom: 1px solid var(--border) }
+  .glance-stats > .sc-label { flex-basis: 100% }
+  .glance-meters { flex-direction: row; align-items: center; gap: 24px }
+  .glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 760px) {
+  .glance-stats, .glance-live { padding: 18px }
+  .glance-meters { flex-direction: column; align-items: flex-start }
+  .glance-grid { grid-template-columns: 1fr }
+  .glance-hint { display: none }
+}
+.glance { grid-template-columns: 270px minmax(0, 1fr) }
+.glance-ring em { font-style: normal }
+.glance-live { padding: 22px 20px }
+.glance-grid { gap: 7px }
+.glance-card { gap: 10px; padding: 7px 10px 7px 7px }
+.glance-text b { font-size: 13px }
+@media (max-width: 1100px) { .glance { grid-template-columns: 1fr } }
+
+/* ══ GitHub activity, cartoon edition ════════════════════════════════
+   Comic look: thick ink outlines, hard offset shadows, tilted pastel stickers, a bobbing commit buddy
+   and speech-bubble tooltips. Ink follows the theme (black on paper, white on night); content keeps colour. */
+.gh-toon { --ink: var(--text); --paper: #fffdf7; position: relative; display: flex; flex-direction: column; gap: 22px; padding: 28px; border: 3px solid var(--ink); border-radius: 26px;
+  background: radial-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1.2px, transparent 1.6px) 0 0 / 16px 16px, var(--paper); box-shadow: 8px 8px 0 var(--ink) }
+:root[data-theme="dark"] .gh-toon { --paper: #121214 }
+.gh-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px }
+.gh-who { display: flex; align-items: center; gap: 14px }
+.gh-avatar { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); background: #fde047; color: #111; object-fit: cover }
+.gh-kicker { font: 700 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-3) }
+.gh-who h3 { margin: 2px 0 0; font: 800 clamp(22px, 2.6vw, 30px)/1.1 var(--display); letter-spacing: -.03em; color: var(--ink) }
+.gh-head-right { display: flex; align-items: center; gap: 10px }
+.gh-bubble { position: relative; margin-right: 6px; padding: 8px 14px; border: 2.5px solid var(--ink); border-radius: 16px; background: #fff; color: #111; font: 700 13px var(--display); box-shadow: 3px 3px 0 var(--ink); animation: gh-bubble-in .7s cubic-bezier(.3, 1.6, .5, 1) .4s backwards }
+.gh-bubble b { color: #16a34a }
+.gh-bubble:after { content: ""; position: absolute; right: -8px; top: 50%; width: 12px; height: 12px; margin-top: -6px; background: #fff; border: solid var(--ink); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg) }
+@keyframes gh-bubble-in { from { opacity: 0; transform: scale(.6) rotate(-6deg) } }
+.gh-buddy { width: 54px; height: 54px; flex: none; overflow: visible; animation: gh-bob 2.4s ease-in-out infinite }
+.gh-buddy-body { fill: #4ade80; stroke: var(--ink); stroke-width: 3 }
+.gh-buddy-ink { fill: #111 }
+.gh-buddy-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round }
+.gh-buddy-cheek { fill: #fb7185; opacity: .7 }
+.gh-buddy-tip { fill: #fde047; stroke: var(--ink); stroke-width: 2.5 }
+.gh-buddy-arm { transform-origin: 54px 34px; animation: gh-wave 1.2s ease-in-out infinite }
+@keyframes gh-bob { 50% { transform: translateY(-5px) rotate(-3deg) } }
+@keyframes gh-wave { 50% { transform: rotate(-22deg) } }
+.gh-button { display: inline-flex; align-items: center; gap: 7px; padding: 10px 15px; border: 2.5px solid var(--ink); border-radius: 14px; background: #fde047; color: #111; font: 700 13.5px var(--display); text-decoration: none; box-shadow: 4px 4px 0 var(--ink); transition: transform .15s ease, box-shadow .15s ease }
+.gh-button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink) }
+.gh-button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink) }
+
+.gh-stickers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px }
+.gh-sticker { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 10px; padding: 13px 15px; border: 2.5px solid var(--ink); border-radius: 16px; background: var(--sk); color: #111; box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-1.5deg); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1) }
+.gh-sticker:nth-child(even) { transform: rotate(1.5deg) }
+.gh-sticker:hover { transform: rotate(0) scale(1.04) }
+.gh-sticker svg { grid-row: span 2; width: 34px; height: 34px; padding: 7px; border: 2px solid #111; border-radius: 50%; background: #fff; box-sizing: border-box }
+.gh-sticker b { font: 800 22px/1 var(--display); letter-spacing: -.03em }
+.gh-sticker span { font: 600 11.5px var(--body); opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+
+.gh-board { display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 14px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--paper); box-shadow: 5px 5px 0 var(--ink) }
+.gh-scroll { overflow-x: auto; scrollbar-width: thin; padding: 4px 0 6px }
+.gh-months { display: grid; grid-template-columns: repeat(var(--weeks), 14px); gap: 3px; margin-left: 34px; height: 16px; font: 700 11px var(--display); color: var(--text-2) }
+.gh-months span { white-space: nowrap }
+.gh-grid-wrap { display: flex; gap: 6px }
+.gh-days { display: grid; grid-template-rows: repeat(7, 14px); gap: 3px; width: 28px; flex: none; font: 600 10px var(--body); color: var(--text-3); line-height: 14px }
+.gh-grid { position: relative; display: grid; grid-template-columns: repeat(var(--weeks), 14px); gap: 3px }
+.gh-week { display: grid; grid-template-rows: repeat(7, 14px); gap: 3px }
+.gh-cell { display: block; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); background: color-mix(in srgb, var(--ink) 6%, transparent); box-sizing: border-box }
+.gh-cell[data-l="1"] { background: #9be9a8; border-color: #4c9b5c }
+.gh-cell[data-l="2"] { background: #40c463; border-color: #1f7a35 }
+.gh-cell[data-l="3"] { background: #30a14e; border-color: #135a26 }
+.gh-cell[data-l="4"] { background: #216e39; border-color: #0b3a1b }
+.gh-grid .gh-cell { transition: transform .15s ease }
+.gh-grid .gh-cell:hover { position: relative; z-index: 2; transform: scale(1.45); border: 2px solid var(--ink) }
+.reveal-ready .gh-toon.is-visible .gh-week { animation: gh-pop .55s cubic-bezier(.3, 1.6, .5, 1) calc(var(--w) * 14ms + .2s) backwards }
+@keyframes gh-pop { from { opacity: 0; transform: translateY(10px) scale(.6) } }
+.gh-tip { position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 12px)); padding: 6px 10px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: #111; font: 600 11.5px var(--body); white-space: nowrap; pointer-events: none; box-shadow: 3px 3px 0 var(--ink) }
+.gh-tip:after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 10px; margin-left: -5px; background: #fff; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg) }
+.gh-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font: 600 11px var(--body); color: var(--text-3) }
+.gh-legend span { margin: 0 4px }
+
+.gh-panels { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; margin-top: 6px }
+.gh-panel { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 22px 18px 16px; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--paper); box-shadow: 5px 5px 0 var(--ink); min-width: 0 }
+.gh-panel-title { position: absolute; top: -14px; left: 14px; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 8px; background: #c4b5fd; color: #111; font: 800 11.5px var(--display); letter-spacing: .02em; transform: rotate(-2deg) }
+.gh-panel + .gh-panel .gh-panel-title { background: #fdba74; transform: rotate(1.5deg) }
+.gh-feed { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none }
+.gh-feed li { position: relative; display: flex; gap: 12px; padding: 7px 0 }
+.gh-feed li:not(:last-child):before { content: ""; position: absolute; left: 5px; top: 22px; bottom: -8px; width: 2px; background: color-mix(in srgb, var(--ink) 25%, transparent) }
+.gh-dot { width: 12px; height: 12px; flex: none; margin-top: 3px; border: 2px solid var(--ink); border-radius: 50%; background: #4ade80 }
+.gh-feed-text { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
+.gh-feed-text b { font: 600 13.5px var(--body); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.gh-feed-text small { font: 500 11.5px var(--mono); color: var(--text-3) }
+.gh-feed-text em { font-style: normal; color: var(--text-2); font-weight: 700 }
+.gh-langbar { display: flex; height: 16px; overflow: hidden; border: 2.5px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink) }
+.gh-langbar i + i { border-left: 2px solid var(--ink) }
+.gh-langs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 4px 0 0; padding: 0; list-style: none }
+.gh-langs li { display: flex; align-items: center; gap: 7px; font: 600 12.5px var(--body); color: var(--text-2) }
+.gh-langs i { width: 11px; height: 11px; flex: none; border: 2px solid var(--ink); border-radius: 50% }
+.gh-langs small { margin-left: auto; font: 600 11px var(--mono); color: var(--text-3) }
+.gh-empty { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 180px; padding: 20px; border: 2.5px dashed color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 18px; font: 600 14px var(--body); color: var(--text-2) }
+.gh-empty a { color: inherit }
+.gh-loading .gh-buddy { animation-duration: .9s }
+.gh-caption { margin: 0; font: 500 12.5px var(--body); color: var(--text-3) }
+@media (max-width: 1100px) { .gh-stickers { grid-template-columns: 1fr 1fr } .gh-panels { grid-template-columns: 1fr } }
+@media (max-width: 760px) {
+  .gh-toon { padding: 18px; box-shadow: 5px 5px 0 var(--ink) }
+  .gh-bubble { display: none }
+  .gh-stickers { gap: 10px }
+  .gh-sticker { padding: 10px 11px; gap: 2px 8px }
+  .gh-sticker b { font-size: 18px }
+  .gh-langs { grid-template-columns: 1fr }
+}
+@media (prefers-reduced-motion: reduce) { .gh-buddy, .gh-buddy-arm, .gh-bubble, .gh-toon .gh-week { animation: none !important } }

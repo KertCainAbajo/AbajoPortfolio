@@ -1,114 +1,189 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowUpRight, Github } from 'lucide-react'
+import { ArrowUpRight, Flame, GitCommitHorizontal, Github, Trophy, FolderGit2 } from 'lucide-react'
 
-const GITHUB_USERNAME = 'KertCainAbajo'
+import { GITHUB_USERNAME, fetchActivity } from '../lib/githubActivity.js'
+
 const GITHUB_PROFILE = `https://github.com/${GITHUB_USERNAME}`
-const CONTRIBUTIONS_API = `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}`
-const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
+const SNAPSHOT_URL = '/github-activity.json'
+const CACHE_KEY = 'gh-activity-v1'
+const CACHE_MS = 6 * 60 * 60 * 1000
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const LANG_COLORS = { TypeScript: '#3178c6', JavaScript: '#f1e05a', PHP: '#4f5d95', CSS: '#663399', HTML: '#e34c26', Dart: '#00b4ab', Blade: '#f7523f', Python: '#3572a5', Java: '#b07219' }
+
+function readCache() {
+  try { return JSON.parse(window.localStorage.getItem(CACHE_KEY)) } catch { return null }
+}
+function writeCache(value) {
+  try { window.localStorage.setItem(CACHE_KEY, JSON.stringify(value)) } catch { /* storage unavailable */ }
+}
+
+const dayKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+const ago = (iso) => {
+  const s = (Date.now() - new Date(iso).getTime()) / 1000
+  if (s < 3600) return `${Math.max(1, Math.round(s / 60))}m ago`
+  if (s < 86400) return `${Math.round(s / 3600)}h ago`
+  if (s < 86400 * 30) return `${Math.round(s / 86400)}d ago`
+  return `${Math.round(s / 86400 / 30)}mo ago`
+}
+
+// A little cartoon buddy that cheers the commit count
+function CommitBuddy() {
+  return (
+    <svg className="gh-buddy" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="10" y="14" width="44" height="40" rx="13" className="gh-buddy-body" />
+      <circle cx="25" cy="32" r="4" className="gh-buddy-ink" /><circle cx="39" cy="32" r="4" className="gh-buddy-ink" />
+      <circle cx="26.3" cy="30.6" r="1.3" fill="#fff" /><circle cx="40.3" cy="30.6" r="1.3" fill="#fff" />
+      <path d="M25 41 q7 6 14 0" className="gh-buddy-line" />
+      <circle cx="19" cy="40" r="3" className="gh-buddy-cheek" /><circle cx="45" cy="40" r="3" className="gh-buddy-cheek" />
+      <path d="M32 14 v-7" className="gh-buddy-line" /><circle cx="32" cy="6" r="3.5" className="gh-buddy-tip" />
+      <path className="gh-buddy-arm gh-buddy-line" d="M54 34 q8 -4 6 -13" />
+    </svg>
+  )
+}
 
 export default function ContributionGraph() {
   const [data, setData] = useState(null)
   const [failed, setFailed] = useState(false)
-  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear())
+  const [tip, setTip] = useState(null)
 
+  // Newest of: this browser's cache, the snapshot saved with the build, then a live refresh from GitHub
+  // when both are older than 6 hours. A failed refresh keeps whatever is already showing.
   useEffect(() => {
     let cancelled = false
-    const loadContributions = async () => {
+    const newer = (a, b) => (!a ? b : !b ? a : a.fetchedAt >= b.fetchedAt ? a : b)
+    const load = async () => {
+      let best = readCache()
       try {
-        const response = await fetch(CONTRIBUTIONS_API)
-        if (!response.ok) throw new Error('GitHub contributions request failed')
-        const result = await response.json()
-        if (!Array.isArray(result.contributions) || result.contributions.length === 0) throw new Error('No contribution data returned')
-        if (!cancelled) {
-          setData(result)
-          setFailed(false)
-        }
+        const response = await fetch(SNAPSHOT_URL)
+        if (response.ok) best = newer(best, await response.json())
+      } catch { /* no snapshot */ }
+      if (cancelled) return
+      if (best) setData(best)
+      if (best && Date.now() - best.fetchedAt < CACHE_MS) return
+      try {
+        const live = await fetchActivity()
+        if (!cancelled) { setData(live); writeCache(live) }
       } catch {
-        if (!cancelled) setFailed(true)
+        if (!cancelled && !best) setFailed(true)
       }
     }
-    loadContributions()
-    const refresh = window.setInterval(loadContributions, 60 * 60 * 1000)
-    return () => {
-      cancelled = true
-      window.clearInterval(refresh)
-    }
+    load()
+    return () => { cancelled = true }
   }, [])
 
-  const availableYears = useMemo(() => {
-    if (!data) return []
-    const totalYears = Object.keys(data.total || {}).filter((year) => /^\d{4}$/.test(year)).map(Number)
-    const contributionYears = data.contributions.map((day) => Number(day.date.slice(0, 4)))
-    return [...new Set([...totalYears, ...contributionYears])].sort((a, b) => b - a)
-  }, [data])
-  const activeYear = availableYears.includes(selectedYear) ? selectedYear : availableYears[0]
-
-  const { weeks, monthMarks } = useMemo(() => {
-    if (!data || !activeYear) return { weeks: [], monthMarks: [] }
-    const start = new Date(Date.UTC(activeYear, 0, 1))
-    const dayCount = (Date.UTC(activeYear + 1, 0, 1) - start.getTime()) / 86400000
-    const startOffset = start.getUTCDay()
-    const weekCount = Math.ceil((startOffset + dayCount) / 7)
-    const columns = Array.from({ length: weekCount }, () => Array(7).fill(null))
-    const dayLookup = new Map(data.contributions.filter((day) => Number(day.date.slice(0, 4)) === activeYear).map((day) => [day.date, day]))
-    const marks = []
-    for (let index = 0; index < dayCount; index += 1) {
-      const date = new Date(start.getTime() + index * 86400000)
-      const dateString = date.toISOString().slice(0, 10)
-      const cellIndex = startOffset + index
-      const week = Math.floor(cellIndex / 7)
-      const day = cellIndex % 7
-      columns[week][day] = dayLookup.get(dateString) || { date: dateString, count: 0, level: 0 }
-      if (date.getUTCDate() === 1) marks.push({ label: MONTHS[date.getUTCMonth()], week: week + 1 })
+  const view = useMemo(() => {
+    if (!data) return null
+    const counts = new Map()
+    for (const commit of data.commits) {
+      const key = dayKey(new Date(commit.date))
+      counts.set(key, (counts.get(key) || 0) + 1)
     }
-    return { weeks: columns, monthMarks: marks }
-  }, [data, activeYear])
+    // 53 week columns ending this week, Sunday first, like GitHub
+    const today = new Date(); today.setHours(0, 0, 0, 0)
+    const start = new Date(today); start.setDate(start.getDate() - 364 - start.getDay())
+    const max = Math.max(1, ...counts.values())
+    const level = (n) => (n === 0 ? 0 : n <= Math.ceil(max * 0.25) ? 1 : n <= Math.ceil(max * 0.5) ? 2 : n <= Math.ceil(max * 0.75) ? 3 : 4)
+    const weeks = []; const months = []
+    let streak = 0, longest = 0, busiest = { n: 0, date: null }
+    for (let d = new Date(start), i = 0; d <= today; d.setDate(d.getDate() + 1), i += 1) {
+      const w = Math.floor(i / 7)
+      if (!weeks[w]) weeks[w] = []
+      const n = counts.get(dayKey(d)) || 0
+      weeks[w].push({ date: new Date(d), n, level: level(n) })
+      if (d.getDate() === 1) months.push({ label: MONTHS[d.getMonth()], week: w })
+      streak = n ? streak + 1 : 0
+      longest = Math.max(longest, streak)
+      if (n > busiest.n) busiest = { n, date: new Date(d) }
+    }
+    const langCount = {}
+    for (const lang of data.languages) langCount[lang] = (langCount[lang] || 0) + 1
+    const languages = Object.entries(langCount).sort((a, b) => b[1] - a[1])
+    const recent = [...data.commits].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5)
+    const repos = new Set(data.commits.map((c) => c.repo)).size
+    return { weeks, months, total: data.commits.length, longest, busiest, languages, langTotal: data.languages.length, recent, repos }
+  }, [data])
 
-  const total = activeYear ? data?.total?.[activeYear] ?? data?.contributions?.filter((day) => Number(day.date.slice(0, 4)) === activeYear).reduce((sum, day) => sum + day.count, 0) ?? 0 : 0
+  const showTip = (event) => {
+    const cell = event.target.closest('[data-n]')
+    if (!cell) return
+    const box = event.currentTarget.getBoundingClientRect(), r = cell.getBoundingClientRect()
+    const n = Number(cell.dataset.n)
+    setTip({ x: r.left - box.left + r.width / 2, y: r.top - box.top, text: `${n === 0 ? 'No' : n} commit${n === 1 ? '' : 's'}`, date: cell.dataset.date })
+  }
 
   return (
-    <div className="card contribution-card reveal">
-      <div className="contribution-head">
-        <div><span className="card-kicker">Last 12 months</span><h3>What I’ve been coding lately</h3></div>
-        <a className="contribution-profile-link" href={GITHUB_PROFILE} target="_blank" rel="noreferrer"><Github size={14} /> GitHub profile <ArrowUpRight size={13} /></a>
+    <div className="gh-toon reveal">
+      <div className="gh-head">
+        <div className="gh-who">
+          {data?.avatar ? <img className="gh-avatar" src={data.avatar} alt="" width="56" height="56" /> : <span className="gh-avatar gh-avatar-empty"><Github size={24} /></span>}
+          <div>
+            <span className="gh-kicker">Last 12 months on GitHub</span>
+            <h3>@{GITHUB_USERNAME}</h3>
+          </div>
+        </div>
+        <div className="gh-head-right">
+          {view && <span className="gh-bubble"><b>{view.total}</b> commits this year!</span>}
+          <CommitBuddy />
+          <a className="gh-button" href={GITHUB_PROFILE} target="_blank" rel="noreferrer"><Github size={15} /> Profile <ArrowUpRight size={14} /></a>
+        </div>
       </div>
-      {weeks.length ? (
-        <div className="contribution-content">
-          <div className="contribution-calendar">
-            <div className="contribution-summary">{total.toLocaleString()} contributions in {activeYear}</div>
-            <div className="contribution-graph">
-              <div className="graph-months" style={{ '--week-count': weeks.length }}>
-                {monthMarks.map((month, index) => <span key={`${month.label}-${index}`} style={{ gridColumn: month.week }}>{month.label}</span>)}
+
+      {view ? (
+        <>
+          <div className="gh-stickers">
+            <div className="gh-sticker" style={{ '--sk': '#fde047' }}><GitCommitHorizontal size={18} /><b>{view.total}</b><span>commits</span></div>
+            <div className="gh-sticker" style={{ '--sk': '#fda4af' }}><Flame size={18} /><b>{view.longest} day{view.longest === 1 ? '' : 's'}</b><span>longest streak</span></div>
+            <div className="gh-sticker" style={{ '--sk': '#86efac' }}><Trophy size={18} /><b>{view.busiest.n}</b><span>busiest day{view.busiest.date ? ` · ${MONTHS[view.busiest.date.getMonth()]} ${view.busiest.date.getDate()}` : ''}</span></div>
+            <div className="gh-sticker" style={{ '--sk': '#93c5fd' }}><FolderGit2 size={18} /><b>{view.repos}</b><span>active repos of {data.publicRepos}</span></div>
+          </div>
+
+          <div className="gh-board">
+            <div className="gh-scroll">
+              <div className="gh-months" style={{ '--weeks': view.weeks.length }}>
+                {view.months.map((m) => <span key={`${m.label}${m.week}`} style={{ gridColumn: m.week + 1 }}>{m.label}</span>)}
               </div>
-              <div className="graph-body">
-                <div className="graph-days"><span /><span>MON</span><span /><span>WED</span><span /><span>FRI</span><span /></div>
-                <div className="graph-weeks" style={{ '--week-count': weeks.length }}>
-                  {weeks.map((week, weekIndex) => <div className="graph-week" key={weekIndex} style={{ '--w': weekIndex }}>
-                    {week.map((day, dayIndex) => <span
-                      className={`graph-cell ${day ? `intensity-${day.level}` : 'graph-cell-empty'}`}
-                      key={dayIndex}
-                      title={day ? `${day.date}: ${day.count} contribution${day.count === 1 ? '' : 's'}` : undefined}
-                      aria-label={day ? `${day.date}: ${day.count} contributions` : undefined}
-                    />)}
-                  </div>)}
+              <div className="gh-grid-wrap">
+                <div className="gh-days"><span /><span>Mon</span><span /><span>Wed</span><span /><span>Fri</span><span /></div>
+                <div className="gh-grid" style={{ '--weeks': view.weeks.length }} onPointerOver={showTip} onPointerLeave={() => setTip(null)}>
+                  {view.weeks.map((week, w) => (
+                    <div className="gh-week" key={w} style={{ '--w': w }}>
+                      {week.map((day) => <span key={day.date.getTime()} className="gh-cell" data-l={day.level} data-n={day.n} data-date={`${MONTHS[day.date.getMonth()]} ${day.date.getDate()}, ${day.date.getFullYear()}`} />)}
+                    </div>
+                  ))}
+                  {tip && <span className="gh-tip" style={{ left: tip.x, top: tip.y }}><b>{tip.text}</b> on {tip.date}</span>}
                 </div>
               </div>
-              <div className="graph-legend"><span>LESS</span>{[0, 1, 2, 3, 4].map((level) => <i className={`graph-cell intensity-${level}`} key={level} />)}<span>MORE</span></div>
+            </div>
+            <div className="gh-legend"><span>Less</span>{[0, 1, 2, 3, 4].map((l) => <i key={l} className="gh-cell" data-l={l} />)}<span>More</span></div>
+          </div>
+
+          <div className="gh-panels">
+            <div className="gh-panel">
+              <span className="gh-panel-title">Recent activity</span>
+              <ul className="gh-feed">
+                {view.recent.map((c) => (
+                  <li key={c.date + c.repo}>
+                    <span className="gh-dot" />
+                    <span className="gh-feed-text"><b>{c.message}</b><small><em>{c.repo}</em> · {ago(c.date)}</small></span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="gh-panel">
+              <span className="gh-panel-title">Languages in my repos</span>
+              <span className="gh-langbar">{view.languages.map(([lang, n]) => <i key={lang} style={{ flex: n, background: LANG_COLORS[lang] || '#9ca3af' }} title={lang} />)}</span>
+              <ul className="gh-langs">
+                {view.languages.map(([lang, n]) => <li key={lang}><i style={{ background: LANG_COLORS[lang] || '#9ca3af' }} />{lang}<small>{Math.round((n / view.langTotal) * 100)}%</small></li>)}
+              </ul>
             </div>
           </div>
-          <nav className="contribution-years" aria-label="Select contribution year">
-            {availableYears.map((year) => <button className={activeYear === year ? 'selected' : ''} aria-pressed={activeYear === year} key={year} onClick={() => setSelectedYear(year)}>{year}</button>)}
-          </nav>
-        </div>
+        </>
       ) : failed ? (
-        <div className="contribution-fallback graph-fallback-anim">
-          <img src={`https://ghchart.rshah.org/292929/${GITHUB_USERNAME}`} alt={`GitHub contribution calendar for ${GITHUB_USERNAME}`} />
-          <span>Live GitHub calendar · last 12 months</span>
-        </div>
+        <div className="gh-empty"><CommitBuddy /><p>GitHub isn’t answering right now. <a href={GITHUB_PROFILE} target="_blank" rel="noreferrer">See my profile <ArrowUpRight size={13} /></a></p></div>
       ) : (
-        <div className="contribution-loading" aria-live="polite">Loading GitHub contributions…</div>
+        <div className="gh-empty gh-loading" aria-live="polite"><CommitBuddy /><p>Fetching my commits from GitHub…</p></div>
       )}
-      <p className="contribution-caption">{weeks.length ? `GitHub activity for @${GITHUB_USERNAME} · Updates automatically (data may be cached for up to an hour).` : failed ? <>Live graph from GitHub’s public profile data. <a href={GITHUB_PROFILE} target="_blank" rel="noreferrer">View profile <ArrowUpRight size={12} /></a></> : <a href={GITHUB_PROFILE} target="_blank" rel="noreferrer">View @{GITHUB_USERNAME} on GitHub <ArrowUpRight size={12} /></a>}</p>
+      <p className="gh-caption">Counts my public commits across my GitHub repositories, straight from GitHub. Refreshes every few hours.</p>
     </div>
   )
 }

@@ -185,20 +185,25 @@ export function initEffects() {
   // The band only animates while it is on screen
   let bandVisible = false
   if (track) {
-    const bandIo = new IntersectionObserver(([entry]) => { bandVisible = entry.isIntersecting })
+    const bandIo = new IntersectionObserver(([entry]) => { bandVisible = entry.isIntersecting; if (bandVisible) wakeLoop() })
     bandIo.observe(track)
     cleanups.push(() => bandIo.disconnect())
   }
 
-  // Per-frame loop: only writes transforms (never reads layout) and skips anything that has settled
+  // Per-frame loop: only writes transforms (never reads layout) and skips anything that has settled.
+  // It sleeps once nothing is moving (a still cursor, settled parallax, the band off screen), so a
+  // still page asks the browser for no frames at all; pointer movement or the band coming into view wakes it.
   let frame = 0
   const loop = () => {
+    let busy = false
     if (ring && (Math.abs(cursor.x - cursor.rx) > 0.1 || Math.abs(cursor.y - cursor.ry) > 0.1)) {
+      busy = true
       cursor.rx += (cursor.x - cursor.rx) * 0.2
       cursor.ry += (cursor.y - cursor.ry) * 0.2
       ring.style.transform = `translate3d(${cursor.rx.toFixed(1)}px, ${cursor.ry.toFixed(1)}px, 0)`
     }
     if (depthEls.length && (Math.abs(pointer.x - pointer.sx) > 0.0005 || Math.abs(pointer.y - pointer.sy) > 0.0005)) {
+      busy = true
       pointer.sx += (pointer.x - pointer.sx) * 0.06
       pointer.sy += (pointer.y - pointer.sy) * 0.06
       for (const el of depthEls) {
@@ -207,6 +212,7 @@ export function initEffects() {
       }
     }
     if (track && half && bandVisible) {
+      busy = true
       const y = getScrollY()
       velocity += ((y - lastY) - velocity) * 0.12
       lastY = y
@@ -215,10 +221,12 @@ export function initEffects() {
       const skew = Math.max(-10, Math.min(10, -velocity * 0.35))
       track.style.transform = `translate3d(${bandX.toFixed(1)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`
     }
-    frame = requestAnimationFrame(loop)
+    frame = busy ? requestAnimationFrame(loop) : 0
   }
+  function wakeLoop() { if (!frame) { lastY = getScrollY(); frame = requestAnimationFrame(loop) } }
+  on(window, 'pointermove', wakeLoop, { passive: true })
   frame = requestAnimationFrame(loop)
-  cleanups.push(() => cancelAnimationFrame(frame))
+  cleanups.push(() => { cancelAnimationFrame(frame); frame = 1 })
 
   if (!finePointer) return () => cleanups.forEach((fn) => fn())
 

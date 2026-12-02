@@ -52,9 +52,10 @@ export default function HeroField() {
       ctx.globalAlpha = 1
     }
 
+    // The loop runs only while the hero is on screen; off screen it stops asking for frames at all
     const loop = (time) => {
-      if (visible) draw(time)
-      frame = requestAnimationFrame(loop)
+      draw(time)
+      frame = visible ? requestAnimationFrame(loop) : 0
     }
 
     const onMove = (event) => {
@@ -70,7 +71,10 @@ export default function HeroField() {
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     const sizeWatch = new ResizeObserver(resize)
     sizeWatch.observe(canvas)
-    const viewWatch = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting })
+    const viewWatch = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible && !frame && !reduced) frame = requestAnimationFrame(loop)
+    })
     viewWatch.observe(canvas)
 
     if (reduced) {

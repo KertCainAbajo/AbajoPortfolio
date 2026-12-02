@@ -19,7 +19,7 @@ import { initEffects } from './lib/effects.js'
 import Preloader from './components/Preloader.jsx'
 import HeroField from './components/HeroField.jsx'
 import SplitText, { ScrubText } from './components/SplitText.jsx'
-import { siHtml5, siCss, siJavascript, siReact, siTypescript, siPhp, siLaravel, siMysql, siMongodb, siFlutter, siDart, siGit, siGithub, siPostman, siExpo, siPhpmyadmin, siVite, siFontawesome, siGoogle, siRender, siCloudflare, siApache, siPwa, siReactrouter, siNodedotjs, siExpress, siLivewire, siTailwindcss, siNginx, siPostgresql, siSupabase, siDocker, siChartdotjs, siBrevo, siAxios, siReactquery, siLeaflet, siCapacitor, siResend, siVitest, siTestinglibrary, siVercel, siOpenapiinitiative, siComposer, siAlpinedotjs, siGoogleanalytics } from 'simple-icons'
+import { siGithubpages, siWebrtc, siThreedotjs, siHtml5, siCss, siJavascript, siReact, siTypescript, siPhp, siLaravel, siMysql, siMongodb, siFlutter, siDart, siGit, siGithub, siPostman, siExpo, siPhpmyadmin, siVite, siFontawesome, siGoogle, siRender, siCloudflare, siApache, siPwa, siReactrouter, siNodedotjs, siExpress, siLivewire, siTailwindcss, siNginx, siPostgresql, siSupabase, siDocker, siChartdotjs, siBrevo, siAxios, siReactquery, siLeaflet, siCapacitor, siResend, siVitest, siTestinglibrary, siVercel, siOpenapiinitiative, siComposer, siAlpinedotjs, siGoogleanalytics } from 'simple-icons'
 
 // Order on the page: the three live projects first, then the rest
 const projects = [
@@ -202,6 +202,27 @@ const projects = [
         ['Hosting', [['Docker', siDocker], ['Render', siRender]]],
       ],
     }, mock: 'habit', url: '', title: 'PocketPlan', category: 'Student budgeting app', symbol: '₱', description: 'A free budgeting app that turns a student allowance into a clear daily limit, so the money lasts until the next one.', tags: ['Android app', 'Budgeting', 'For students'] },
+  { platform: 'web', number: 11, accent: '#65a30d', live: 'https://kertcainabajo.github.io/PickleBall-Game/', demo: 'pickle', details: {
+      overview: 'Pickle Rally is a pickleball game that runs in the browser and follows the official USA Pickleball rules. You can play singles or doubles against computer players at three levels, practise with a ball machine, enter a tournament, learn the rules in short lessons, or play a friend on the same keyboard or online with a room code. It runs in 3D when the computer can handle it and switches to a lighter 2D view when it cannot.',
+      facts: [['Modes', 'Match · Tournament · Practice · Online'], ['Players', 'Singles or doubles'], ['Rules', 'Official, side-out or rally scoring'], ['Graphics', '3D, with a 2D fallback'], ['Hosting', 'GitHub Pages'], ['Needs', 'Just a browser']],
+      features: [
+        ['Real rules', 'Two-bounce rule, kitchen faults, serve clock, side-out and rally scoring, and doubles server numbers, all called by the game.'],
+        ['Computer players', 'Beginner, intermediate and advanced opponents and partners that use the same shots and controls as you.'],
+        ['Practice drills', 'Serving, returns, dinking, volleys and court positioning against a ball machine, with your score and streak.'],
+        ['Tournament', 'An 8-player bracket from quarterfinal to final, saved between visits.'],
+        ['Lessons and quiz', 'Eight short lessons on the rules, each with a matching drill, plus a scoring quiz.'],
+        ['Play with friends', 'Two players on one keyboard, or online with a 5-letter room code or link.'],
+        ['Runs anywhere', 'Realistic 3D on a graphics card, an automatic switch to 2D on slower devices, and touch controls on phones.'],
+        ['Tested rules engine', '30 automated tests check the scoring and the rules.'],
+      ],
+      flow: ['Pick a mode', 'Choose singles or doubles and the level', 'Serve and rally with the keyboard', 'The game calls faults and keeps score', 'Practise and learn between matches'],
+      stack: [
+        ['Game', [['JavaScript (no build step)', siJavascript], ['HTML', siHtml5], ['CSS', siCss]]],
+        ['Graphics', [['Three.js (3D)', siThreedotjs], ['Canvas 2D fallback'], ['Web Audio sound effects']]],
+        ['Online play', [['PeerJS', siWebrtc], ['WebRTC (browser to browser)', siWebrtc]]],
+        ['Hosting', [['GitHub Pages', siGithubpages]]],
+      ],
+    }, mock: 'scan', url: '', title: 'Pickle Rally', category: 'Browser pickleball game', symbol: '●', description: 'A pickleball game for the browser, played to official rules, with computer players, practice drills, tournaments and online play.', tags: ['Browser game', '3D', 'Online play'] },
   { platform: 'web', number: 2, accent: '#6366f1', mock: 'calendar', url: 'RPIC · Defense schedule', title: 'RPIC Research Management System', category: 'Research management', symbol: 'R/', description: 'Keeps research papers, defense schedules, files, and publications in one place, so nothing gets lost along the way.', tags: ['Research', 'Scheduling', 'Data organization'] },
   { platform: 'mobile', number: 6, accent: '#10b981', mock: 'habit', url: '', details: { stack: [['Mobile app', [['Flutter', siFlutter], ['Dart', siDart]]]] }, title: 'TechSustain', category: 'Flutter app', symbol: '↗', description: 'A Flutter app that helps people build small eco-friendly habits, with simple tips and a personal tracker.', tags: ['Flutter', 'Sustainability', 'Habit tracking'] },
 
@@ -232,7 +253,7 @@ const leadership = [
   { years: '2024 — 2025', role: 'Officer · Auditor', org: 'College of Computer Studies', mark: 'CCS' },
   { years: '2023 — 2024', role: 'Officer · Legislative', org: 'Society of Information Technology Education Students', mark: 'SITES' },
 ]
-const stats = [['10', 'Projects built'], ['16', 'Tools & technologies'], ['02', 'Leadership roles']]
+const stats = [['11', 'Projects built'], ['16', 'Tools & technologies'], ['02', 'Leadership roles']]
 const statement = ['Web development', 'Mobile apps', 'System design', 'Clean design', 'Problem solving']
 const floaters = [{ tech: siReact, label: 'React', cls: 'float-a', depth: 30 }, { tech: siFlutter, label: 'Flutter', cls: 'float-b', depth: -40 }, { tech: siLaravel, label: 'Laravel', cls: 'float-c', depth: 24 }]
 
@@ -364,7 +385,7 @@ function App() {
           <Leadership items={leadership} />
         </Section>
 
-        <Section id="projects" number="05" title="Selected projects" eyebrow="Work" description="Seven web apps and three mobile apps I built from 2023 to 2026, each one for a real need." className="projects-section">
+        <Section id="projects" number="05" title="Selected projects" eyebrow="Work" description="Eight web apps and three mobile apps I built from 2023 to 2026, each one for a real need." className="projects-section">
           <ProjectShowcase projects={projects} />
         </Section>
 
