@@ -3132,3 +3132,244 @@ html[data-theme]:root body .statement-track span:nth-child(4n + 4) b { backgroun
 html[data-theme]:root body .statement-track i { font-size: .7em; color: var(--toon-pink); -webkit-text-stroke: 2px #1b1b1f }
 @media (max-width: 760px) { html[data-theme]:root body .statement { margin-inline: -56px; padding: 16px 0 } }
 html[data-theme]:root body .statement-track span { outline: 0 }
+
+/* Cartoon theme: About section */
+html[data-theme]:root body .card-mesh { display: none }
+html[data-theme]:root body .me-intro { background: radial-gradient(color-mix(in srgb, var(--toon-blue) 35%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, var(--card) }
+html[data-theme]:root body .kicker-icon, html[data-theme]:root body .me-note-icon, html[data-theme]:root body .icon-tile {
+  border: 2px solid var(--line); border-radius: 12px; background: var(--toon-blue); color: #1b1b1f; box-shadow: 3px 3px 0 var(--drop); transform: rotate(-3deg) }
+html[data-theme]:root body .me-pair > :last-child .me-note-icon { background: var(--toon-pink); transform: rotate(3deg) }
+html[data-theme]:root body .me-note-icon svg, html[data-theme]:root body .kicker-icon svg { color: #1b1b1f }
+html[data-theme]:root body .me-fact { border: 2px solid var(--line); background: var(--toon-yellow); color: #1b1b1f; font-weight: 600; box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .me-fact:nth-child(2) { background: var(--toon-blue) }
+html[data-theme]:root body .me-fact:nth-child(3) { background: var(--toon-green) }
+html[data-theme]:root body .me-fact:nth-child(4) { background: var(--toon-pink) }
+html[data-theme]:root body .me-fact svg { color: #1b1b1f }
+
+/* Education + timeline */
+html[data-theme]:root body .education-icon { border: 2.5px solid var(--line); background: var(--toon-yellow); color: #1b1b1f; box-shadow: 4px 4px 0 var(--drop); transform: rotate(-4deg) }
+html[data-theme]:root body .me-steps-line { height: 4px; top: 5px; background: color-mix(in srgb, var(--line) 18%, transparent) }
+html[data-theme]:root body .me-steps-line i { background: var(--toon-pink); box-shadow: inset 0 0 0 1.5px var(--line) }
+html[data-theme]:root body .me-dot { width: 18px; height: 18px; border: 2.5px solid var(--line); background: var(--toon-yellow); box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .me-steps li:nth-child(2) .me-dot { background: var(--toon-blue) }
+html[data-theme]:root body .me-steps li:nth-child(3) .me-dot { background: var(--toon-green) }
+html[data-theme]:root body .me-steps li:nth-child(4) .me-dot { background: var(--toon-pink) }
+html[data-theme]:root body .me-journey.is-visible .me-dot { animation-name: toon-dot }
+@keyframes toon-dot { from { transform: scale(.4) } 60% { transform: scale(1.25) } to { transform: scale(1) } }
+html[data-theme]:root body .me-steps b { font: 700 16px var(--display) }
+
+/* Developer pass: striped lanyard, inked clip and photo ring, sticker hint */
+html[data-theme]:root body .me-strap { border: 2.5px solid var(--line); background: repeating-linear-gradient(180deg, var(--toon-yellow) 0 10px, #1b1b1f 10px 14px) }
+html[data-theme]:root body .me-clip { border: 2.5px solid var(--line); background: #e9e4d8; box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .me-clip:after { background: #1b1b1f }
+html[data-theme]:root body .me-photo { border: 3px solid var(--line); box-shadow: 4px 4px 0 var(--drop); background: var(--toon-blue) }
+html[data-theme]:root body .me-badge { border-width: 3px; border-radius: 22px }
+html[data-theme]:root body .me-hint { border: 2px solid var(--line); background: var(--toon-yellow); color: #1b1b1f; font-weight: 700; box-shadow: 3px 3px 0 var(--drop) }
+
+/* Background: flat cartoon rays instead of soft glowing blobs */
+html[data-theme]:root body .me-blob, html[data-theme]:root body .me-pointer, html[data-theme]:root body .me-dust { display: none }
+html[data-theme]:root body .me-rays { background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--toon-yellow) 35%, transparent) 0 5deg, transparent 5deg 15deg); opacity: .6 }
+
+/* Cartoon theme: Tech stack. Layer colours: 1 Frontend yellow, 2 Backend blue, 3 Mobile green */
+html[data-theme]:root body .layers-visual { border: 2.5px solid var(--line); box-shadow: 6px 6px 0 var(--drop);
+  background: radial-gradient(color-mix(in srgb, var(--line) 10%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, #cfeaff }
+html[data-theme="dark"]:root body .layers-visual { background: radial-gradient(color-mix(in srgb, var(--line) 8%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, #2d2756 }
+html[data-theme]:root body .layers-visual:before, html[data-theme]:root body .layers-visual:after { display: none }
+html[data-theme]:root body .layer-plate { border: 3px solid #1b1b1f; background: var(--toon-yellow); box-shadow: none; opacity: 1 }
+html[data-theme]:root body .layer-plate:nth-child(2) { background: var(--toon-blue) }
+html[data-theme]:root body .layer-plate:nth-child(3) { background: var(--toon-green) }
+html[data-theme]:root body .layer-plate:before { background: #1b1b1f }
+html[data-theme]:root body .layer-plate[data-on] { opacity: 1; border-color: #1b1b1f }
+html[data-theme]:root body .plate-logo { border: 2.5px solid #1b1b1f; background: #fff; box-shadow: 3px 3px 0 #1b1b1f }
+html[data-theme]:root body .layers-caption { border: 2px solid var(--line); background: var(--toon-yellow); color: #1b1b1f; font-weight: 700; box-shadow: 3px 3px 0 var(--drop) }
+
+html[data-theme]:root body .layers-tab { --tab: var(--toon-yellow); border: 2px solid var(--line); background: var(--card-2); box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .layers-tab:nth-child(2) { --tab: var(--toon-blue) }
+html[data-theme]:root body .layers-tab:nth-child(3) { --tab: var(--toon-green) }
+html[data-theme]:root body .layers-tab .icon-tile, html[data-theme]:root body .layers-tab[data-on] .icon-tile { background: var(--tab); color: #1b1b1f; transform: rotate(-4deg) }
+html[data-theme]:root body .layers-tab[data-on] { background: var(--tab); box-shadow: 5px 5px 0 var(--drop); transform: translate(-2px, -2px) }
+html[data-theme]:root body .layers-tab[data-on] .icon-tile { background: #fff }
+html[data-theme]:root body .layers-tab[data-on] .layers-tab-copy b, html[data-theme]:root body .layers-tab[data-on] em { color: #1b1b1f }
+html[data-theme]:root body .layers-tab em { font: 700 12px var(--display) }
+
+html[data-theme]:root body .tool-tile { border: 2px solid var(--line); background: var(--card-2); box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .tool-logo { border: 2px solid #1b1b1f; background: #fff; box-shadow: 2px 2px 0 #1b1b1f }
+html[data-theme]:root body .tool-copy b { font-family: var(--display) }
+html[data-theme]:root body .layers-foot { border-top: 2px dashed color-mix(in srgb, var(--line) 35%, transparent) }
+
+/* Cartoon theme: Skills. Each skill keeps its own sticker colour */
+html[data-theme]:root body .skill-tab { --sk: var(--toon-yellow); border: 2px solid transparent; border-radius: 16px; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), background-color .2s, box-shadow .2s }
+html[data-theme]:root body .skill-tab:nth-child(7n + 2) { --sk: var(--toon-blue) }
+html[data-theme]:root body .skill-tab:nth-child(7n + 3) { --sk: var(--toon-green) }
+html[data-theme]:root body .skill-tab:nth-child(7n + 4) { --sk: var(--toon-pink) }
+html[data-theme]:root body .skill-tab:nth-child(7n + 5) { --sk: var(--toon-purple) }
+html[data-theme]:root body .skill-tab:nth-child(7n + 6) { --sk: var(--toon-orange) }
+html[data-theme]:root body .skill-tab:nth-child(7n + 7) { --sk: #63e6be }
+html[data-theme]:root body .skill-tab:hover { background: color-mix(in srgb, var(--sk) 22%, transparent) }
+html[data-theme]:root body .skill-tab-no { font: 700 14px var(--display); color: var(--text-3) }
+html[data-theme]:root body .skill-tab-icon { border: 2px solid var(--line); background: var(--sk); color: #1b1b1f; box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .skill-tab-name { font-family: var(--display); font-weight: 600; font-size: 16px }
+html[data-theme]:root body .skill-tab[data-on] { border-color: var(--line); background: var(--sk); color: #1b1b1f; box-shadow: 5px 5px 0 var(--drop); transform: translateX(6px) rotate(-.6deg) }
+html[data-theme]:root body .skill-tab[data-on] .skill-tab-no { color: #1b1b1f }
+html[data-theme]:root body .skill-tab[data-on] .skill-tab-icon { background: #fff; color: #1b1b1f; border-color: #1b1b1f; transform: rotate(-8deg) }
+html[data-theme]:root body .skill-tab-bar { height: 5px; left: 12px; width: calc(100% - 24px); bottom: 6px; border-radius: 4px; background: #1b1b1f }
+
+html[data-theme]:root body .skill-stage-visual { border: 2.5px solid var(--line);
+  background: radial-gradient(color-mix(in srgb, var(--line) 10%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, #cfeaff }
+html[data-theme="dark"]:root body .skill-stage-visual { background: radial-gradient(color-mix(in srgb, var(--line) 8%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, #2d2756 }
+html[data-theme]:root body .skill-stage-visual:before, html[data-theme]:root body .skill-stage-visual:after { display: none }
+html[data-theme]:root body .sx-window, html[data-theme]:root body .sx-page, html[data-theme]:root body .sx-term { border: 2.5px solid var(--line); box-shadow: 6px 6px 0 var(--drop) }
+html[data-theme]:root body .sx-phone { border: 3px solid var(--line); box-shadow: 6px 6px 0 var(--drop) }
+html[data-theme]:root body .sx-bar { border-bottom: 2px solid var(--line) }
+html[data-theme]:root body .skill-stage-copy h3 { font-family: var(--display) }
+
+/* Cartoon theme: Projects (glance panel, carousel slides, highlights, rail) */
+html[data-theme]:root body .glance-total b { font-family: var(--display); text-shadow: 4px 4px 0 var(--toon-pink) }
+html[data-theme]:root body .glance-ring svg { width: 52px; height: 52px }
+html[data-theme]:root body .glance-ring circle { stroke: var(--line); stroke-width: 8 }
+html[data-theme]:root body .glance-ring circle + circle { stroke: #40c057; stroke-width: 4.5 }
+html[data-theme]:root body .glance-bar { height: 16px; gap: 0; overflow: hidden; border: 2.5px solid var(--line); border-radius: 999px; box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .glance-bar i { border-radius: 0; background: var(--toon-yellow) }
+html[data-theme]:root body .glance-bar i + i { border-left: 2.5px solid var(--line); background: var(--toon-blue) }
+html[data-theme]:root body .glance-legend i { width: 12px; height: 12px; border: 2px solid var(--line); border-radius: 4px; background: var(--toon-yellow) }
+html[data-theme]:root body .glance-legend span + span i { background: var(--toon-blue) }
+html[data-theme]:root body .glance-thumb { border: 2px solid var(--line); box-shadow: none }
+
+html[data-theme]:root body .slide-frame { border: 3px solid var(--line); box-shadow: 8px 8px 0 var(--drop);
+  background: radial-gradient(color-mix(in srgb, var(--line) 9%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, color-mix(in srgb, var(--pc) 24%, var(--card)) }
+html[data-theme]:root body .slide[data-pos="0"] .slide-frame { border-color: var(--line) }
+html[data-theme]:root body .slide-glow, html[data-theme]:root body .theater-spot { display: none }
+html[data-theme]:root body .slide-tag { border: 2px solid var(--line); background: var(--card-2); color: var(--text); font-weight: 700; box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .slide-open { border: 2.5px solid var(--line); box-shadow: 3px 3px 0 var(--drop); font-family: var(--display); font-weight: 600 }
+html[data-theme]:root body .theater-hint { border: 2px solid var(--line); background: var(--toon-yellow); color: #1b1b1f; font-weight: 700; box-shadow: 3px 3px 0 var(--drop) }
+
+html[data-theme]:root body .ti-highlights { border-top: 0; gap: 8px }
+html[data-theme]:root body .ti-highlights li { padding: 6px 2px; border-bottom: 0; font-family: var(--display); font-size: 16px }
+html[data-theme]:root body .ti-highlights li span { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 2px solid var(--line); border-radius: 50%; background: var(--pc); color: #fff;
+  font: 700 12px var(--display); text-shadow: 0 1px 0 rgb(0 0 0 / .3); box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .ti-highlights li:nth-child(2) span { transform: rotate(-6deg) }
+html[data-theme]:root body .ti-highlights li:nth-child(3) span { transform: rotate(5deg) }
+
+html[data-theme]:root body .rail-live { border: 2px solid #1b1b1f; background: var(--toon-green); color: #1b1b1f; font-weight: 700; box-shadow: 2px 2px 0 #1b1b1f }
+html[data-theme]:root body .rail-text b { font-family: var(--display) }
+html[data-theme]:root body .rail-progress { height: 8px; border: 2px solid var(--line); border-radius: 999px; background: var(--card-2); box-sizing: content-box }
+html[data-theme]:root body .rail-progress i { background: var(--toon-pink) }
+
+/* Cartoon theme: Interests. Each panel has its own sticker colour: closed panels are coloured strips,
+   the open one is paper tinted with its colour, with inked mini-demos */
+html[data-theme]:root body .interest-panel { --ic: var(--toon-yellow); border: 2.5px solid var(--line); box-shadow: 5px 5px 0 var(--drop);
+  background: radial-gradient(rgb(27 27 31 / .1) 1.3px, transparent 1.8px) 0 0 / 14px 14px, var(--ic) }
+html[data-theme]:root body .interest-panel:nth-child(2) { --ic: var(--toon-blue) }
+html[data-theme]:root body .interest-panel:nth-child(3) { --ic: var(--toon-green) }
+html[data-theme]:root body .interest-panel:nth-child(4) { --ic: var(--toon-pink) }
+html[data-theme]:root body .interest-panel:nth-child(5) { --ic: var(--toon-purple) }
+html[data-theme]:root body .interest-panel:not([data-open]):hover { transform: translateY(-4px) rotate(-.8deg) }
+html[data-theme]:root body .interest-panel[data-open] { box-shadow: 7px 7px 0 var(--drop);
+  background: radial-gradient(color-mix(in srgb, var(--ic) 55%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, var(--card) }
+html[data-theme]:root body .ip-no { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 2.5px solid var(--line); border-radius: 50%; background: var(--card-2);
+  color: var(--text); font: 700 14px var(--display); box-shadow: 2px 2px 0 var(--drop); transform: rotate(-6deg) }
+html[data-theme]:root body .interest-panel[data-open] .ip-no { background: var(--ic); color: #1b1b1f }
+html[data-theme]:root body .ip-vertical { color: #1b1b1f; font: 700 19px var(--display) }
+html[data-theme]:root body .interest-panel .icon-tile, html[data-theme]:root body .interest-panel[data-open] .icon-tile { background: var(--ic); color: #1b1b1f }
+html[data-theme]:root body .ip-body strong { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--text); font-weight: 700; text-shadow: 3px 3px 0 var(--ic) }
+html[data-theme="dark"]:root body .ip-body strong { text-shadow: 3px 3px 0 color-mix(in srgb, var(--ic) 55%, #000) }
+
+/* Mini-demos: inked cards, sticker pills */
+html[data-theme]:root body .ix-card, html[data-theme]:root body .ix-req, html[data-theme]:root body .ix-res, html[data-theme]:root body .ix-case, html[data-theme]:root body .ix-cov, html[data-theme]:root body .ix-pr {
+  border: 2px solid var(--line); background: var(--card-2); box-shadow: 4px 4px 0 var(--drop) }
+html[data-theme]:root body .ix-card svg { stroke: var(--line); stroke-width: 3.5 }
+html[data-theme]:root body .ix-servers i { border: 2px solid var(--line); background: var(--card-2); color: var(--text); font-weight: 700; box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .ix-hint { border: 2px solid var(--line); background: var(--toon-green); color: #1b1b1f; box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .ip-no { flex: none; align-self: flex-start; min-width: 38px; min-height: 38px; line-height: 1 }
+
+/* Cartoon theme: Toolkit orbit. Ring colours match the Tech stack layers: backend blue, frontend yellow, mobile green */
+html[data-theme]:root body .orbit-glow { display: none }
+html[data-theme]:root body .orbit-core { border: 3px solid var(--line); background: var(--toon-yellow); color: #1b1b1f; box-shadow: 5px 5px 0 var(--drop); transform: rotate(-4deg) }
+html[data-theme]:root body .orbit-core b { font-family: var(--display); color: #1b1b1f }
+html[data-theme]:root body .orbit-core small { color: #1b1b1f }
+html[data-theme]:root body .orbit-ring { --rc: var(--toon-blue) }
+html[data-theme]:root body .orbit-ring:nth-child(4) { --rc: var(--toon-yellow) }
+html[data-theme]:root body .orbit-ring:nth-child(5) { --rc: var(--toon-green) }
+html[data-theme]:root body .orbit-ring:before { border: 4px dashed var(--rc); filter: none }
+html[data-theme]:root body .orbit-ring.is-lit:before { border-style: solid; border-color: var(--rc); box-shadow: 0 0 0 2.5px var(--line), inset 0 0 0 2.5px var(--line) }
+html[data-theme]:root body .orbit-bubble { border: 2.5px solid var(--line); background: #fff; box-shadow: 3px 3px 0 var(--drop) }
+
+html[data-theme]:root body .legend-item { --lc: var(--toon-blue) }
+html[data-theme]:root body .legend-item:nth-child(2) { --lc: var(--toon-yellow) }
+html[data-theme]:root body .legend-item:nth-child(3) { --lc: var(--toon-green) }
+html[data-theme]:root body .legend-item .icon-tile, html[data-theme]:root body .legend-item[data-on] .icon-tile { background: var(--lc); color: #1b1b1f }
+html[data-theme]:root body .legend-item[data-on] { background: var(--lc); color: #1b1b1f; box-shadow: 6px 6px 0 var(--drop) }
+html[data-theme]:root body .legend-item[data-on] .icon-tile { background: #fff }
+html[data-theme]:root body .legend-item[data-on] * { color: #1b1b1f }
+html[data-theme]:root body .legend-item[data-on] .legend-logos svg { fill: var(--brand) }
+html[data-theme]:root body .toolkit-total b, html[data-theme]:root body .toolkit-total strong { font-family: var(--display); text-shadow: 3px 3px 0 var(--toon-pink) }
+html[data-theme]:root body .toolkit-total b { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--text); -webkit-text-fill-color: currentColor }
+html[data-theme]:root body .legend-item[data-on] .legend-logos svg { padding: 2px; border: 1.5px solid #1b1b1f; border-radius: 6px; background: #fff; box-sizing: content-box }
+
+/* Cartoon theme: sidebar as a sticker sheet. Each link's icon has its own colour */
+html[data-theme]:root body .side-link { --si: var(--toon-yellow); font-family: var(--display); font-weight: 600; font-size: 15.5px; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), color .2s }
+html[data-theme]:root body .side-link[data-id="education"] { --si: var(--toon-pink) }
+html[data-theme]:root body .side-link[data-id="stack"] { --si: var(--toon-blue) }
+html[data-theme]:root body .side-link[data-id="skills"] { --si: var(--toon-green) }
+html[data-theme]:root body .side-link[data-id="leadership"] { --si: var(--toon-orange) }
+html[data-theme]:root body .side-link[data-id="projects"] { --si: var(--toon-purple) }
+html[data-theme]:root body .side-link[data-id="interests"] { --si: var(--toon-pink) }
+html[data-theme]:root body .side-link[data-id="technologies"] { --si: var(--toon-blue) }
+html[data-theme]:root body .side-link[data-id="contributions"] { --si: var(--toon-green) }
+html[data-theme]:root body .side-link[data-id="contact"] { --si: var(--toon-orange) }
+html[data-theme]:root body .side-icon { border: 2px solid var(--line); border-radius: 9px; background: var(--si); color: #1b1b1f; box-shadow: 2px 2px 0 var(--drop); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1) }
+html[data-theme]:root body .side-link:hover { transform: translateX(3px) }
+html[data-theme]:root body .side-link:hover .side-icon { transform: rotate(-10deg) scale(1.08) }
+html[data-theme]:root body .side-link.active .side-icon { background: #fff; color: #1b1b1f; border: 2px solid #1b1b1f; transform: rotate(-6deg) }
+html[data-theme]:root body .side-link.active { color: #1b1b1f }
+html[data-theme]:root body .side-link.active .side-index { color: #1b1b1f; opacity: .8 }
+html[data-theme]:root body .side-indicator { background: var(--toon-yellow); box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .side-progress { background: rgb(27 27 31 / .2) }
+html[data-theme]:root body .side-progress:before { background: #1b1b1f }
+
+/* Group labels as small tilted tags */
+html[data-theme]:root body .side-group-label { color: var(--text-2); font-weight: 700 }
+html[data-theme]:root body .side-group-label:after { height: 0; border-top: 2px dashed color-mix(in srgb, var(--line) 35%, transparent); background: none }
+
+/* Status card, socials and collapse as stickers that press in */
+html[data-theme]:root body .status-card { border: 2px solid var(--line); background: var(--toon-green); color: #1b1b1f; box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .status-copy strong { font-family: var(--display); color: #1b1b1f }
+html[data-theme]:root body .status-copy small { color: #1b1b1f; opacity: .75 }
+html[data-theme]:root body .status-dot { background: #fff; box-shadow: 0 0 0 2px #1b1b1f }
+html[data-theme]:root body .side-socials a, html[data-theme]:root body .collapse-button { border: 2px solid var(--line); color: #1b1b1f; box-shadow: 3px 3px 0 var(--drop); transition: transform .12s ease, box-shadow .12s ease }
+html[data-theme]:root body .side-socials a { background: var(--toon-purple) }
+html[data-theme]:root body .side-socials a + a { background: var(--toon-pink) }
+html[data-theme]:root body .collapse-button { background: var(--card-2); color: var(--text); font-family: var(--display); font-weight: 600 }
+html[data-theme]:root body .side-socials a:hover, html[data-theme]:root body .collapse-button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--drop) }
+html[data-theme]:root body .side-socials a:active, html[data-theme]:root body .collapse-button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--drop) }
+html[data-theme]:root body .brand-copy strong, html[data-theme]:root body .brand-copy b { font-family: var(--display) }
+
+/* Cartoon theme: the intro. Halftone paper, inked screens and stickers, comic lettering, a chunky progress bar */
+html[data-theme]:root body .preloader { --pre-bg: var(--paper); --pre-fg: var(--text); --pre-dim: var(--text-2); --pre-line: var(--line) }
+html[data-theme]:root body .pre-curtain { background: radial-gradient(color-mix(in srgb, var(--line) 8%, transparent) 1.3px, transparent 1.8px) 0 0 / 20px 20px, var(--paper) }
+html[data-theme]:root body .preloader.is-exit .pre-curtain-top { border-bottom: 4px solid var(--line) }
+html[data-theme]:root body .preloader.is-exit .pre-curtain-bottom { border-top: 4px solid var(--line) }
+html[data-theme]:root body .pre-shot { border: 3px solid var(--line); box-shadow: 6px 6px 0 var(--drop) }
+html[data-theme]:root body .pre-tl b { border: 2.5px solid var(--line); background: var(--toon-yellow); color: #1b1b1f; box-shadow: 3px 3px 0 var(--drop); font-family: var(--display) }
+html[data-theme]:root body .pre-corner { color: var(--text-2); font-weight: 700 }
+html[data-theme]:root body .pre-tr { border: 2.5px solid var(--line); background: var(--toon-green); color: #1b1b1f; box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .pre-tr i { background: #fff; box-shadow: 0 0 0 2px #1b1b1f }
+
+html[data-theme]:root body .pre-avatar-frame { padding: 0; border: 3px solid var(--line); box-shadow: 6px 6px 0 var(--drop) }
+html[data-theme]:root body .pre-avatar-frame:before, html[data-theme]:root body .pre-avatar-frame:after { display: none }
+html[data-theme]:root body .pre-avatar-photo { border-radius: 999px 999px 24px 24px; background: radial-gradient(rgb(27 27 31 / .12) 1.4px, transparent 1.9px) 0 0 / 12px 12px, var(--toon-blue) }
+html[data-theme]:root body .pre-avatar-tag { border: 2.5px solid var(--line); background: var(--card-2); color: var(--text); font-weight: 700; box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .pre-avatar-tag i { box-shadow: 0 0 0 2px var(--line) }
+
+html[data-theme]:root body .pre-kicker { color: var(--text-2); font-weight: 700 }
+html[data-theme]:root body .pre-name { font: 700 clamp(42px, 7.4vw, 112px)/1 var(--display); letter-spacing: -.01em; gap: 0 .24em }
+html[data-theme]:root body .pre-word span { color: var(--text); text-shadow: 5px 5px 0 var(--toon-pink) }
+html[data-theme]:root body .pre-word:last-child span { color: var(--toon-yellow); -webkit-text-stroke: 3px var(--line); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--drop) }
+html[data-theme="dark"]:root body .pre-word span { text-shadow: 5px 5px 0 #6741d9 }
+html[data-theme="dark"]:root body .pre-word:last-child span { -webkit-text-stroke-color: #1b1b1f; text-shadow: 5px 5px 0 #6741d9 }
+html[data-theme]:root body .pre-line { height: 14px; border: 2.5px solid var(--line); border-radius: 999px; background: var(--card-2); box-shadow: 3px 3px 0 var(--drop); box-sizing: content-box }
+html[data-theme]:root body .pre-line i { border-radius: 999px; background: var(--toon-pink) }
+html[data-theme]:root body .pre-line:after { display: none }
+html[data-theme]:root body .pre-stage-label { padding: 5px 12px; border: 2px solid var(--line); border-radius: 999px; background: var(--toon-yellow); color: #1b1b1f; font-weight: 700; box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .pre-count { font-family: var(--display); color: var(--text); text-shadow: 4px 4px 0 var(--toon-yellow) }
+html[data-theme]:root body .pre-hint { color: var(--text-2); font-weight: 700 }

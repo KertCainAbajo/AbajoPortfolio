@@ -414,7 +414,6 @@ function App() {
         <div className="footer-mark reveal" aria-hidden="true"><SplitText text="Kert Cain Abajo" /></div>
         <footer className="site-footer">
           <a className="footer-brand" href="#top"><span className="brand-mark">KA</span> Kert Cain Abajo</a>
-          <span>Built with React · Davao City, PH · © 2026</span>
           <a href="#top">Back to top ↑</a>
         </footer>
       </main>
