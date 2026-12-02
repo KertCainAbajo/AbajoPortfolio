@@ -2967,3 +2967,168 @@ html:not([data-theme="dark"]) .glance { background: linear-gradient(160deg, #fff
   .gh-langs { grid-template-columns: 1fr }
 }
 @media (prefers-reduced-motion: reduce) { .gh-buddy, .gh-buddy-arm, .gh-bubble, .gh-toon .gh-week { animation: none !important } }
+
+/* ══ Cartoon theme (light "sunny comic" + dark "night comic") ═════════
+   The final layer: chunky ink outlines, hard offset shadows, a rounded comic font, tilted pastel
+   stickers and press-down buttons. Light: cream halftone paper with black ink. Dark: indigo night with
+   cream ink and black drop shadows. It only restyles; every effect and animation underneath stays.
+   Selectors start with `html[data-theme]:root body` so they win over the earlier theme layers. */
+html:root:not([data-theme="dark"]) {
+  --line: #1b1b1f; --drop: #1b1b1f; --paper: #fff3d6; --card: #fffdf6; --card-2: #ffffff;
+  --bg: #fff3d6; --bg-2: #ffe9b8; --surface: #fffdf6; --surface-2: #ffffff; --surface-solid: #ffffff;
+  --text: #1b1b1f; --text-2: #3a3833; --text-3: #6f6a5f; --invert: #fffdf6; --ink: #1b1b1f;
+  --border: rgb(27 27 31 / .2); --border-strong: rgb(27 27 31 / .45); --grid-line: rgb(27 27 31 / .06); --field: #1b1b1f;
+  --accent: #1b1b1f; --sea: #1b1b1f; --cursor: #1b1b1f; --portrait-bg: #bfe3ff;
+}
+html:root[data-theme="dark"] {
+  --line: #f3e8d2; --drop: #04040a; --paper: #15152b; --card: #212140; --card-2: #2a2a4d;
+  --bg: #15152b; --bg-2: #1c1c38; --surface: #212140; --surface-2: #2a2a4d; --surface-solid: #212140;
+  --text: #fbf3e2; --text-2: #e3d9c4; --text-3: #aaa2c4; --invert: #15152b; --ink: #fbf3e2;
+  --border: rgb(243 232 210 / .2); --border-strong: rgb(243 232 210 / .45); --grid-line: rgb(243 232 210 / .05); --field: #fbf3e2;
+  --accent: #fbf3e2; --cursor: #fbf3e2; --portrait-bg: #2f2f5c;
+}
+html:root[data-theme] {
+  --toon-yellow: #ffd43b; --toon-pink: #ff8fab; --toon-blue: #74c0fc; --toon-green: #8ce99a; --toon-purple: #b197fc; --toon-orange: #ffa94d;
+  --display: 'Fredoka', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --radius: 22px;
+  --shadow: 4px 4px 0 var(--drop); --shadow-lg: 7px 7px 0 var(--drop);
+}
+
+/* Paper: halftone dots over the page colour (the night keeps its stars) */
+html[data-theme]:root body .backdrop { background: radial-gradient(color-mix(in srgb, var(--line) 9%, transparent) 1.3px, transparent 1.8px) 0 0 / 18px 18px, var(--paper) }
+html[data-theme]:root body .backdrop-grid, html[data-theme]:root body .backdrop-glow { display: none }
+html[data-theme="dark"]:root body .beach { background: radial-gradient(color-mix(in srgb, var(--line) 6%, transparent) 1.2px, transparent 1.7px) 0 0 / 18px 18px, radial-gradient(80% 60% at 70% 0%, #2b2b5a, transparent 70%), var(--paper) }
+html[data-theme]:root body:after { opacity: .025 }
+
+/* Headings in the comic font with a coloured offset shadow */
+html[data-theme]:root body h1, html[data-theme]:root body h2, html[data-theme]:root body h3 { font-family: var(--display); letter-spacing: -.01em }
+html[data-theme]:root body .section-heading h2 { font-weight: 700; text-shadow: 3px 3px 0 var(--toon-yellow) }
+html[data-theme="dark"]:root body .section-heading h2 { text-shadow: 3px 3px 0 #6741d9 }
+html[data-theme]:root body .section-heading h2 .split-char { color: var(--text) }
+html[data-theme]:root body .section-ghost { -webkit-text-stroke: 2px color-mix(in srgb, var(--line) 16%, transparent); font-family: var(--display) }
+html[data-theme]:root body .eyebrow { color: var(--text-2); font-weight: 700 }
+html[data-theme]:root body .eyebrow-no { border: 2px solid var(--line); background: var(--toon-yellow); color: #1b1b1f; box-shadow: 2px 2px 0 var(--drop); transform: rotate(-4deg) }
+html[data-theme]:root body .section-heading .eyebrow:after { height: 3px; border-radius: 3px; background: var(--line) }
+
+/* Comic panels: every card-like surface gets an ink outline and a hard shadow */
+html[data-theme]:root body .card, html[data-theme]:root body .glance, html[data-theme]:root body .theater-info, html[data-theme]:root body .sc-summary,
+html[data-theme]:root body .pm-panel, html[data-theme]:root body .portrait-card, html[data-theme]:root body .me-badge, html[data-theme]:root body .layers-panel {
+  border: 2.5px solid var(--line); background: var(--card); box-shadow: 6px 6px 0 var(--drop) }
+html[data-theme]:root body .card:before { opacity: 0 }
+html[data-theme]:root body .rail-card, html[data-theme]:root body .glance-card, html[data-theme]:root body .ti-facts div, html[data-theme]:root body .gh-panel,
+html[data-theme]:root body .interest-panel, html[data-theme]:root body .lead-card, html[data-theme]:root body .timeline-card {
+  border: 2px solid var(--line); background: var(--card-2); box-shadow: 4px 4px 0 var(--drop) }
+html[data-theme]:root body .rail-card[data-on] { box-shadow: 4px 4px 0 var(--drop), 0 0 0 3px var(--pc) }
+html[data-theme]:root body .rail-thumb { border-bottom: 2px solid var(--line) }
+html[data-theme]:root body .glance-stats { border-right: 2.5px dashed color-mix(in srgb, var(--line) 35%, transparent) }
+
+/* Buttons: sticker colours, ink outline, a shadow that presses in when clicked */
+html[data-theme]:root body .btn, html[data-theme]:root body .showcase-more, html[data-theme]:root body .theater-arrow, html[data-theme]:root body .gh-button {
+  border: 2.5px solid var(--line); box-shadow: 4px 4px 0 var(--drop); font-family: var(--display); font-weight: 600; transition: transform .15s ease, box-shadow .15s ease }
+html[data-theme]:root body .btn:hover, html[data-theme]:root body .showcase-more:hover, html[data-theme]:root body .theater-arrow:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--drop) }
+html[data-theme]:root body .btn:active, html[data-theme]:root body .showcase-more:active, html[data-theme]:root body .theater-arrow:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--drop) }
+html[data-theme]:root body .btn-primary { background: var(--toon-yellow); color: #1b1b1f }
+html[data-theme]:root body .btn-ghost, html[data-theme]:root body .hero-actions .btn-ghost { background: var(--card-2); color: var(--text); backdrop-filter: none }
+html[data-theme]:root body .showcase-details { background: var(--pc); color: #fff; text-shadow: 0 1px 0 rgb(0 0 0 / .25) }
+html[data-theme]:root body .showcase-live { background: var(--card-2); color: var(--text) }
+html[data-theme]:root body .theater-arrow { background: var(--toon-yellow); color: #1b1b1f }
+
+/* Pills, chips and badges become stickers */
+html[data-theme]:root body .chip, html[data-theme]:root body .status-pill, html[data-theme]:root body .showcase-badge, html[data-theme]:root body .sc-status,
+html[data-theme]:root body .hero-badge, html[data-theme]:root body .ti-tool, html[data-theme]:root body .topbar-left, html[data-theme]:root body .scroll-cue {
+  border: 2px solid var(--line); background: var(--card-2); color: var(--text); box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .sc-status[data-live] { background: var(--toon-green); color: #1b1b1f }
+html[data-theme]:root body .card-kicker { color: var(--text-2); font-weight: 700 }
+html[data-theme]:root body .sc-label { color: var(--text-2); font-weight: 700 }
+
+/* Sidebar: a comic panel with a yellow sticker on the active link */
+html[data-theme]:root body .sidebar, html[data-theme]:root body .mobile-header { border: 2.5px solid var(--line); background: var(--card); box-shadow: 5px 5px 0 var(--drop); backdrop-filter: none }
+html[data-theme]:root body .sidebar:after, html[data-theme]:root body .mobile-header:after { display: none }
+html[data-theme]:root body .brand-mark { border: 2px solid var(--line); background: var(--toon-yellow); color: #1b1b1f; box-shadow: 2px 2px 0 var(--drop); font-family: var(--display) }
+html[data-theme]:root body .side-link.active .side-icon { background: var(--toon-yellow); color: #1b1b1f; border: 2px solid var(--line); box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .side-indicator { border: 2px solid var(--line); background: color-mix(in srgb, var(--toon-yellow) 30%, var(--card-2)) }
+html[data-theme]:root body .side-indicator:after { display: none }
+html[data-theme]:root body .side-progress:before { background: var(--line) }
+
+/* Hero: comic lettering, sticker stats, a framed portrait */
+html[data-theme]:root body .hero-name-typed { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--text); text-shadow: 4px 4px 0 var(--toon-pink); font-family: var(--display); font-weight: 700 }
+html[data-theme="dark"]:root body .hero-name-typed { text-shadow: 4px 4px 0 #6741d9 }
+html[data-theme]:root body .hero-swoosh path { stroke: var(--toon-pink); stroke-width: 8; opacity: 1 }
+html[data-theme]:root body .hero-stats div, html[data-theme]:root body .hero-stats div + div { margin: 0; padding: 14px 18px 12px; border: 2.5px solid var(--line); border-radius: 16px; background: var(--toon-yellow); color: #1b1b1f; box-shadow: 4px 4px 0 var(--drop); transform: rotate(-2deg) }
+html[data-theme]:root body .hero-stats div:nth-child(2) { background: var(--toon-blue); transform: rotate(1.5deg) }
+html[data-theme]:root body .hero-stats div:nth-child(3) { background: var(--toon-green); transform: rotate(-1deg) }
+html[data-theme]:root body .hero-stats div:before { display: none }
+html[data-theme]:root body .hero-stats dt, html[data-theme]:root body .hero-stats dd { color: #1b1b1f; font-family: var(--display) }
+html[data-theme]:root body .hero-stats { gap: 14px; border: 0; background: none; box-shadow: none }
+html[data-theme]:root body .portrait-card { border-width: 3px; box-shadow: 8px 8px 0 var(--drop) }
+html[data-theme]:root body .portrait-art { background: radial-gradient(color-mix(in srgb, var(--line) 10%, transparent) 1.4px, transparent 1.9px) 0 0 / 14px 14px, var(--portrait-bg) }
+html[data-theme]:root body .floater-inner { border: 2.5px solid var(--line); background: var(--card-2); box-shadow: 3px 3px 0 var(--drop); font-family: var(--display); font-weight: 600 }
+html[data-theme]:root body .visual-bottomline, html[data-theme]:root body .visual-topline { border: 2px solid var(--line); background: var(--card-2); box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .hero-stamp { border: 2.5px dashed var(--line); background: var(--toon-yellow) }
+html[data-theme]:root body .hero-stamp text { fill: #1b1b1f }
+html[data-theme]:root body .hero-stamp b { border: 2px solid #1b1b1f; background: var(--toon-pink); color: #1b1b1f }
+
+/* Devices in the project theater get a comic frame */
+html[data-theme]:root body .browser, html[data-theme]:root body .phone { border: 3px solid var(--line); box-shadow: 7px 7px 0 var(--drop) }
+html[data-theme]:root body .browser-bar { border-bottom: 2.5px solid var(--line) }
+
+/* Quote: a yellow comic panel */
+html[data-theme]:root body .quote-section { border: 3px solid var(--line); background: radial-gradient(rgb(27 27 31 / .1) 1.4px, transparent 1.9px) 0 0 / 16px 16px, var(--toon-yellow); box-shadow: 8px 8px 0 var(--drop); color: #1b1b1f }
+html[data-theme]:root body .quote-section:before { display: none }
+html[data-theme]:root body .quote-section blockquote.scrub, html[data-theme]:root body .quote-section cite { color: #1b1b1f; font-family: var(--display) }
+html[data-theme]:root body .quote-mark { color: var(--toon-pink); opacity: 1; -webkit-text-stroke: 2px #1b1b1f }
+
+/* Forms: inked fields with a yellow focus glow */
+html[data-theme]:root body input:not([type="checkbox"]):not([type="radio"]), html[data-theme]:root body textarea, html[data-theme]:root body select { border: 2px solid var(--line); border-radius: 12px; background: var(--card-2); color: var(--text) }
+html[data-theme]:root body input:focus, html[data-theme]:root body textarea:focus { outline: none; box-shadow: 3px 3px 0 var(--toon-yellow) }
+
+/* GitHub board: follow the cartoon tokens */
+html[data-theme]:root body .gh-toon { --ink: var(--line); --paper: var(--card); box-shadow: 8px 8px 0 var(--drop) }
+html[data-theme]:root body .gh-sticker, html[data-theme]:root body .gh-board, html[data-theme]:root body .gh-panel { box-shadow: 5px 5px 0 var(--drop) }
+
+/* Scroll progress and cursor in ink */
+html[data-theme]:root body .scroll-progress { height: 4px; background: var(--toon-pink) }
+
+/* Cartoon theme: leadership timeline bars and emblems as stickers */
+html[data-theme]:root body .lead-span { border: 2.5px solid var(--line); box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .lead-span:before { background: var(--toon-blue) }
+html[data-theme]:root body .lead-span + .lead-span:before { background: var(--toon-pink) }
+html[data-theme]:root body .lead-span em { color: #1b1b1f; font-family: var(--display); font-weight: 700 }
+html[data-theme]:root body .emblem-core { border: 2.5px solid #1b1b1f; background: var(--toon-yellow); color: #1b1b1f; box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .lead-chip { border: 2px solid var(--line); background: var(--card-2); box-shadow: 2px 2px 0 var(--drop) }
+
+/* ══ Cartoon background scene (simple) ══════════════════════════════
+   Flat paper with halftone dots; a sun peeking in and two slow clouds by day, a moon and a few stars by night. */
+.toon-sky { position: absolute; inset: 0; overflow: hidden }
+.toon-day, .toon-night { position: absolute; inset: 0 }
+html[data-theme="dark"] .toon-day, html:not([data-theme="dark"]) .toon-night { display: none }
+html[data-theme]:root body .backdrop { background: radial-gradient(color-mix(in srgb, var(--line) 8%, transparent) 1.3px, transparent 1.8px) 0 0 / 20px 20px, var(--paper) }
+html[data-theme="dark"]:root body .beach { display: none }
+html:not([data-theme="dark"]) .beach { display: none }
+.toon-sky svg { position: absolute; overflow: visible; stroke: var(--line); stroke-width: 3; stroke-linejoin: round }
+.toon-sun { top: -46px; right: -40px; width: 170px; height: 170px; fill: #ffd43b }
+.toon-cloud { left: 0; width: 140px; height: 70px; fill: #fff; will-change: transform; animation: toon-drift 150s linear infinite }
+.toon-cloud.cl-1 { top: 14vh; animation-delay: -40s }
+.toon-cloud.cl-2 { top: 58vh; width: 110px; height: 55px; animation-duration: 190s; animation-delay: -130s }
+@keyframes toon-drift { from { transform: translateX(-180px) } to { transform: translateX(calc(100vw + 40px)) } }
+.toon-moon { top: 26px; right: 28px; width: 96px; height: 96px; fill: #ffe8a3 }
+.toon-star { width: 20px; height: 20px; fill: #ffd43b; stroke-width: 2.5; animation: toon-twinkle 3.5s ease-in-out infinite }
+.toon-star.st-1 { top: 18vh; right: 22vw }
+.toon-star.st-2 { top: 46vh; right: 6vw; width: 16px; height: 16px; animation-delay: -1.2s }
+.toon-star.st-3 { top: 72vh; right: 30vw; width: 14px; height: 14px; animation-delay: -2.4s }
+@keyframes toon-twinkle { 50% { transform: scale(.7) rotate(18deg) } }
+@media (max-width: 760px) { .toon-sun { width: 120px; height: 120px; top: -34px; right: -30px } .toon-moon { width: 70px; height: 70px; top: 70px } }
+@media (prefers-reduced-motion: reduce) { .toon-sky * { animation: none !important } }
+
+/* Cartoon theme: the word band as a tilted strip of comic tape with sticker words */
+html[data-theme]:root body .statement { margin-inline: calc(-1 * clamp(20px, 5vw, 80px) - 40px); padding: 22px 0; border: 0; border-block: 3px solid var(--line); background: radial-gradient(rgb(27 27 31 / .1) 1.3px, transparent 1.8px) 0 0 / 14px 14px, var(--toon-yellow);
+  box-shadow: 0 6px 0 var(--drop); transform: rotate(-1.6deg); -webkit-mask-image: none; mask-image: none }
+html[data-theme]:root body .statement-track span { gap: 22px; padding-right: 22px; font: 700 clamp(28px, 4vw, 54px)/1 var(--display); letter-spacing: 0; color: #1b1b1f; background: none; -webkit-text-stroke: 0 }
+html[data-theme]:root body .statement-track span b { display: inline-block; padding: .14em .55em .2em; border: 3px solid #1b1b1f; border-radius: 18px; background: #fff; color: #1b1b1f; font-weight: 700; box-shadow: 4px 4px 0 #1b1b1f; transform: rotate(-2deg) }
+html[data-theme]:root body .statement-track span.outline b { transform: rotate(2deg) }
+html[data-theme]:root body .statement-track span:nth-child(4n + 2) b { background: var(--toon-pink) }
+html[data-theme]:root body .statement-track span:nth-child(4n + 3) b { background: var(--toon-blue) }
+html[data-theme]:root body .statement-track span:nth-child(4n + 4) b { background: var(--toon-green) }
+html[data-theme]:root body .statement-track i { font-size: .7em; color: var(--toon-pink); -webkit-text-stroke: 2px #1b1b1f }
+@media (max-width: 760px) { html[data-theme]:root body .statement { margin-inline: -56px; padding: 16px 0 } }
+html[data-theme]:root body .statement-track span { outline: 0 }

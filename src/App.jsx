@@ -11,6 +11,7 @@ import Leadership from './components/Leadership.jsx'
 import Skills from './components/Skills.jsx'
 import Contact from './components/Contact.jsx'
 import ContributionGraph from './components/ContributionGraph.jsx'
+import ToonSky from './components/ToonSky.jsx'
 import ThemeSwitch from './components/ThemeSwitch.jsx'
 import PortraitStage from './components/PortraitStage.jsx'
 import { initSmoothScroll } from './lib/smoothScroll.js'
@@ -313,6 +314,7 @@ function App() {
           <span className="beach-sea"><b className="beach-glint" /><i /><i /><i /></span><span className="beach-sand" />
           <span className="beach-palm-shadow" /><span className="beach-palm" />
         </span>
+        <ToonSky />
       </div>
       <Sidebar />
       <main className="main-content">
@@ -366,7 +368,7 @@ function App() {
         </section>
 
         <div className="statement" aria-hidden="true">
-          <div className="statement-track">{[0, 1].map((copy) => statement.map((word, i) => <span key={`${copy}-${i}`} className={i % 2 ? 'outline' : ''}>{word}<i>✦</i></span>))}</div>
+          <div className="statement-track">{[0, 1].map((copy) => statement.map((word, i) => <span key={`${copy}-${i}`} className={i % 2 ? 'outline' : ''} style={{ '--n': i }}><b>{word}</b><i>✦</i></span>))}</div>
         </div>
 
         <Section id="education" number="01" title="A little about me" eyebrow="About">
