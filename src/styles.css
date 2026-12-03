@@ -4295,3 +4295,15 @@ html[data-theme]:root body .hx-scene:not(.hx-scene-flat) { left: -16%; right: -1
 /* Comic intro: the nav pill is gone (the sidebar has the links), so the top bar is just logo + status */
 html[data-theme]:root body .hx-top { grid-template-columns: 1fr auto }
 @media (max-width: 760px) { html[data-theme]:root body .hx-top { grid-template-columns: auto; justify-content: start } }
+
+/* Footer name: full name, centred, sized to the footer's own width so all four words always fit */
+html[data-theme]:root body .footer-mark { container-type: inline-size; text-align: center; font-size: 1rem; overflow: visible; padding-inline: 0 }
+html[data-theme]:root body .footer-mark-in { display: block; font-size: 9.6cqi; line-height: .95; white-space: nowrap }
+
+/* Word band: dark tech tiles between the words (ink outline, hard shadow, coloured glyph, slow float) */
+html[data-theme]:root body .statement-track i.st-star { display: inline-grid; place-items: center; width: .9em; height: .9em; margin: 0 .18em; font-size: 1em; -webkit-text-stroke: 0; vertical-align: middle; border: 3px solid #1b1b1f; border-radius: .2em; background: #1b1b1f; box-shadow: 3px 3px 0 #1b1b1f, inset 0 0 0 2px rgb(255 255 255 / .08); color: var(--toon-pink); transform: rotate(-6deg); animation: st-float 4s ease-in-out infinite; animation-delay: calc(var(--n, 0) * -.8s) }
+html[data-theme]:root body .statement-track span:nth-child(even) i.st-star { color: var(--toon-blue); transform: rotate(6deg); animation-name: st-float-b }
+html[data-theme]:root body .statement-track i.st-star svg { width: 58%; height: 58%; filter: drop-shadow(0 0 6px currentColor) }
+@keyframes st-float { 0%, 100% { transform: translateY(0) rotate(-6deg) } 50% { transform: translateY(-.06em) rotate(-2deg) } }
+@keyframes st-float-b { 0%, 100% { transform: translateY(0) rotate(6deg) } 50% { transform: translateY(-.06em) rotate(2deg) } }
+@media (prefers-reduced-motion: reduce) { html[data-theme]:root body .statement-track i.st-star { animation: none } }

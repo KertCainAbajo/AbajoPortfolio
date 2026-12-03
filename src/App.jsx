@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from 'react'
-import { Code2, Smartphone, Layers3, Globe, Bot, Network, Bug, Brain, FileText, Palette, Puzzle } from 'lucide-react'
+import { Code2, Smartphone, Layers3, Globe, Bot, Network, Bug, Brain, FileText, Palette, Puzzle, SquareTerminal, Cpu, Braces, Database, GitBranch } from 'lucide-react'
 import Sidebar from './components/Sidebar.jsx'
 import Section from './components/Section.jsx'
 import ProjectShowcase from './components/ProjectShowcase.jsx'
@@ -256,6 +256,9 @@ const statement = [['Web development', Code2], ['Mobile apps', Smartphone], ['Sy
 // Tools that scroll the other way on the band crossing behind the word band
 const bandTech = [['React', siReact], ['Laravel', siLaravel], ['Flutter', siFlutter], ['TypeScript', siTypescript], ['PHP', siPhp], ['MySQL', siMysql], ['Tailwind CSS', siTailwindcss], ['Node.js', siNodedotjs]]
 
+// Small dark tech tiles between the words in the band (terminal, chip, braces, database, git)
+const BAND_GLYPHS = [SquareTerminal, Cpu, Braces, Database, GitBranch]
+
 function App() {
   const [ready, setReady] = useState(false)
 
@@ -291,7 +294,7 @@ function App() {
           <div className="statement-back"><div className="sb-track">{[0, 1].map((copy) => bandTech.map(([name, icon]) => <span key={`${copy}-${name}`}><svg viewBox="0 0 24 24"><path d={icon.path} /></svg>{name}<i>/</i></span>))}</div></div>
           <div className="statement">
             <span className="st-shine" />
-            <div className="statement-track">{[0, 1].map((copy) => statement.map(([word, Icon], i) => <span key={`${copy}-${i}`} className={i % 2 ? 'outline' : ''} style={{ '--n': i }}><b><em>{String(i + 1).padStart(2, '0')}</em><Icon className="st-ico" strokeWidth={2.4} />{word}</b><i>✦</i></span>))}</div>
+            <div className="statement-track">{[0, 1].map((copy) => statement.map(([word, Icon], i) => <span key={`${copy}-${i}`} className={i % 2 ? 'outline' : ''} style={{ '--n': i }}><b><em>{String(i + 1).padStart(2, '0')}</em><Icon className="st-ico" strokeWidth={2.4} />{word}</b><i className="st-star" aria-hidden="true">{(() => { const Glyph = BAND_GLYPHS[i % BAND_GLYPHS.length]; return <Glyph strokeWidth={2.4} /> })()}</i></span>))}</div>
           </div>
         </div>
 
@@ -335,7 +338,7 @@ function App() {
         </section>
 
         <Contact />
-        <div className="footer-mark reveal" aria-hidden="true"><SplitText text="Kert Cain Abajo" /></div>
+        <div className="footer-mark reveal" aria-hidden="true"><span className="footer-mark-in"><SplitText text="Kert Cain Arvie Abajo" /></span></div>
         <footer className="site-footer">
           <a className="footer-brand" href="#top"><span className="brand-mark">KA</span> Kert Cain Abajo</a>
           <a href="#top">Back to top ↑</a>
