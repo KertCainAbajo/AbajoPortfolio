@@ -4100,3 +4100,198 @@ html[data-theme]:root body .gh-tip.l:after { left: 6px }
 html[data-theme]:root body .gh-live { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding: 1px 8px; border: 2px solid var(--line); border-radius: 999px; background: var(--toon-green); color: #1b1b1f; font: 700 10px var(--mono); font-style: normal; letter-spacing: .04em; text-transform: none; vertical-align: middle }
 html[data-theme]:root body .gh-live i { width: 6px; height: 6px; border-radius: 50%; background: #1b1b1f; animation: hv-blink 1.4s ease-in-out infinite }
 @media (prefers-reduced-motion: reduce) { html[data-theme]:root body .gh-live i { animation: none } }
+
+/* ══ Intro, comic edition ═══════════════════════════════════════════════
+   Mature comic / graphic-novel look, scoped to the intro only: dark halftone page, cream ink outlines,
+   hard offset shadows, Space Grotesk for the name with a yellow marker behind "Abajo", sticker badges with
+   small tilts, a comic photo panel with a 3D "</>" behind it, floating tech stickers and the Ask-my-AI
+   speech bubble. Light mode uses the same look with dark ink on white. */
+html:root[data-theme="dark"] :is(.hx, .hx-top) { --hx-bg: #121214; --hx-ink: #F4EFE3; --hx-card: #1b1b1f; --hx-text: #F4EFE3; --hx-muted: #bdb8ab; --hx-dot: rgb(244 239 227 / .07) }
+html:root:not([data-theme="dark"]) :is(.hx, .hx-top) { --hx-bg: #ffffff; --hx-ink: #1b1b1f; --hx-card: #ffffff; --hx-text: #1b1b1f; --hx-muted: #4f4c45; --hx-dot: rgb(27 27 31 / .07) }
+:is(.hx, .hx-top) { --hx-y: #F5C842; --hx-p: #F28AB2; --hx-b: #7FB8F0; --hx-g: #8CE99A; --hx-dark: #121214; --hx-font: 'Space Grotesk', 'Geist', ui-sans-serif, system-ui, sans-serif; --hx-sh: 4px 4px 0 var(--hx-ink) }
+
+/* Top bar */
+html[data-theme]:root body .hx-top { position: relative; z-index: 4; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; height: 76px }
+html[data-theme]:root body .hx-logo { display: inline-flex; align-items: center; gap: 14px; justify-self: start; color: var(--hx-text); text-decoration: none }
+html[data-theme]:root body .hx-logo b { padding: 6px 10px 5px; border: 2px solid var(--hx-ink); border-radius: 10px; background: var(--hx-y); color: var(--hx-dark); font: 700 18px/1 var(--hx-font); letter-spacing: .02em; box-shadow: 3px 3px 0 var(--hx-ink); transform: rotate(-6deg) }
+html[data-theme]:root body .hx-logo span { font: 600 12.5px var(--mono); letter-spacing: .14em; text-transform: uppercase }
+html[data-theme]:root body .hx-logo i { margin: 0 4px; font-style: normal; opacity: .5 }
+html[data-theme]:root body .hx-nav { display: flex; gap: 2px; padding: 4px; border: 2px solid var(--hx-ink); border-radius: 999px; background: var(--hx-bg) }
+html[data-theme]:root body .hx-nav a { padding: 8px 16px; border-radius: 999px; color: var(--hx-text); font: 600 14px var(--hx-font); text-decoration: none; transition: background-color .15s, color .15s }
+html[data-theme]:root body .hx-nav a:hover { background: var(--hx-y); color: var(--hx-dark) }
+html[data-theme]:root body .hx-open { display: inline-flex; align-items: center; gap: 9px; justify-self: end; padding: 7px 15px; border: 2px solid var(--hx-ink); border-radius: 999px; background: var(--hx-card); color: var(--hx-text); font: 700 13.5px var(--hx-font); box-shadow: 3px 3px 0 var(--hx-ink); transform: rotate(2deg) }
+html[data-theme]:root body .hx-open i { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #3ddc84 }
+html[data-theme]:root body .hx-open i:after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #3ddc84; animation: hx-ping 1.8s ease-out infinite }
+@keyframes hx-ping { from { transform: scale(.5); opacity: 1 } to { transform: scale(1.6); opacity: 0 } }
+
+/* Section + halftone page */
+html[data-theme]:root body .hx { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-rows: minmax(0, 1fr) auto; align-items: center;
+  column-gap: clamp(24px, 4vw, 72px); row-gap: 14px; min-height: calc(100svh - 76px); padding: 4px 0 18px; color: var(--hx-text) }
+html[data-theme]:root body .hx-halftone { position: absolute; z-index: -2; top: -76px; bottom: 0; left: -56px; right: -56px; pointer-events: none;
+  background: radial-gradient(var(--hx-dot) 1.2px, transparent 1.7px) 0 0 / 13px 13px, var(--hx-bg) }
+@media (min-width: 761px) { html[data-theme]:root body .hx-halftone { left: calc(-1 * (var(--side) + var(--gut) + var(--pad))); right: calc(-1 * (var(--gut) + var(--pad))) } }
+html[data-theme]:root body .hx .hero-field { z-index: -1; opacity: .5 }
+html[data-theme]:root body .hx :focus-visible, html[data-theme]:root body .hx-top :focus-visible { outline: 3px solid var(--hx-b); outline-offset: 3px }
+
+/* Copy */
+html[data-theme]:root body .hx-copy { position: relative; z-index: 2; min-width: 0 }
+html[data-theme]:root body .hx-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 2px solid var(--hx-ink); border-radius: 12px; background: var(--hx-b); color: var(--hx-dark); font: 600 14px var(--hx-font); box-shadow: 3px 3px 0 var(--hx-ink); transform: rotate(-2deg) }
+html[data-theme]:root body .hx-badge i { font-style: normal; opacity: .6 }
+html[data-theme]:root body .hx-hello { display: flex; align-items: center; gap: 10px; margin: clamp(16px, 3vh, 28px) 0 4px; font: 600 clamp(20px, 1.8vw, 26px) var(--hx-font) }
+html[data-theme]:root body .hx-squiggle { width: 66px; height: 18px; fill: none; stroke: var(--hx-p); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 120; animation: hx-draw 1.2s ease .6s backwards }
+@keyframes hx-draw { from { stroke-dashoffset: 120 } }
+html[data-theme]:root body .hx-name { margin: 0 0 clamp(12px, 2vh, 20px); font: 700 clamp(44px, min(5.4vw, 9.4vh), 104px)/1 var(--hx-font); letter-spacing: -.035em; color: var(--hx-text); text-shadow: none }
+html[data-theme]:root body .hx-word { display: inline-block; margin-right: .2em }
+html[data-theme]:root body .hx-name mark { position: relative; z-index: 0; padding: 0 .08em; background: none; color: var(--hx-dark) }
+html[data-theme]:root body .hx-name mark:before { content: ""; position: absolute; z-index: -1; inset: .12em -.06em .02em; border-radius: 6px; background: var(--hx-y); transform: rotate(-2deg); transform-origin: left center }
+.reveal-ready .hx-name.is-visible .hx-word { animation: hx-word .7s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 110ms + 150ms) backwards }
+.reveal-ready .hx-name.is-visible mark:before { animation: hx-mark .55s cubic-bezier(.2, .8, .2, 1) .85s backwards }
+@keyframes hx-word { from { opacity: 0; transform: translateY(.45em) rotate(4deg) } }
+@keyframes hx-mark { from { transform: rotate(-2deg) scaleX(0) } }
+html[data-theme]:root body .hx-tagline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 14px; font: 700 13px var(--mono); letter-spacing: .3em; text-transform: uppercase }
+html[data-theme]:root body .hx-tagline i { font-style: normal; letter-spacing: 0; color: var(--hx-y) }
+html:root:not([data-theme="dark"]) body .hx-tagline i { color: #d9a400 }
+html[data-theme]:root body .hx-desc { max-width: 560px; margin: 0; font: 400 clamp(16px, 1.2vw, 18px)/1.65 var(--body); color: var(--hx-muted) }
+
+/* Buttons with a press effect */
+html[data-theme]:root body .hx-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(18px, 3vh, 28px) }
+html[data-theme]:root body .hx-btn { display: inline-flex; align-items: center; gap: 9px; height: 50px; padding: 0 22px; border: 2px solid var(--hx-ink); border-radius: 14px; font: 700 15.5px var(--hx-font); text-decoration: none; cursor: pointer;
+  box-shadow: var(--hx-sh); transition: transform .12s ease, box-shadow .12s ease }
+html[data-theme]:root body .hx-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--hx-ink) }
+html[data-theme]:root body .hx-btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--hx-ink) }
+html[data-theme]:root body .hx-btn-yellow { background: var(--hx-y); color: var(--hx-dark) }
+html[data-theme]:root body .hx-btn-dark { background: #1f1f23; color: #F4EFE3 }
+html[data-theme]:root body .hx-btn-pink { background: var(--hx-p); color: var(--hx-dark) }
+
+/* Ask my AI speech bubble */
+html[data-theme]:root body .hx-ask { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: end; gap: 16px; max-width: 600px; margin-top: clamp(18px, 3vh, 26px) }
+html[data-theme]:root body .hx-bot { display: grid; place-items: center; width: 52px; height: 52px; border: 2px solid var(--hx-ink); border-radius: 14px; background: var(--hx-g); box-shadow: 3px 3px 0 var(--hx-ink); animation: hx-bob 3.6s ease-in-out infinite }
+html[data-theme]:root body .hx-bot svg { width: 36px; height: 36px; fill: none; stroke: var(--hx-dark); stroke-width: 2.6; stroke-linecap: round }
+html[data-theme]:root body .hx-bot circle { fill: var(--hx-dark); stroke: none }
+html[data-theme]:root body .hx-bubble { position: relative; padding: 14px 16px 14px; border: 2px solid var(--hx-dark); border-radius: 18px; background: #F4EFE3; color: var(--hx-dark); box-shadow: 4px 4px 0 var(--hx-b) }
+html:root:not([data-theme="dark"]) body .hx-bubble { background: #fffaf0; box-shadow: var(--hx-sh) }
+html[data-theme]:root body .hx-bubble:before { content: ""; position: absolute; left: -11px; bottom: 18px; width: 18px; height: 18px; border: solid var(--hx-dark); border-width: 0 0 2px 2px; background: inherit; transform: rotate(45deg) }
+html[data-theme]:root body .hx-q { margin: 0 0 4px; font: 600 12px var(--mono); color: #6a665c }
+html[data-theme]:root body .hx-a { min-height: 3em; margin: 0 0 10px; font: 500 15px/1.5 var(--body) }
+html[data-theme]:root body .hx-caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -.15em; background: var(--hx-dark); animation: hv-blink .8s steps(1) infinite }
+html[data-theme]:root body .hx-dots-load { display: inline-flex; gap: 5px }
+html[data-theme]:root body .hx-dots-load i { width: 7px; height: 7px; border-radius: 50%; background: var(--hx-dark); animation: hx-dot 1s ease-in-out infinite }
+html[data-theme]:root body .hx-dots-load i:nth-child(2) { animation-delay: .15s } html[data-theme]:root body .hx-dots-load i:nth-child(3) { animation-delay: .3s }
+@keyframes hx-dot { 50% { transform: translateY(-5px) } }
+html[data-theme]:root body .hx-form { display: flex; gap: 8px }
+html[data-theme]:root body .hx-form input { flex: 1; min-width: 0; height: 42px; padding: 0 12px; border: 2px solid var(--hx-dark); border-radius: 10px; background: #fff; color: var(--hx-dark); font: 500 14.5px var(--body) }
+html[data-theme]:root body .hx-form input::placeholder { color: #77736a }
+html[data-theme]:root body .hx-form button { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border: 2px solid var(--hx-dark); border-radius: 10px; background: var(--hx-p); color: var(--hx-dark); cursor: pointer; box-shadow: 2px 2px 0 var(--hx-dark); transition: transform .12s, box-shadow .12s }
+html[data-theme]:root body .hx-form button:hover:not(:disabled) { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--hx-dark) }
+html[data-theme]:root body .hx-form button:disabled { opacity: .55; cursor: default }
+html[data-theme]:root body .hx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px }
+html[data-theme]:root body .hx-chips button { padding: 5px 12px; border: 2px solid var(--hx-dark); border-radius: 999px; background: var(--hx-y); color: var(--hx-dark); font: 600 13px var(--hx-font); cursor: pointer; box-shadow: 2px 2px 0 var(--hx-dark); transition: transform .12s, box-shadow .12s }
+html[data-theme]:root body .hx-chips button:nth-child(2) { background: var(--hx-b) } html[data-theme]:root body .hx-chips button:nth-child(3) { background: var(--hx-g) }
+html[data-theme]:root body .hx-chips button:hover:not(:disabled) { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--hx-dark) }
+html[data-theme]:root body .hx-bubble :focus-visible { outline: 3px solid #1c7ed6; outline-offset: 2px }
+
+/* Visual: comic photo panel, 3D brackets, speed lines, stickers */
+html[data-theme]:root body .hx-visual { position: relative; z-index: 1; display: grid; place-items: center; min-width: 0; height: clamp(460px, calc(100svh - 190px), 780px) }
+html[data-theme]:root body .hx-speed { position: absolute; inset: -4% -8%; z-index: -1; pointer-events: none; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--hx-ink) 13%, transparent) 0 1deg, transparent 1deg 8deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 28%, #000 42%, transparent 70%); mask-image: radial-gradient(circle, transparent 28%, #000 42%, transparent 70%) }
+html[data-theme]:root body .hx-ring { position: absolute; z-index: -1; width: min(92%, 600px); aspect-ratio: 1; border: 2px dashed color-mix(in srgb, var(--hx-ink) 35%, transparent); border-radius: 50%; animation: sk-turn 80s linear infinite; pointer-events: none }
+html[data-theme]:root body .hx-scene { position: absolute; z-index: 0; left: -4%; right: -4%; top: 4%; height: 46%; pointer-events: none }
+html[data-theme]:root body .hx-scene-flat { left: 6%; right: 6%; width: 88%; stroke: var(--hx-ink); animation: hx-bob 6s ease-in-out infinite }
+html[data-theme]:root body .hx-panel-wrap { position: relative; z-index: 2; width: clamp(240px, 52%, 390px); transition: transform .45s cubic-bezier(.2, .7, .2, 1) }
+html[data-theme]:root body .hx-panel-wrap:hover { transition-duration: .15s }
+html[data-theme]:root body .hx-layer { position: absolute; inset: 0; border: 2px solid var(--hx-ink); border-radius: 18px; background: var(--hx-b); transform: translate(14px, 14px) rotate(2deg) }
+html[data-theme]:root body .hx-panel { position: relative; margin: 0; overflow: hidden; border: 2px solid var(--hx-ink); border-radius: 18px; background: var(--hx-card); transform: rotate(-1.5deg) }
+html[data-theme]:root body .hx .portrait-art { height: clamp(320px, calc(100svh - 300px), 560px); min-height: 0; border-radius: 0; transform: none }
+html[data-theme]:root body .hx .portrait-art:after { box-shadow: none }
+html[data-theme]:root body .hx-panel-dots { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(rgb(0 0 0 / .28) 1px, transparent 1.5px) 0 0 / 6px 6px; mix-blend-mode: multiply; opacity: .45 }
+html[data-theme]:root body .hx-label { position: absolute; z-index: 6; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; padding: 8px 12px; border: 2px solid var(--hx-dark); border-radius: 10px;
+  background: var(--hx-y); color: var(--hx-dark); font: 700 13px var(--hx-font); box-shadow: 3px 3px 0 var(--hx-dark); transform: rotate(-1deg) }
+html[data-theme]:root body .hx-label span { display: inline-flex; align-items: center; gap: 4px }
+html[data-theme]:root body .hx-label i { font-style: normal; opacity: .6 }
+html[data-theme]:root body .hx-sticker { position: absolute; z-index: 4; padding: 10px 14px; border: 2px solid var(--hx-ink); border-radius: 14px; box-shadow: var(--hx-sh); font: 700 14px/1.3 var(--hx-font) }
+html[data-theme]:root body .hx-code { left: -22%; top: 16%; background: var(--hx-card); color: var(--hx-text); transform: rotate(-5deg) }
+html[data-theme]:root body .hx-code b { display: block; width: fit-content; margin-bottom: 5px; padding: 1px 8px; border: 2px solid var(--hx-ink); border-radius: 8px; background: var(--hx-b); color: var(--hx-dark); font: 700 15px var(--mono) }
+html[data-theme]:root body .hx-kca { right: -16%; top: -5%; background: var(--hx-p); color: var(--hx-dark); font: 600 12.5px/1.35 var(--hx-font); transform: rotate(6deg) }
+html[data-theme]:root body .hx-kca b { display: block; margin-bottom: 3px; font: 700 22px/1 var(--hx-font) }
+html[data-theme]:root body .hx-tech { position: absolute; inset: 0; z-index: 3; margin: 0; padding: 0; list-style: none; pointer-events: none }
+html[data-theme]:root body .hx-chip { position: absolute }
+html[data-theme]:root body .hx-chip span { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border: 2px solid var(--hx-ink); border-radius: 999px; background: var(--hx-card); color: var(--hx-text); font: 700 13px var(--hx-font);
+  box-shadow: 3px 3px 0 var(--hx-ink); transform: rotate(var(--r, 0deg)); animation: hx-wobble 4.4s ease-in-out calc(var(--k) * -.8s) infinite }
+html[data-theme]:root body .hx-chip svg { width: 16px; height: 16px; fill: var(--brand) }
+html[data-theme="dark"]:root body .hx-chip:is(.t2, .t5) svg { fill: color-mix(in srgb, var(--brand) 60%, #fff) }
+html[data-theme]:root body .hx-chip.t0 { left: 4%; top: 6%; --r: -4deg }
+html[data-theme]:root body .hx-chip.t1 { right: 0; top: 30%; --r: 3deg }
+html[data-theme]:root body .hx-chip.t2 { left: 0; top: 58%; --r: 2deg }
+html[data-theme]:root body .hx-chip.t3 { right: 2%; bottom: 20%; --r: -3deg }
+html[data-theme]:root body .hx-chip.t4 { left: 10%; bottom: 6%; --r: -2deg }
+html[data-theme]:root body .hx-chip.t5 { right: 12%; bottom: 3%; --r: 4deg }
+@keyframes hx-wobble { 0%, 100% { translate: 0 0; rotate: 0deg } 50% { translate: 0 -8px; rotate: 2deg } }
+@keyframes hx-bob { 50% { translate: 0 -6px } }
+.reveal-ready .hx-chip span { animation: hx-pop .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--k) * 90ms + .6s) backwards, hx-wobble 4.4s ease-in-out calc(var(--k) * -.8s + 1.4s) infinite }
+.reveal-ready .hx-badge.reveal.is-visible, .reveal-ready .hx-sticker { animation: hx-pop .6s cubic-bezier(.3, 1.6, .5, 1) .5s backwards }
+@keyframes hx-pop { from { opacity: 0; scale: .4 } }
+
+/* Footer strip */
+html[data-theme]:root body .hx-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 14px; font: 600 13.5px var(--hx-font); color: var(--hx-muted) }
+html[data-theme]:root body .hx-scroll { display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px 6px 8px; border: 2px solid var(--hx-ink); border-radius: 999px; background: var(--hx-card); color: var(--hx-text); text-decoration: none; box-shadow: 3px 3px 0 var(--hx-ink); transition: transform .12s, box-shadow .12s }
+html[data-theme]:root body .hx-scroll:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--hx-ink) }
+html[data-theme]:root body .hx-mouse { position: relative; width: 16px; height: 24px; border: 2px solid var(--hx-ink); border-radius: 8px }
+html[data-theme]:root body .hx-mouse i { position: absolute; left: 50%; top: 4px; width: 3px; height: 6px; margin-left: -1.5px; border-radius: 2px; background: var(--hx-y); animation: hx-wheel 1.6s ease-in-out infinite }
+@keyframes hx-wheel { 0% { opacity: 0; transform: translateY(-2px) } 30% { opacity: 1 } 100% { opacity: 0; transform: translateY(8px) } }
+html[data-theme]:root body .hx-motto { display: inline-flex; gap: 10px; color: var(--hx-text) }
+html[data-theme]:root body .hx-motto i { font-style: normal; color: var(--hx-y) }
+html:root:not([data-theme="dark"]) body .hx-motto i { color: #d9a400 }
+html[data-theme]:root body .hx-loc { display: inline-flex; align-items: center; gap: 6px }
+
+/* Tablets and phones: one column, photo first */
+@media (max-width: 1023px) {
+  html[data-theme]:root body .hx { grid-template-columns: minmax(0, 1fr); min-height: 0; row-gap: 26px; padding-top: 10px }
+  html[data-theme]:root body .hx-visual { order: -1; height: auto; padding: 34px 0 40px }
+  html[data-theme]:root body .hx-panel-wrap { width: min(62%, 340px) }
+  html[data-theme]:root body .hx .portrait-art { height: clamp(300px, 72vw, 460px) }
+  html[data-theme]:root body .hx-scene { top: 12%; height: 40% }
+  html[data-theme]:root body .hx-nav { display: none }
+  html[data-theme]:root body .hx-top { grid-template-columns: 1fr auto }
+}
+@media (max-width: 760px) {
+  html[data-theme]:root body .hx-top { height: 64px; grid-template-columns: auto; justify-content: start }
+  html[data-theme]:root body .hx-logo { display: none }
+  html[data-theme]:root body .hx-halftone { top: -64px }
+}
+@media (max-width: 560px) {
+  html[data-theme]:root body .hx-panel-wrap { width: 70% }
+  html[data-theme]:root body .hx-code { left: -12%; top: auto; bottom: 22%; padding: 8px 10px; font-size: 12px }
+  html[data-theme]:root body .hx-kca { right: -10%; padding: 8px 10px; font-size: 11px }
+  html[data-theme]:root body .hx-kca b { font-size: 17px }
+  html[data-theme]:root body .hx-chip.t4, html[data-theme]:root body .hx-chip.t5 { display: none }
+  html[data-theme]:root body .hx-chip span { padding: 4px 9px 4px 7px; font-size: 11.5px }
+  html[data-theme]:root body .hx-btn { height: 46px; padding: 0 16px; font-size: 14.5px }
+  html[data-theme]:root body .hx-ask { grid-template-columns: 1fr; gap: 12px }
+  html[data-theme]:root body .hx-bubble:before { left: 18px; top: -11px; bottom: auto; transform: rotate(135deg) }
+  html[data-theme]:root body .hx-tagline { letter-spacing: .2em; font-size: 12px }
+  html[data-theme]:root body .hx-foot { flex-wrap: wrap; justify-content: center }
+  html[data-theme]:root body .hx-loc { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme]:root body :is(.hx, .hx-top) *, html[data-theme]:root body :is(.hx, .hx-top) *:after, html[data-theme]:root body :is(.hx, .hx-top) *:before { animation: none !important }
+}
+/* Comic intro polish: white input inside the bubble (beats the site-wide input style), wider photo panel,
+   one-line caption, buttons fit on one row on laptops */
+html[data-theme]:root body .hx-bubble .hx-form input:not([type="checkbox"]):not([type="radio"]) { height: 42px; padding: 0 12px; border: 2px solid var(--hx-dark); border-radius: 10px; background: #fff; color: var(--hx-dark); box-shadow: none }
+html[data-theme]:root body .hx-panel-wrap { width: clamp(250px, 62%, 410px) }
+html[data-theme]:root body .hx-label { flex-wrap: nowrap; white-space: nowrap; font-size: 12.5px }
+@media (min-width: 1024px) and (max-width: 1600px) {
+  html[data-theme]:root body .hx-actions { gap: 12px }
+  html[data-theme]:root body .hx-btn { height: 48px; padding: 0 16px; font-size: 14.5px; gap: 7px }
+}
+@media (max-width: 1023px) { html[data-theme]:root body .hx-panel-wrap { width: min(64%, 340px) } }
+@media (max-width: 560px) { html[data-theme]:root body .hx-panel-wrap { width: 72% } html[data-theme]:root body .hx-label { font-size: 11px; padding: 6px 8px } }
+html[data-theme]:root body .hx-scene:not(.hx-scene-flat) { left: -16%; right: -16%; top: 2%; height: 50% }
+@media (max-width: 560px) {
+  html[data-theme]:root body .hx-chip.t2 { display: none }
+  html[data-theme]:root body .hx-label { flex-wrap: wrap; white-space: normal; text-align: center; line-height: 1.3 }
+  html[data-theme]:root body .hx .portrait-art { height: clamp(300px, 88vw, 400px) }
+}
+/* Comic intro: the nav pill is gone (the sidebar has the links), so the top bar is just logo + status */
+html[data-theme]:root body .hx-top { grid-template-columns: 1fr auto }
+@media (max-width: 760px) { html[data-theme]:root body .hx-top { grid-template-columns: auto; justify-content: start } }

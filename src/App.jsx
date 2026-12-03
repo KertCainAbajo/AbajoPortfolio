@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from 'react'
-import { ArrowDown, ArrowRight, Code2, Smartphone, Layers3, Sparkles, MapPin, Globe, Bot, Network, Bug, Brain, FileText, Send, GraduationCap, Palette, Puzzle } from 'lucide-react'
+import { Code2, Smartphone, Layers3, Globe, Bot, Network, Bug, Brain, FileText, Palette, Puzzle } from 'lucide-react'
 import Sidebar from './components/Sidebar.jsx'
 import Section from './components/Section.jsx'
 import ProjectShowcase from './components/ProjectShowcase.jsx'
@@ -12,12 +12,11 @@ import Skills from './components/Skills.jsx'
 import Contact from './components/Contact.jsx'
 import ContributionGraph from './components/ContributionGraph.jsx'
 import ToonSky from './components/ToonSky.jsx'
-import PortraitStage from './components/PortraitStage.jsx'
+import Hero from './components/Hero.jsx'
 import { initSmoothScroll } from './lib/smoothScroll.js'
 import { initInteractions } from './lib/interactions.js'
 import { initEffects } from './lib/effects.js'
 import Preloader from './components/Preloader.jsx'
-import HeroField from './components/HeroField.jsx'
 import SplitText, { ScrubText } from './components/SplitText.jsx'
 import { siGithubpages, siWebrtc, siThreedotjs, siHtml5, siCss, siJavascript, siReact, siTypescript, siPhp, siLaravel, siMysql, siMongodb, siFlutter, siDart, siGit, siGithub, siPostman, siExpo, siPhpmyadmin, siVite, siFontawesome, siGoogle, siRender, siCloudflare, siApache, siPwa, siReactrouter, siNodedotjs, siExpress, siLivewire, siTailwindcss, siNginx, siPostgresql, siSupabase, siDocker, siChartdotjs, siBrevo, siAxios, siReactquery, siLeaflet, siCapacitor, siResend, siVitest, siTestinglibrary, siVercel, siOpenapiinitiative, siComposer, siAlpinedotjs, siGoogleanalytics } from 'simple-icons'
 
@@ -253,45 +252,12 @@ const leadership = [
   { years: '2024 — 2025', role: 'Officer · Auditor', org: 'College of Computer Studies', mark: 'CCS' },
   { years: '2023 — 2024', role: 'Officer · Legislative', org: 'Society of Information Technology Education Students', mark: 'SITES' },
 ]
-const heroTech = [['React', siReact], ['Laravel', siLaravel], ['TypeScript', siTypescript], ['Tailwind CSS', siTailwindcss], ['PHP', siPhp], ['MySQL', siMysql]]
 const statement = [['Web development', Code2], ['Mobile apps', Smartphone], ['System design', Network], ['Clean design', Palette], ['Problem solving', Puzzle]]
 // Tools that scroll the other way on the band crossing behind the word band
 const bandTech = [['React', siReact], ['Laravel', siLaravel], ['Flutter', siFlutter], ['TypeScript', siTypescript], ['PHP', siPhp], ['MySQL', siMysql], ['Tailwind CSS', siTailwindcss], ['Node.js', siNodedotjs]]
 
-// Types the name, holds it for 5s, erases it, then types it again.
-// Kept in its own component so each keystroke re-renders only this span, not the whole page.
-function TypedName({ text }) {
-  const [typed, setTyped] = useState('')
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setTyped(text)
-      return undefined
-    }
-    let index = 0
-    let deleting = false
-    let timer = 0
-    const step = () => {
-      index += deleting ? -1 : 1
-      setTyped(text.slice(0, index))
-      if (!deleting && index >= text.length) {
-        deleting = true
-        timer = window.setTimeout(step, 5000)
-      } else if (deleting && index <= 0) {
-        deleting = false
-        timer = window.setTimeout(step, 450)
-      } else {
-        timer = window.setTimeout(step, deleting ? 26 : 48)
-      }
-    }
-    timer = window.setTimeout(step, 48)
-    return () => window.clearTimeout(timer)
-  }, [text])
-  return <span className="hero-name-typed" aria-hidden="true">{typed}<span className="typing-cursor" /></span>
-}
-
 function App() {
   const [ready, setReady] = useState(false)
-  const title = 'Kert Cain Arvie P. Abajo'
 
   useEffect(() => initSmoothScroll(), [])
   useEffect(() => (ready ? initInteractions() : undefined), [ready])
@@ -318,62 +284,7 @@ function App() {
       </div>
       <Sidebar />
       <main className="main-content">
-        <div className="topbar hv-topbar">
-          <a className="hv-logo" href="#top"><b>KCA</b><span>Portfolio<small>2026</small></span></a>
-          <span className="status-pill"><span className="live-dot" /> Available for opportunities
-            <svg className="hv-pulse" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h9l3-6 4 12 4-9 3 3h15" /></svg></span>
-        </div>
-
-        <section id="about" className="hero-section hero-v3">
-          <HeroField />
-          <div className="hero-waves" aria-hidden="true"><i /><i /><i /></div>
-          <span className="hero-sun" aria-hidden="true" />
-          <div className="hero-copy hv-copy">
-            <span className="hero-badge reveal" style={{ '--d': '150ms' }}><GraduationCap size={15} /> IT Graduate <i /> Web &amp; Mobile Developer</span>
-            <span className="hv-hello reveal" style={{ '--d': '200ms' }}>Hi, I’m <i aria-hidden="true"><b /><b /><b /><b /></i></span>
-            <h1 className="reveal" style={{ '--d': '250ms' }} aria-label={title}><span className="hero-name-ghost" aria-hidden="true">{title}</span><TypedName text={title} /></h1>
-            <span className="hv-tagline reveal" style={{ '--d': '320ms' }}>Build <i /> Innovate <i /> Deliver</span>
-            <p className="hero-description reveal" style={{ '--d': '380ms' }}>I build websites and mobile apps that make everyday tasks easier, like booking a service, tracking a request, or checking in at the gym.</p>
-            <div className="hero-actions reveal" style={{ '--d': '480ms' }}>
-              <a className="btn btn-primary" href="#projects" data-magnetic><ArrowRight size={16} /> Explore my work</a>
-              <a className="btn btn-ghost" href="#contact" data-magnetic><Send size={15} /> Let’s connect</a>
-            </div>
-          </div>
-
-          <div className="hero-visual hv-visual reveal" style={{ '--d': '300ms' }}>
-            {/* A tilted ring circling the podium, with two points of light travelling round it */}
-            <span className="hero-orbit" aria-hidden="true"><i /></span>
-            {/* Cartoon podium the portrait stands on */}
-            <span className="hv-podium" aria-hidden="true"><i /><i /><i /></span>
-            {/* The portrait card leans back in 3D with two coloured plates stacked behind it; the whole stack tilts with the pointer */}
-            <div className="pc-stack" data-tilt="7" data-tilt-x="2" data-tilt-y="-6">
-            <span className="pc-plate pc-p2" aria-hidden="true" /><span className="pc-plate pc-p1" aria-hidden="true" />
-            <div className="portrait-card">
-              <div className="portrait-art" aria-label="Portrait of Kert Cain Arvie P. Abajo" role="img">
-                <PortraitStage>
-                  <div className="portrait-speedlines" />
-                  <span className="pc-glare" aria-hidden="true" />
-                  <img className="portrait-photo portrait-base" src="/assets/1p-cutout.webp" alt="Kert Cain Arvie P. Abajo" onError={(event) => { event.currentTarget.style.display = 'none' }} />
-                  <img className="portrait-photo portrait-base-head" src="/assets/1p-cutout.webp" alt="" aria-hidden="true" onError={(event) => { event.currentTarget.style.display = 'none' }} />
-                </PortraitStage>
-              </div>
-              <div className="visual-bottomline"><span>Information Technology</span><span><MapPin size={13} /> Davao City, PH</span></div>
-            </div>
-            </div>
-            {/* Floating sticker cards around the portrait; they drift with the pointer (data-depth) */}
-            <span className="hv-float hv-code" data-depth="22" aria-hidden="true"><span><b>&lt;/&gt;</b>Code today.<br />Build tomorrow.</span></span>
-            <span className="hv-float hv-id" data-depth="-18" aria-hidden="true"><span><b>KCA</b><small>Developer</small><small>Problem solver</small><small>Builder</small></span></span>
-            <a className="hv-float hv-tech" data-depth="-28" href="#technologies" aria-label="See all technologies">
-              <span>{heroTech.map(([name, icon]) => <em key={name} style={{ '--brand': `#${icon.hex}` }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} /></svg>{name}</em>)}<u>+ More</u></span>
-            </a>
-          </div>
-
-          <div className="hv-foot">
-            <a className="scroll-cue" href="#education"><ArrowDown size={14} /><span>Scroll down</span></a>
-            <span className="hv-motto"><Sparkles size={14} /> Dream <i /> Develop <i /> Deliver</span>
-            <span className="hv-loc"><MapPin size={13} /> Davao City, PH</span>
-          </div>
-        </section>
+        <Hero projects={projects} />
 
         {/* Two crossed bands: the yellow word band in front, the blue tools band behind it running the other way */}
         <div className="band-x" aria-hidden="true">
