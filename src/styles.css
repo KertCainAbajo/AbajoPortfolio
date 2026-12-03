@@ -3430,3 +3430,673 @@ html[data-theme]:root body .ix-feature .ix-stage .ia { position: static; inset: 
   .ix-stage { min-height: 300px }
   html[data-theme]:root body .ix-feature .ix-stage .ia { transform: none }
 }
+
+/* Sidebar never scrolls on desktop: spacing, link height, icons and the bottom area scale with the
+   window height so everything fits; very short windows drop the status card's location line, then the card */
+@media (min-width: 761px) {
+  html[data-theme]:root body .sidebar { padding: clamp(10px, 1.8vh, 18px) 12px clamp(8px, 1.3vh, 12px); gap: clamp(8px, 1.8vh, 18px) }
+  html[data-theme]:root body .desktop-brand { padding-bottom: clamp(6px, 1.6vh, 16px) }
+  html[data-theme]:root body .side-nav { overflow: hidden; gap: clamp(2px, 1.2vh, 14px); padding: 2px 8px 4px 2px }
+  html[data-theme]:root body .side-link { height: clamp(28px, 4.3vh, 42px) }
+  html[data-theme]:root body .side-icon { width: clamp(22px, 3vh, 28px); height: clamp(22px, 3vh, 28px) }
+  html[data-theme]:root body .side-icon svg { width: clamp(12px, 1.7vh, 16px); height: clamp(12px, 1.7vh, 16px) }
+  html[data-theme]:root body .side-group-label { padding-bottom: clamp(1px, .5vh, 6px) }
+  html[data-theme]:root body .sidebar-bottom { gap: clamp(5px, .9vh, 8px) }
+  html[data-theme]:root body .status-card { padding: clamp(6px, 1vh, 11px) 12px }
+  html[data-theme]:root body .side-socials a, html[data-theme]:root body .collapse-button { height: clamp(28px, 3.8vh, 36px) }
+}
+@media (min-width: 761px) and (max-height: 640px) { html[data-theme]:root body .status-copy small { display: none } }
+@media (min-width: 761px) and (max-height: 560px) { html[data-theme]:root body .status-card { display: none } }
+@media (min-width: 761px) and (max-height: 600px) { html[data-theme]:root body .side-group-label { font-size: 9px; padding-bottom: 0 } html[data-theme]:root body .desktop-brand { padding-bottom: 4px } html[data-theme]:root body .brand-mark { width: 30px; height: 30px } }
+
+/* ══ Fit to the screen (laptops at 100% zoom) ═══════════════════════
+   The hero and section spacing follow the window height as well as its width, the name breaks into two even
+   lines, and the scroll cue is a small sticker centred at the bottom of the hero. */
+html[data-theme]:root body .hero-name-ghost, html[data-theme]:root body .hero-name-typed { text-wrap: balance }
+html[data-theme]:root body .scroll-cue { position: absolute; z-index: 3; left: 50%; bottom: clamp(14px, 3vh, 30px); display: inline-flex; flex-direction: row; align-items: center; gap: 8px; width: auto;
+  padding: 7px 14px; font: 600 13px var(--display); white-space: nowrap; text-decoration: none; transform: translateX(-50%) }
+@media (min-width: 1101px) {
+  html[data-theme]:root body .hero-section { min-height: min(calc(100svh - 76px), 900px); padding: clamp(4px, 1.5vh, 16px) 0 clamp(64px, 10vh, 100px);
+    grid-template-columns: minmax(0, 1fr) minmax(280px, min(420px, 50vh)); align-items: center; gap: clamp(28px, 4vw, 72px) }
+  html[data-theme]:root body .hero-copy h1 { max-width: 15ch; margin: clamp(14px, 2.4vh, 26px) 0 clamp(12px, 2vh, 22px); font-size: clamp(40px, min(5.6vw, 9.2vh), 88px) }
+  html[data-theme]:root body .hero-description { margin-top: clamp(10px, 1.8vh, 20px) }
+  html[data-theme]:root body .hero-stats { margin-top: clamp(18px, 3.4vh, 34px) }
+  html[data-theme]:root body .section-shell, html[data-theme]:root body .contact-section { padding: clamp(56px, min(8vw, 11vh), 120px) 0 }
+  html[data-theme]:root body .section-heading { margin-bottom: clamp(24px, 4.4vh, 44px) }
+}
+@media (max-width: 1100px) { html[data-theme]:root body .scroll-cue { position: static; transform: none; margin-top: 8px } }
+
+/* Short laptop screens: the portrait card shrinks as a whole and the copy tightens, so the hero fits */
+@media (min-width: 1101px) and (max-height: 780px) {
+  html[data-theme]:root body .hero-visual { zoom: .88 }
+  html[data-theme]:root body .hero-section { grid-template-columns: minmax(0, 1fr) minmax(280px, 400px) }
+  html[data-theme]:root body .hero-description { font-size: 16px; line-height: 1.55 }
+  html[data-theme]:root body .hero-stats div, html[data-theme]:root body .hero-stats div + div { padding: 10px 15px 9px }
+  html[data-theme]:root body .hero-stats dt { font-size: 26px }
+  html[data-theme]:root body .hero-actions .btn { height: 44px }
+}
+@media (min-width: 1101px) and (max-height: 690px) {
+  html[data-theme]:root body .hero-visual { zoom: .76 }
+  html[data-theme]:root body .hero-section { grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); padding-bottom: 56px }
+  html[data-theme]:root body .hero-badge { margin-bottom: 0 }
+  html[data-theme]:root body .hero-stats { margin-top: 16px }
+}
+
+/* Fill the screen: the content uses the full width beside the sidebar (it was capped at 1440px, leaving an empty
+   strip on wider screens). Only very large monitors get a cap, and then the content is centred in the free space */
+@media (min-width: 761px) {
+  html[data-theme]:root body .main-content { max-width: 1840px; padding-inline: clamp(20px, 4vw, 72px); margin-left: calc(var(--side) + max(0px, (100vw - var(--side) - 1840px) / 2)) }
+}
+@media (min-width: 1500px) and (min-height: 820px) {
+  html[data-theme]:root body .hero-section { grid-template-columns: minmax(0, 1fr) minmax(320px, min(520px, 52vh, 30vw)) }
+  html[data-theme]:root body .hero-copy h1 { font-size: clamp(40px, min(5.4vw, 9.6vh), 100px) }
+  html[data-theme]:root body .hero-description { max-width: 580px; font-size: 19px }
+}
+/* The word band tucks under the sidebar instead of stopping short of it: the content area starts 16px further left
+   (just under the sidebar's edge) and gets the same 16px back as padding, so content stays put while anything the
+   content area clips, like the band, is cut off beneath the sidebar rather than in the gap beside it */
+@media (min-width: 761px) {
+  html[data-theme]:root body .main-content { margin-left: calc(var(--side) - 16px + max(0px, (100vw - var(--side) - 1840px) / 2)); padding-left: calc(clamp(20px, 4vw, 72px) + 16px) }
+}
+/* The word band runs all the way to the left edge of the screen, passing under the sidebar: the content area now
+   spans the full window and keeps its content beside the sidebar with padding (same position as before), so the
+   band can reach past the sidebar instead of being cut off next to it */
+@media (min-width: 761px) {
+  html[data-theme]:root body .main-content { --gut: max(0px, (100vw - var(--side) - 1840px) / 2); --pad: clamp(20px, 4vw, 72px);
+    max-width: none; margin-left: 0; padding-left: calc(var(--side) + var(--gut) + var(--pad)); padding-right: calc(var(--gut) + var(--pad));
+    transition: padding-left .35s var(--ease) }
+  html[data-theme]:root body .statement { margin-left: calc(-1 * (var(--side) + var(--gut) + var(--pad)) - 40px); margin-right: calc(-1 * (var(--gut) + var(--pad)) - 40px) }
+}
+/* Dark mode: the sidebar's black side shadow read as a dark gap where the word band meets it, so on desktop the
+   shadow drops straight down only and the band touches the sidebar's light outline */
+@media (min-width: 761px) { html[data-theme="dark"]:root body .sidebar { box-shadow: 0 5px 0 var(--drop) } }
+
+/* The light/dark switch lives in the sidebar, beside the collapse button (stacked above it when collapsed) */
+html[data-theme]:root body .side-controls { align-items: center }
+html[data-theme]:root body .sidebar-compact .side-controls { align-items: center }
+html[data-theme]:root body .side-controls .theme-toggle { border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .sidebar-compact .theme-toggle { width: 40px }
+html[data-theme]:root body .sidebar-compact .theme-toggle.is-dark .theme-toggle-knob { transform: translateX(12px) }
+@media (max-width: 760px) { html[data-theme]:root body .side-controls { justify-content: flex-start } }
+
+/* ══ Intro, bento edition ══════════════════════════════════════════════
+   The intro is a set of cards: a big intro card styled like an app window (name, one-line pitch, actions),
+   the portrait as the tall card on the right, and two cards underneath: the numbers at a glance and the
+   three latest projects, so a visitor sees real work before scrolling. */
+html[data-theme]:root body .hb-card { position: relative; z-index: 2; border: 2.5px solid var(--line); border-radius: 26px; background: var(--card); box-shadow: 6px 6px 0 var(--drop) }
+html[data-theme]:root body .hb-intro { display: flex; flex-direction: column; align-items: flex-start; padding: 0 clamp(22px, 2.6vw, 44px) clamp(22px, 3vh, 36px); overflow: hidden;
+  background: radial-gradient(color-mix(in srgb, var(--line) 13%, transparent) 1.3px, transparent 1.8px) right -6px top 40px / 15px 15px no-repeat, var(--card) }
+html[data-theme]:root body .hb-intro:before { display: none }
+html[data-theme]:root body .hb-intro:after { content: ""; position: absolute; z-index: -1; right: -60px; bottom: -70px; width: 260px; height: 260px; border-radius: 50%; border: 2.5px dashed color-mix(in srgb, var(--line) 22%, transparent) }
+html[data-theme]:root body .hb-bar { align-self: stretch; display: flex; align-items: center; gap: 14px; margin: 0 calc(-1 * clamp(22px, 2.6vw, 44px)) clamp(16px, 2.6vh, 28px); padding: 11px clamp(22px, 2.6vw, 44px);
+  border-bottom: 2.5px solid var(--line); background: var(--card-2) }
+html[data-theme]:root body .hb-dots { display: flex; gap: 7px }
+html[data-theme]:root body .hb-dots i { width: 12px; height: 12px; border: 2px solid var(--line); border-radius: 50%; background: var(--toon-pink) }
+html[data-theme]:root body .hb-dots i:nth-child(2) { background: var(--toon-yellow) }
+html[data-theme]:root body .hb-dots i:nth-child(3) { background: var(--toon-green) }
+html[data-theme]:root body .hb-file { font: 500 12.5px var(--mono); letter-spacing: .03em; color: var(--text-3) }
+html[data-theme]:root body .hb-hello { margin-top: clamp(12px, 2.2vh, 24px); font: 600 clamp(17px, 1.5vw, 22px) var(--display); color: var(--text-3) }
+html[data-theme]:root body .hb-intro h1 { margin: 2px 0 clamp(6px, 1vh, 12px) }
+html[data-theme]:root body .hb-intro .hero-swoosh { margin-bottom: clamp(10px, 1.8vh, 20px) }
+html[data-theme]:root body .hb-intro .hero-description { margin-top: 0; max-width: 560px }
+html[data-theme]:root body .hb-intro .hero-actions { margin-top: clamp(16px, 2.8vh, 30px) }
+
+html[data-theme]:root body .hb-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3) }
+html[data-theme]:root body .hb-label a { display: inline-flex; align-items: center; gap: 3px; font: 600 13px var(--display); letter-spacing: 0; text-transform: none; color: var(--text); text-decoration: none }
+html[data-theme]:root body .hb-label a:hover { text-decoration: underline; text-underline-offset: 3px }
+
+html[data-theme]:root body .hb-stats, html[data-theme]:root body .hb-work { padding: clamp(14px, 2vh, 22px) clamp(16px, 1.6vw, 24px) }
+html[data-theme]:root body .hb-stats .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: none; margin: 0; padding: 0; border: 0 }
+html[data-theme]:root body .hb-stats .hero-stats div, html[data-theme]:root body .hb-stats .hero-stats div + div { min-width: 0; padding: clamp(10px, 1.6vh, 16px) 14px; border-radius: 16px; box-shadow: 3px 3px 0 var(--drop); transform: none }
+html[data-theme]:root body .hb-stats .hero-stats dt { font-size: clamp(26px, min(2.4vw, 4.4vh), 38px) }
+html[data-theme]:root body .hb-stats .hero-stats dd { font-size: 13px; line-height: 1.25 }
+
+html[data-theme]:root body .hb-work ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none }
+html[data-theme]:root body .hb-work li a { display: flex; align-items: center; gap: 12px; padding: 7px 10px 7px 7px; border: 2px solid var(--line); border-radius: 14px; background: var(--card-2); color: var(--text); text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease }
+html[data-theme]:root body .hb-work li a:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--drop) }
+html[data-theme]:root body .hb-sym { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 2px solid var(--line); border-radius: 10px; background: var(--accent); color: #fff; font: 700 13px var(--display) }
+html[data-theme]:root body .hb-work li span { display: grid; min-width: 0 }
+html[data-theme]:root body .hb-work strong { font: 600 14.5px/1.2 var(--display) }
+html[data-theme]:root body .hb-work small { overflow: hidden; font-size: 12px; color: var(--text-3); white-space: nowrap; text-overflow: ellipsis }
+html[data-theme]:root body .hb-go { flex: none; margin-left: auto; color: var(--text-3) }
+html[data-theme]:root body .hb-work li a:hover .hb-go { color: var(--text) }
+
+/* Desktop: 12-column bento; the portrait spans both rows on the right */
+@media (min-width: 1101px) {
+  html[data-theme]:root body .hero-bento { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; align-items: stretch; align-content: center; gap: clamp(14px, 1.5vw, 24px) }
+  html[data-theme]:root body .hero-bento .hb-intro { grid-column: 1 / 8; grid-row: 1 }
+  html[data-theme]:root body .hero-bento .hb-stats { grid-column: 1 / 5; grid-row: 2 }
+  html[data-theme]:root body .hero-bento .hb-work { grid-column: 5 / 8; grid-row: 2 }
+  html[data-theme]:root body .hero-bento .hero-visual { grid-column: 8 / 13; grid-row: 1 / 3; justify-self: stretch; align-self: stretch; zoom: 1; display: flex; flex-direction: column }
+  html[data-theme]:root body .hero-bento .hero-visual .portrait-card { flex: 1; display: flex; flex-direction: column }
+  html[data-theme]:root body .hero-bento .portrait-art { flex: 1; height: auto; min-height: clamp(300px, 52vh, 520px) }
+  html[data-theme]:root body .hero-bento .hero-copy h1 { max-width: 16ch; font-size: clamp(40px, min(4.6vw, 8.4vh), 92px) }
+  html[data-theme]:root body .hero-bento .hero-description { font-size: clamp(15.5px, min(1.2vw, 2.2vh), 19px) }
+}
+/* Short laptop screens: tighter cards so the whole intro fits above the fold */
+@media (min-width: 1101px) and (max-height: 780px) {
+  html[data-theme]:root body .hero-bento .hero-visual { zoom: 1 }
+  html[data-theme]:root body .hero-bento .hb-hello { display: none }
+  html[data-theme]:root body .hero-bento .hero-copy h1 { margin-top: 6px }
+  html[data-theme]:root body .hero-bento .hb-stats .hero-stats dd { font-size: 12px }
+  html[data-theme]:root body .hero-bento .hb-work li a { padding-block: 4px }
+  html[data-theme]:root body .hero-bento .hb-sym { width: 28px; height: 28px }
+}
+/* Tablets and phones: one column, portrait right after the intro card */
+@media (max-width: 1100px) {
+  html[data-theme]:root body .hero-bento { grid-template-columns: minmax(0, 1fr); gap: 18px }
+  html[data-theme]:root body .hero-bento > * { grid-column: 1 / -1 }
+  html[data-theme]:root body .hero-bento .hb-intro { order: 1 }
+  html[data-theme]:root body .hero-bento .hero-visual { order: 2; justify-self: center; width: min(100%, 460px); margin-block: 10px }
+  html[data-theme]:root body .hero-bento .hb-stats { order: 3 }
+  html[data-theme]:root body .hero-bento .hb-work { order: 4 }
+  html[data-theme]:root body .hero-bento .scroll-cue { order: 5; justify-self: center }
+}
+@media (max-width: 560px) {
+  html[data-theme]:root body .hb-stats .hero-stats { gap: 8px }
+  html[data-theme]:root body .hb-stats .hero-stats div, html[data-theme]:root body .hb-stats .hero-stats div + div { padding: 10px 9px }
+  html[data-theme]:root body .hb-stats .hero-stats dd { font-size: 11.5px }
+}
+/* Bento polish: stat tiles fill their card, tech tags sit inside the portrait card, scroll cue tucked below */
+html[data-theme]:root body .hb-stats { display: flex; flex-direction: column }
+html[data-theme]:root body .hb-stats .hero-stats { flex: 1; align-items: stretch }
+html[data-theme]:root body .hb-stats .hero-stats div, html[data-theme]:root body .hb-stats .hero-stats div + div { justify-content: space-between; gap: 8px }
+html[data-theme]:root body .hb-work { display: flex; flex-direction: column }
+html[data-theme]:root body .hb-work ul { flex: 1; align-content: space-between }
+@media (min-width: 1101px) {
+  html[data-theme]:root body .hero-bento { padding-bottom: clamp(56px, 8vh, 84px) }
+  html[data-theme]:root body .hero-bento .scroll-cue { bottom: clamp(8px, 1.6vh, 18px) }
+  html[data-theme]:root body .hero-bento .float-a { top: 16%; left: 18px }
+  html[data-theme]:root body .hero-bento .float-b { top: 44%; right: 18px }
+  html[data-theme]:root body .hero-bento .float-c { bottom: 20%; left: 18px }
+  html[data-theme]:root body .hero-bento .hero-stamp { top: 18px; right: -22px; width: 118px }
+}
+/* Bento sizing: the left column sets the height and the portrait stretches to match it (it no longer pushes the
+   rows taller); stat tiles and project rows stay compact */
+@media (min-width: 1101px) {
+  html[data-theme]:root body .hero-bento .portrait-art { flex: 1 1 0; min-height: 0; contain: size }
+  html[data-theme]:root body .hero-bento .hero-copy h1 { font-size: clamp(38px, min(4.5vw, 7.8vh), 92px) }
+  html[data-theme]:root body .hero-bento { grid-template-rows: auto auto }
+  html[data-theme]:root body .hb-stats .hero-stats { flex: 0 1 auto; margin-block: auto }
+  html[data-theme]:root body .hb-work ul { flex: 0 1 auto; gap: 7px }
+}
+@media (min-width: 1101px) and (max-height: 780px) {
+  html[data-theme]:root body .hero-bento .hero-badge { display: none }
+  html[data-theme]:root body .hero-bento .hb-bar { margin-bottom: 10px; padding-block: 8px }
+  html[data-theme]:root body .hero-bento .hb-intro .hero-swoosh { margin-bottom: 8px }
+  html[data-theme]:root body .hero-bento .hb-intro .hero-actions { margin-top: 14px }
+  html[data-theme]:root body .hero-bento .hb-stats, html[data-theme]:root body .hero-bento .hb-work { padding: 12px 14px }
+  html[data-theme]:root body .hero-bento .hb-label { margin-bottom: 9px }
+  html[data-theme]:root body .hero-bento .hb-work ul { gap: 6px }
+  html[data-theme]:root body .hero-bento .hb-work li a { padding: 3px 8px 3px 4px }
+  html[data-theme]:root body .hero-bento .hb-sym { width: 26px; height: 26px; font-size: 11px }
+  html[data-theme]:root body .hero-bento .hb-work strong { font-size: 13.5px }
+  html[data-theme]:root body .hero-bento .hb-stats .hero-stats div, html[data-theme]:root body .hero-bento .hb-stats .hero-stats div + div { padding: 8px 11px }
+}
+/* "Scroll to explore" sits at the right end of the intro card's window bar (always on screen) */
+html[data-theme]:root body .hb-bar .scroll-cue { position: static; margin: 0 0 0 auto; padding: 4px 11px; transform: none; font-size: 12.5px; box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .hb-bar .scroll-cue svg { animation: hb-nudge 1.8s ease-in-out infinite }
+@keyframes hb-nudge { 50% { transform: translateY(3px) } }
+@media (prefers-reduced-motion: reduce) { html[data-theme]:root body .hb-bar .scroll-cue svg { animation: none } }
+@media (min-width: 1101px) { html[data-theme]:root body .hero-bento { padding-bottom: clamp(24px, 4vh, 48px) } }
+@media (max-width: 560px) { html[data-theme]:root body .hb-file { display: none } }
+
+/* ══ Intro portrait, 3D edition ═════════════════════════════════════════
+   The arch is replaced by a clean rounded card that leans back in 3D at rest and follows the pointer.
+   Two coloured plates sit behind it in depth, a soft light glare moves across the photo, and the
+   badge strip and tech tags float in front. */
+html[data-theme]:root body .hero-visual { perspective: 1400px }
+html[data-theme]:root body .portrait-card { --gx: 30%; --gy: 20%; position: relative; padding: 12px; border-radius: 30px; border: 2.5px solid var(--line); background: var(--card);
+  transform-style: preserve-3d; transform: perspective(1200px) rotateX(3deg) rotateY(-9deg); transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+  box-shadow: inset 0 0 0 6px var(--card), inset 0 0 0 7.5px color-mix(in srgb, var(--line) 18%, transparent), 0 30px 60px -30px rgb(0 0 0 / .55) }
+html[data-theme]:root body .portrait-card:hover { transition-duration: .18s }
+html[data-theme]:root body .portrait-card:before { display: none }
+html[data-theme]:root body .portrait-art { border-radius: 20px; transform: translateZ(1px) }
+html[data-theme]:root body .pc-plate { position: absolute; inset: -2.5px; z-index: 0; border: 2.5px solid var(--line); border-radius: 30px; pointer-events: none }
+html[data-theme]:root body .pc-p1 { background: var(--toon-yellow); transform: translate3d(14px, 12px, -36px) }
+html[data-theme]:root body .pc-p2 { background: var(--toon-blue); transform: translate3d(28px, 24px, -72px) }
+html[data-theme]:root body .pc-plate + .pc-plate ~ * { position: relative }
+html[data-theme]:root body .visual-bottomline { position: relative; z-index: 6; transform: translateZ(40px); margin: -36px 14px 4px; box-shadow: 4px 4px 0 var(--drop) }
+html[data-theme]:root body .pc-glare { position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; mix-blend-mode: soft-light;
+  background: radial-gradient(60% 45% at var(--gx) var(--gy), rgb(255 255 255 / .55), transparent 70%); transition: background-position .2s }
+/* Corner ticks, like a camera viewfinder, give the frame a crisp finished edge */
+html[data-theme]:root body .portrait-art:before { content: ""; position: absolute; inset: 14px; z-index: 5; pointer-events: none;
+  background: linear-gradient(var(--line), var(--line)) left top / 22px 2.5px, linear-gradient(var(--line), var(--line)) left top / 2.5px 22px,
+    linear-gradient(var(--line), var(--line)) right top / 22px 2.5px, linear-gradient(var(--line), var(--line)) right top / 2.5px 22px;
+  background-repeat: no-repeat; opacity: .55 }
+html[data-theme]:root body .hero-visual .floater { z-index: 7 }
+@media (min-width: 1101px) {
+  html[data-theme]:root body .hero-bento .hero-visual { padding: 0 30px 26px 0 }
+  html[data-theme]:root body .hero-bento .hero-stamp { top: -14px; right: 8px; width: 108px; z-index: 8 }
+  html[data-theme]:root body .hero-bento .float-a { top: 14%; left: -16px }
+  html[data-theme]:root body .hero-bento .float-b { top: 42%; right: 8px }
+  html[data-theme]:root body .hero-bento .float-c { bottom: 26%; left: -16px }
+}
+@media (max-width: 1100px) { html[data-theme]:root body .hero-bento .hero-visual { padding: 0 28px 24px 0 } }
+@media (prefers-reduced-motion: reduce) { html[data-theme]:root body .portrait-card { transform: none } }
+
+/* More professional numbers: calm tinted tiles with a coloured accent bar instead of loud solid blocks */
+html[data-theme]:root body .hb-stats .hero-stats div, html[data-theme]:root body .hb-stats .hero-stats div + div { position: relative; overflow: hidden; border: 2px solid var(--line); box-shadow: none;
+  background: color-mix(in srgb, var(--toon-yellow) 16%, var(--card-2)); color: var(--text) }
+html[data-theme]:root body .hb-stats .hero-stats div:nth-child(2) { background: color-mix(in srgb, var(--toon-blue) 16%, var(--card-2)) }
+html[data-theme]:root body .hb-stats .hero-stats div:nth-child(3) { background: color-mix(in srgb, var(--toon-green) 16%, var(--card-2)) }
+html[data-theme]:root body .hb-stats .hero-stats div:before { content: ""; display: block; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--toon-yellow) }
+html[data-theme]:root body .hb-stats .hero-stats div:nth-child(2):before { background: var(--toon-blue) }
+html[data-theme]:root body .hb-stats .hero-stats div:nth-child(3):before { background: var(--toon-green) }
+html[data-theme]:root body .hb-stats .hero-stats dt { color: var(--text) }
+html[data-theme]:root body .hb-stats .hero-stats dd { color: var(--text-3) }
+/* 3D stack fix: the lean and tilt live on a wrapper, and the plates are its first children, so they always paint
+   behind the card (no reliance on 3D depth sorting) */
+html[data-theme]:root body .pc-stack { position: relative; transform: perspective(1200px) rotateX(3deg) rotateY(-9deg); transition: transform .5s cubic-bezier(.2, .7, .2, 1) }
+html[data-theme]:root body .pc-stack:hover { transition-duration: .18s }
+html[data-theme]:root body .pc-stack .portrait-card { z-index: 1; transform: none; transform-style: flat; transition: none }
+html[data-theme]:root body .pc-stack .portrait-art { transform: none }
+html[data-theme]:root body .pc-stack .visual-bottomline { transform: none }
+html[data-theme]:root body .pc-stack .pc-plate { inset: 0; border-radius: 30px }
+html[data-theme]:root body .pc-stack .pc-p1 { transform: translate(12px, 12px) }
+html[data-theme]:root body .pc-stack .pc-p2 { transform: translate(24px, 24px) }
+html[data-theme]:root body .pc-stack .portrait-card { --gx: inherit; --gy: inherit }
+html[data-theme]:root body .pc-stack { --gx: 30%; --gy: 20% }
+@media (min-width: 1101px) {
+  html[data-theme]:root body .hero-bento .hero-visual .pc-stack { flex: 1; display: flex; flex-direction: column }
+  html[data-theme]:root body .hero-bento .hero-visual { padding: 0 30px 30px 0 }
+}
+@media (prefers-reduced-motion: reduce) { html[data-theme]:root body .pc-stack { transform: none } }
+
+/* ══ Intro, showcase edition ════════════════════════════════════════════
+   Layout taken from a dashboard-style hero, drawn in the cartoon theme: a top bar with logo, quick-link pill and
+   status; the intro copy with a numbers strip on the left; the portrait standing on a podium with floating sticker
+   cards on the right; then featured projects, about and contact cards, and a slim footer strip. */
+html[data-theme]:root body .hv-topbar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px }
+html[data-theme]:root body .hv-logo { display: inline-flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none }
+html[data-theme]:root body .hv-logo b { padding: 5px 10px 4px; border: 2.5px solid var(--line); border-radius: 12px; background: var(--toon-yellow); color: #1b1b1f; font: 700 19px/1 var(--display); letter-spacing: .02em; box-shadow: 3px 3px 0 var(--drop); transform: rotate(-3deg) }
+html[data-theme]:root body .hv-logo span { display: grid; padding-left: 12px; border-left: 2px solid color-mix(in srgb, var(--line) 30%, transparent); font: 600 12.5px/1.25 var(--mono); letter-spacing: .08em; text-transform: uppercase }
+html[data-theme]:root body .hv-logo small { color: var(--text-3); font-size: 12px }
+html[data-theme]:root body .hv-nav { justify-self: center; display: flex; gap: 2px; padding: 5px; border: 2.5px solid var(--line); border-radius: 999px; background: var(--card); box-shadow: 4px 4px 0 var(--drop) }
+html[data-theme]:root body .hv-nav a { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 15px; border: 2px solid transparent; border-radius: 999px; color: var(--text-3); font: 600 14px var(--display); text-decoration: none; transition: color .15s, background-color .15s }
+html[data-theme]:root body .hv-nav a:hover { color: var(--text); background: var(--card-2) }
+html[data-theme]:root body .hv-nav a.on { border-color: var(--line); background: var(--toon-blue); color: #1b1b1f }
+html[data-theme]:root body .hv-pulse { width: 30px; height: 12px; margin-left: 4px; fill: none; stroke: #2fb344; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; animation: hv-pulse 2.4s linear infinite }
+@keyframes hv-pulse { from { stroke-dashoffset: 120 } to { stroke-dashoffset: 0 } }
+@media (max-width: 1240px) { html[data-theme]:root body .hv-nav { display: none } html[data-theme]:root body .hv-topbar { grid-template-columns: auto auto; justify-content: space-between } }
+
+/* Intro copy */
+html[data-theme]:root body .hv-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0 }
+html[data-theme]:root body .hv-copy:before { display: none }
+html[data-theme]:root body .hv-hello { display: inline-flex; align-items: center; gap: 12px; margin-top: clamp(10px, 2vh, 22px); font: 600 clamp(20px, 1.7vw, 26px) var(--display); color: var(--text) }
+html[data-theme]:root body .hv-hello i { display: inline-flex; gap: 4px }
+html[data-theme]:root body .hv-hello b { width: 9px; height: 16px; border: 2px solid var(--line); border-radius: 2px; background: var(--toon-blue); transform: skewX(-24deg) }
+html[data-theme]:root body .hv-hello b:nth-child(2) { background: var(--toon-pink) } html[data-theme]:root body .hv-hello b:nth-child(3) { background: var(--toon-yellow) } html[data-theme]:root body .hv-hello b:nth-child(4) { background: var(--toon-green) }
+html[data-theme]:root body .hero-v3 .hero-copy h1 { max-width: 16ch; margin: 4px 0 clamp(8px, 1.4vh, 14px); font-size: clamp(38px, min(4.3vw, 7.4vh), 86px) }
+html[data-theme]:root body .hv-tagline { display: inline-flex; align-items: center; gap: 14px; margin-bottom: clamp(10px, 1.6vh, 18px); font: 700 13px var(--mono); letter-spacing: .32em; text-transform: uppercase; color: var(--text) }
+html[data-theme]:root body .hv-tagline i { width: 8px; height: 8px; border: 2px solid var(--line); border-radius: 50%; background: var(--toon-yellow) }
+html[data-theme]:root body .hero-v3 .hero-description { margin: 0; max-width: 560px; font-size: clamp(15px, min(1.15vw, 2.1vh), 18px) }
+html[data-theme]:root body .hero-v3 .hero-actions { margin-top: clamp(14px, 2.4vh, 26px) }
+html[data-theme]:root body .hero-v3 .hero-actions .btn { gap: 9px }
+/* Numbers strip */
+html[data-theme]:root body .hero-v3 .hv-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; width: 100%; max-width: 680px; margin: clamp(16px, 2.8vh, 30px) 0 0; padding: 12px 6px;
+  border: 2.5px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 5px 5px 0 var(--drop) }
+html[data-theme]:root body .hero-v3 .hv-stats div { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 10px; row-gap: 2px; margin: 0; padding: 2px 12px;
+  border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; color: var(--text) }
+html[data-theme]:root body .hero-v3 .hv-stats div + div { padding: 2px 12px; border: 0; border-left: 2px dashed color-mix(in srgb, var(--line) 28%, transparent) }
+html[data-theme]:root body .hero-v3 .hv-stats div:before { display: none }
+html[data-theme]:root body .hero-v3 .hv-stats svg { grid-row: 1 / 3; box-sizing: content-box; width: 18px; height: 18px; padding: 8px; border: 2px solid var(--line); border-radius: 12px; background: var(--toon-yellow); color: #1b1b1f }
+html[data-theme]:root body .hero-v3 .hv-stats div:nth-child(2) svg { background: var(--toon-blue) }
+html[data-theme]:root body .hero-v3 .hv-stats div:nth-child(3) svg { background: var(--toon-green) }
+html[data-theme]:root body .hero-v3 .hv-stats div:nth-child(4) svg { background: var(--toon-pink) }
+html[data-theme]:root body .hero-v3 .hv-stats dt { font: 700 clamp(20px, min(1.7vw, 3vh), 28px)/1 var(--display); color: var(--text) }
+html[data-theme]:root body .hero-v3 .hv-stats dd { overflow: hidden; margin: 0; font-size: 12.5px; line-height: 1.2; color: var(--text-3); white-space: nowrap; text-overflow: ellipsis }
+
+/* Portrait on a podium, with floating sticker cards */
+html[data-theme]:root body .hero-v3 .hv-visual { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 100%; min-height: 0; padding: 0 0 clamp(26px, 4vh, 44px); zoom: 1; perspective: 1400px }
+html[data-theme]:root body .hero-v3 .pc-stack { z-index: 2; width: clamp(230px, 47%, 350px) }
+html[data-theme]:root body .hero-v3 .portrait-card { padding: 10px }
+html[data-theme]:root body .hero-v3 .portrait-art { height: clamp(250px, 44vh, 470px); min-height: 0; contain: none }
+html[data-theme]:root body .hero-v3 .visual-bottomline { margin: -32px 10px 2px; padding: 7px 12px; font-size: 12px }
+html[data-theme]:root body .hv-podium { position: absolute; z-index: 1; left: 50%; bottom: 0; width: min(78%, 440px); height: clamp(60px, 9vh, 90px); translate: -50% 0; pointer-events: none }
+html[data-theme]:root body .hv-podium i { position: absolute; left: 50%; border: 2.5px solid var(--line); border-radius: 50%; translate: -50% 0 }
+html[data-theme]:root body .hv-podium i:nth-child(1) { top: 0; width: 78%; height: 56%; background: var(--toon-yellow); z-index: 3 }
+html[data-theme]:root body .hv-podium i:nth-child(2) { top: 18%; width: 92%; height: 66%; background: var(--toon-blue); z-index: 2 }
+html[data-theme]:root body .hv-podium i:nth-child(3) { top: 40%; width: 100%; height: 60%; background: var(--card-2); z-index: 1; box-shadow: 0 6px 0 var(--drop) }
+html[data-theme]:root body .hero-v3 .hero-orbit { top: auto; bottom: clamp(4px, 1vh, 12px); width: min(100%, 580px); translate: -50% 50% }
+html[data-theme]:root body .hero-v3 .hero-orbit i { border: 2px dashed color-mix(in srgb, var(--line) 40%, transparent) }
+html[data-theme]:root body .hero-v3 .hero-stamp { display: none }
+html[data-theme]:root body .hv-float { position: absolute; z-index: 4; color: var(--text); text-decoration: none }
+html[data-theme]:root body .hv-float > span { display: block; border: 2.5px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: 4px 4px 0 var(--drop); animation: float-card 6s ease-in-out infinite }
+@keyframes float-card { 50% { translate: 0 -8px } }
+html[data-theme]:root body .hv-code { left: 0; top: 26% }
+html[data-theme]:root body .hv-code > span { padding: 12px 16px; font: 600 14px/1.35 var(--display); transform: rotate(-4deg) }
+html[data-theme]:root body .hv-code b { display: block; width: fit-content; margin-bottom: 6px; padding: 2px 9px; border: 2px solid var(--line); border-radius: 9px; background: var(--toon-blue); color: #1b1b1f; font: 700 16px var(--mono) }
+html[data-theme]:root body .hv-id { right: 0; top: 0 }
+html[data-theme]:root body .hv-id > span { display: grid; padding: 12px 16px; background: var(--toon-pink); color: #1b1b1f; transform: rotate(4deg); animation-delay: -2s }
+html[data-theme]:root body .hv-id b { margin-bottom: 4px; font: 700 24px/1 var(--display) }
+html[data-theme]:root body .hv-id small { font: 600 12.5px/1.35 var(--display) }
+html[data-theme]:root body .hv-tech { right: 0; top: 30% }
+html[data-theme]:root body .hv-tech > span { display: grid; gap: 7px; padding: 12px 14px; animation-delay: -3.5s; transition: box-shadow .15s }
+html[data-theme]:root body .hv-tech:hover > span { box-shadow: 6px 6px 0 var(--drop) }
+html[data-theme]:root body .hv-tech em { display: flex; align-items: center; gap: 9px; font: 600 13.5px var(--display); font-style: normal }
+html[data-theme]:root body .hv-tech em svg { width: 17px; height: 17px; fill: var(--brand) }
+html[data-theme="dark"]:root body .hv-tech em:is(:nth-child(5), :nth-child(6)) svg { fill: color-mix(in srgb, var(--brand) 55%, #fff) }
+html[data-theme]:root body .hv-tech u { justify-self: center; margin-top: 2px; padding: 3px 12px; border: 2px solid var(--line); border-radius: 999px; background: var(--card-2); font: 600 12px var(--display); text-decoration: none }
+
+/* Bottom cards */
+html[data-theme]:root body .hero-v3 .hb-card { min-width: 0; padding: clamp(12px, 1.8vh, 18px) clamp(14px, 1.4vw, 20px); border-radius: 22px; box-shadow: 5px 5px 0 var(--drop) }
+html[data-theme]:root body .hv-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: clamp(8px, 1.4vh, 12px) }
+html[data-theme]:root body .hv-head b { display: inline-flex; align-items: center; gap: 8px; font: 700 17px var(--display) }
+html[data-theme]:root body .hv-head b svg { color: var(--toon-blue) }
+html[data-theme="light"]:root body .hv-head b svg, html:root:not([data-theme="dark"]) body .hv-head b svg { color: #1c7ed6 }
+html[data-theme]:root body .hv-head a { display: inline-flex; align-items: center; gap: 4px; font: 600 13px var(--display); color: var(--text); text-decoration: none }
+html[data-theme]:root body .hv-head a:hover { text-decoration: underline; text-underline-offset: 3px }
+html[data-theme]:root body .hv-featured ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none }
+html[data-theme]:root body .hv-featured li a { position: relative; display: block; overflow: hidden; border: 2px solid var(--line); border-radius: 14px; background: var(--card-2); color: var(--text); text-decoration: none; transition: transform .15s ease, box-shadow .15s ease }
+html[data-theme]:root body .hv-featured li a:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--drop) }
+html[data-theme]:root body .hv-thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 2px solid var(--line); background: var(--accent) }
+html[data-theme]:root body .hv-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .4s ease }
+html[data-theme]:root body .hv-featured li a:hover .hv-thumb img { transform: scale(1.06) }
+html[data-theme]:root body .hv-ptext { display: grid; padding: 7px 26px 8px 9px }
+html[data-theme]:root body .hv-ptext strong { overflow: hidden; font: 600 13.5px/1.25 var(--display); white-space: nowrap; text-overflow: ellipsis }
+html[data-theme]:root body .hv-ptext small { overflow: hidden; font-size: 11.5px; color: var(--text-3); white-space: nowrap; text-overflow: ellipsis }
+html[data-theme]:root body .hv-go { position: absolute; right: 8px; bottom: 12px; color: var(--text-3) }
+html[data-theme]:root body .hv-about, html[data-theme]:root body .hv-contact { display: flex; flex-direction: column; align-items: flex-start; overflow: hidden }
+html[data-theme]:root body .hv-about p, html[data-theme]:root body .hv-contact p { position: relative; z-index: 1; margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--text-3) }
+html[data-theme]:root body .hv-mini { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding: 6px 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--toon-blue); color: #1b1b1f; font: 600 13px var(--display); text-decoration: none; box-shadow: 3px 3px 0 var(--drop); transition: transform .12s, box-shadow .12s }
+html[data-theme]:root body .hv-mini:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--drop) }
+html[data-theme]:root body .hv-contact .hv-mini { background: var(--toon-yellow) }
+html[data-theme]:root body .hv-plane { position: absolute; right: 12px; bottom: 10px; color: var(--toon-blue); opacity: .9; transform: rotate(-8deg); animation: hv-fly 4s ease-in-out infinite }
+@keyframes hv-fly { 50% { translate: 4px -6px } }
+/* Footer strip */
+html[data-theme]:root body .hv-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 2px; font: 600 13px var(--display); color: var(--text-3) }
+html[data-theme]:root body .hv-foot .scroll-cue { position: static; transform: none; margin: 0; padding: 5px 13px; font-size: 13px; box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .hv-foot .scroll-cue svg { animation: hb-nudge 1.8s ease-in-out infinite }
+html[data-theme]:root body .hv-motto { display: inline-flex; align-items: center; gap: 10px; color: var(--text) }
+html[data-theme]:root body .hv-motto svg { color: #f2a900 }
+html[data-theme]:root body .hv-motto i { width: 5px; height: 5px; border-radius: 50%; background: var(--text-3) }
+html[data-theme]:root body .hv-loc { display: inline-flex; align-items: center; gap: 6px }
+
+/* Desktop grid */
+@media (min-width: 1101px) {
+  html[data-theme]:root body .hero-v3 { min-height: 0; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto auto; align-items: stretch; align-content: start;
+    column-gap: clamp(16px, 1.6vw, 26px); row-gap: clamp(12px, 1.8vh, 20px); padding: clamp(2px, 1vh, 12px) 0 clamp(14px, 2vh, 24px) }
+  html[data-theme]:root body .hero-v3 .hv-copy { grid-column: 1 / 7; grid-row: 1; justify-content: center }
+  html[data-theme]:root body .hero-v3 .hv-visual { grid-column: 7 / 13; grid-row: 1 }
+  html[data-theme]:root body .hero-v3 .hv-featured { grid-column: 1 / 7; grid-row: 2 }
+  html[data-theme]:root body .hero-v3 .hv-about { grid-column: 7 / 10; grid-row: 2 }
+  html[data-theme]:root body .hero-v3 .hv-contact { grid-column: 10 / 13; grid-row: 2 }
+  html[data-theme]:root body .hero-v3 .hv-foot { grid-column: 1 / -1; grid-row: 3 }
+}
+/* Short laptop screens */
+@media (min-width: 1101px) and (max-height: 800px) {
+  html[data-theme]:root body .hero-v3 .hero-badge { display: none }
+  html[data-theme]:root body .hero-v3 .hv-hello { margin-top: 0; font-size: 18px }
+  html[data-theme]:root body .hero-v3 .hv-tagline { margin-bottom: 8px }
+  html[data-theme]:root body .hero-v3 .hv-stats { margin-top: 14px; padding-block: 8px }
+  html[data-theme]:root body .hero-v3 .hv-thumb { aspect-ratio: 16 / 7 }
+  html[data-theme]:root body .hero-v3 .hv-about p, html[data-theme]:root body .hero-v3 .hv-contact p { font-size: 12.5px; margin-bottom: 8px }
+  html[data-theme]:root body .hero-v3 .hv-float > span { zoom: .88 }
+}
+/* Tablets and phones */
+@media (max-width: 1100px) {
+  html[data-theme]:root body .hero-v3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; min-height: 0; padding-bottom: 28px }
+  html[data-theme]:root body .hero-v3 > :is(.hv-copy, .hv-visual, .hv-featured, .hv-foot) { grid-column: 1 / -1 }
+  html[data-theme]:root body .hero-v3 .hv-visual { max-width: 620px; justify-self: center; margin-top: 10px }
+  html[data-theme]:root body .hero-v3 .portrait-art { height: clamp(300px, 70vw, 460px) }
+  html[data-theme]:root body .hero-v3 .pc-stack { width: min(62%, 340px) }
+}
+@media (max-width: 640px) {
+  html[data-theme]:root body .hero-v3 > :is(.hv-about, .hv-contact) { grid-column: 1 / -1 }
+  html[data-theme]:root body .hero-v3 .hv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px }
+  html[data-theme]:root body .hero-v3 .hv-stats div:nth-child(3) { border-left: 0 }
+  html[data-theme]:root body .hv-featured ul { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  html[data-theme]:root body .hero-v3 .pc-stack { width: 66% }
+  html[data-theme]:root body .hv-code { top: 50%; left: -4px }
+  html[data-theme]:root body .hv-code > span { padding: 9px 11px; font-size: 12px }
+  html[data-theme]:root body .hv-tech { display: none }
+  html[data-theme]:root body .hv-id > span { padding: 9px 12px }
+  html[data-theme]:root body .hv-id b { font-size: 18px }
+  html[data-theme]:root body .hv-tagline { letter-spacing: .2em; font-size: 12px }
+  html[data-theme]:root body .hv-foot { flex-wrap: wrap; justify-content: center }
+  html[data-theme]:root body .hv-loc { display: none }
+}
+@media (prefers-reduced-motion: reduce) { html[data-theme]:root body :is(.hv-float > span, .hv-plane, .hv-pulse, .hv-foot .scroll-cue svg) { animation: none } }
+/* Showcase polish: bigger portrait, one-line caption, ring sized to the podium, stat labels wrap instead of cutting off */
+html[data-theme]:root body .hero-v3 .pc-stack { width: clamp(240px, 50%, 370px) }
+html[data-theme]:root body .hero-v3 .portrait-art { height: clamp(250px, 46vh, 490px) }
+html[data-theme]:root body .hero-v3 .visual-bottomline { gap: 8px; white-space: nowrap; font-size: 11.5px }
+html[data-theme]:root body .hero-v3 .visual-bottomline span { display: inline-flex; align-items: center; gap: 4px; min-width: 0 }
+html[data-theme]:root body .hero-v3 .hero-orbit { bottom: clamp(26px, 4.4vh, 44px); width: min(96%, 500px) }
+html[data-theme]:root body .hero-v3 .hv-stats dd { white-space: normal }
+@media (max-width: 1500px) { html[data-theme]:root body .hero-v3 .visual-bottomline span:first-child { display: none } html[data-theme]:root body .hero-v3 .visual-bottomline { justify-content: center } }
+@media (min-width: 1101px) and (max-width: 1500px) {
+  html[data-theme]:root body .hero-v3 .hv-stats svg { display: none }
+  html[data-theme]:root body .hero-v3 .hv-stats div { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 760px) {
+  html[data-theme]:root body .hv-logo { display: none }
+  html[data-theme]:root body .hv-topbar { grid-template-columns: auto; justify-content: start }
+  html[data-theme]:root body .hv-topbar .status-pill { white-space: nowrap }
+}
+
+/* ══ Intro bottom row, high-tech edition ════════════════════════════════
+   The quick-link pill is gone (the sidebar already does that job). The three bottom cards become HUD panels:
+   a faint blueprint grid, corner brackets, code-style labels, project cards standing in 3D perspective
+   that tilt toward the pointer, a spinning 3D tool cube and a tilted radar with a circling paper plane. */
+@media (min-width: 761px) { html[data-theme]:root body .hv-topbar { grid-template-columns: auto auto; justify-content: space-between } }
+html[data-theme]:root body .hero-v3 .hv-panel { position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(color-mix(in srgb, var(--line) 6%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 6%, transparent) 1px, transparent 1px) 0 0 / 22px 22px, var(--card) }
+html[data-theme]:root body .hv-panel:before { content: ""; position: absolute; inset: 8px; z-index: -1; pointer-events: none; opacity: .5;
+  background: linear-gradient(var(--line), var(--line)) left top / 14px 2px, linear-gradient(var(--line), var(--line)) left top / 2px 14px,
+    linear-gradient(var(--line), var(--line)) right top / 14px 2px, linear-gradient(var(--line), var(--line)) right top / 2px 14px,
+    linear-gradient(var(--line), var(--line)) left bottom / 14px 2px, linear-gradient(var(--line), var(--line)) left bottom / 2px 14px,
+    linear-gradient(var(--line), var(--line)) right bottom / 14px 2px, linear-gradient(var(--line), var(--line)) right bottom / 2px 14px; background-repeat: no-repeat }
+html[data-theme]:root body .hv-panel .hv-head { align-items: flex-start }
+html[data-theme]:root body .hv-panel .hv-head > span:first-child { display: grid; gap: 1px }
+html[data-theme]:root body .hv-panel .hv-head small { font: 600 11px var(--mono); letter-spacing: .06em; color: #1c7ed6 }
+html[data-theme="dark"]:root body .hv-panel .hv-head small { color: var(--toon-blue) }
+html[data-theme]:root body .hv-panel .hv-head b { font: 700 18px/1.15 var(--display) }
+html[data-theme]:root body .hv-count { margin: 2px 0 0 auto; font: 700 13px var(--mono); color: var(--text) }
+html[data-theme]:root body .hv-count i { font-style: normal; color: var(--text-3) }
+html[data-theme]:root body .hv-panel .hv-head .hv-mini { margin-top: 0; padding: 5px 12px; font-size: 12.5px; text-decoration: none }
+html[data-theme]:root body .hv-panel .hv-head .hv-mini:hover { text-decoration: none }
+
+/* Project cards standing in 3D */
+html[data-theme]:root body .hv-featured ul { gap: 12px; perspective: 900px; padding: 2px 4px 4px 0 }
+html[data-theme]:root body .hv-featured li a { transform: rotateX(9deg); transform-origin: 50% 100%; border-width: 2.5px; border-radius: 15px; background: var(--card);
+  box-shadow: 0 2px 0 var(--line), 4px 6px 0 var(--drop); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .25s }
+html[data-theme]:root body .hv-featured li a:hover { box-shadow: 0 2px 0 var(--line), 6px 10px 0 var(--drop), 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent) }
+html[data-theme]:root body .hv-featured li a:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent) }
+html[data-theme]:root body .hv-thumb { position: relative }
+html[data-theme]:root body .hv-thumb:after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / .05) 0 1px, transparent 1px 3px), linear-gradient(180deg, transparent 55%, rgb(0 0 0 / .28)) }
+html[data-theme]:root body .hv-no, html[data-theme]:root body .hv-live { position: absolute; z-index: 1; top: 6px; padding: 2px 7px; border: 2px solid #1b1b1f; border-radius: 8px; font: 700 10.5px var(--mono); font-style: normal; color: #1b1b1f }
+html[data-theme]:root body .hv-no { left: 6px; background: #fff }
+html[data-theme]:root body .hv-live { right: 6px; display: inline-flex; align-items: center; gap: 5px; background: var(--toon-green) }
+html[data-theme]:root body .hv-live i { width: 6px; height: 6px; border-radius: 50%; background: #1b1b1f; animation: hv-blink 1.4s ease-in-out infinite }
+@keyframes hv-blink { 50% { opacity: .25 } }
+html[data-theme]:root body .hv-ptext { padding: 7px 26px 10px 10px }
+html[data-theme]:root body .hv-ptext small { font-family: var(--mono); font-size: 10.5px; letter-spacing: .02em }
+
+/* 3D tool cube */
+html[data-theme]:root body .hv-cube-wrap { position: absolute; right: 22px; bottom: 22px; width: 56px; height: 56px; perspective: 500px; pointer-events: none }
+html[data-theme]:root body .hv-cube { position: absolute; inset: 0; transform-style: preserve-3d; animation: hv-spin 14s linear infinite }
+html[data-theme]:root body .hv-cube i { position: absolute; inset: 0; display: grid; place-items: center; border: 2.5px solid var(--line); border-radius: 10px; background: var(--card-2); backface-visibility: hidden }
+html[data-theme]:root body .hv-cube svg { width: 26px; height: 26px; fill: var(--brand) }
+html[data-theme="dark"]:root body .hv-cube :is(.f4, .f5) svg { fill: color-mix(in srgb, var(--brand) 55%, #fff) }
+html[data-theme]:root body .hv-cube .f0 { transform: translateZ(28px); background: var(--toon-blue) }
+html[data-theme]:root body .hv-cube .f1 { transform: rotateY(90deg) translateZ(28px); background: var(--toon-pink) }
+html[data-theme]:root body .hv-cube .f2 { transform: rotateY(180deg) translateZ(28px); background: var(--toon-yellow) }
+html[data-theme]:root body .hv-cube .f3 { transform: rotateY(-90deg) translateZ(28px); background: var(--toon-green) }
+html[data-theme]:root body .hv-cube .f4 { transform: rotateX(90deg) translateZ(28px) }
+html[data-theme]:root body .hv-cube .f5 { transform: rotateX(-90deg) translateZ(28px) }
+html[data-theme]:root body .hv-cube :is(.f0, .f1, .f2, .f3) svg { fill: #1b1b1f }
+@keyframes hv-spin { from { transform: rotateX(-22deg) rotateY(0deg) } to { transform: rotateX(-22deg) rotateY(360deg) } }
+html[data-theme]:root body .hv-about p { max-width: calc(100% - 70px) }
+
+/* Tilted 3D radar with a circling paper plane */
+html[data-theme]:root body .hv-radar { position: absolute; right: 6px; bottom: 4px; width: 120px; height: 90px; perspective: 400px; pointer-events: none }
+html[data-theme]:root body .hv-rings { position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px 0 0 -55px; transform: rotateX(62deg); transform-style: preserve-3d }
+html[data-theme]:root body .hv-rings i { position: absolute; inset: 0; border: 2px solid color-mix(in srgb, var(--toon-blue) 80%, transparent); border-radius: 50% }
+html[data-theme]:root body .hv-rings i:nth-child(2) { inset: 18px; border-style: dashed }
+html[data-theme]:root body .hv-rings i:nth-child(3) { inset: 38px; background: color-mix(in srgb, var(--toon-blue) 35%, transparent) }
+html[data-theme]:root body .hv-rings b { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, color-mix(in srgb, var(--toon-blue) 45%, transparent), transparent 70deg); animation: hv-sweep 3s linear infinite }
+@keyframes hv-sweep { to { transform: rotate(360deg) } }
+html[data-theme]:root body .hero-v3 .hv-radar .hv-plane { position: absolute; left: 50%; top: 50%; margin: -17px 0 0 -17px; color: var(--toon-blue); opacity: 1; transform: none; animation: hv-orbit-plane 6s linear infinite }
+@keyframes hv-orbit-plane { from { transform: rotate(0deg) translateX(46px) translateY(-14px) scaleY(.6) rotate(0deg) } to { transform: rotate(360deg) translateX(46px) translateY(-14px) scaleY(.6) rotate(-360deg) } }
+html[data-theme]:root body .hv-contact p { max-width: calc(100% - 96px) }
+
+@media (prefers-reduced-motion: reduce) { html[data-theme]:root body :is(.hv-cube, .hv-rings b, .hv-radar .hv-plane, .hv-live i) { animation: none } }
+@media (max-width: 640px) { html[data-theme]:root body .hv-featured li a { transform: none } }
+html:root:not([data-theme="dark"]) body .hv-rings i { border-color: color-mix(in srgb, #1c7ed6 70%, transparent) }
+html:root:not([data-theme="dark"]) body .hv-rings i:nth-child(3) { background: color-mix(in srgb, #1c7ed6 22%, transparent) }
+html:root:not([data-theme="dark"]) body .hero-v3 .hv-radar .hv-plane { color: #1c7ed6 }
+
+/* Intro without the numbers strip and bottom panels: copy and portrait share the full screen height,
+   the portrait grows to fill it, and the footer strip sits at the bottom */
+@media (min-width: 1101px) {
+  html[data-theme]:root body .hero-v3 { min-height: calc(100svh - 76px); grid-template-rows: minmax(0, 1fr) auto; row-gap: clamp(10px, 2vh, 22px) }
+  html[data-theme]:root body .hero-v3 .hv-copy { align-self: center }
+  html[data-theme]:root body .hero-v3 .hv-visual { align-self: center }
+  html[data-theme]:root body .hero-v3 .portrait-art { height: clamp(280px, 56vh, 600px) }
+  html[data-theme]:root body .hero-v3 .pc-stack { width: clamp(250px, 52%, 420px) }
+  html[data-theme]:root body .hero-v3 .hv-foot { grid-row: 2 }
+  html[data-theme]:root body .hero-v3 .hero-copy h1 { font-size: clamp(40px, min(4.8vw, 8.6vh), 96px) }
+  html[data-theme]:root body .hero-v3 .hero-description { font-size: clamp(16px, min(1.3vw, 2.3vh), 20px) }
+}
+/* The footer strip sits right at the bottom of the screen, so it fades in on its own instead of waiting for scroll */
+html[data-theme]:root body .hv-foot { animation: hv-foot-in .7s ease 1.2s both }
+@keyframes hv-foot-in { from { opacity: 0; translate: 0 10px } }
+@media (prefers-reduced-motion: reduce) { html[data-theme]:root body .hv-foot { animation: none } }
+
+/* ══ Word band, crossed edition ═════════════════════════════════════════
+   Two strips of tape cross each other: the yellow word band in front (tilted one way, drifting with scroll
+   speed) and a blue tools band behind it (tilted the other way, running the opposite direction). The words
+   are numbered 3D keys with icons, the tape has stitched edges, and a light sweep glides across it. */
+html[data-theme]:root body .band-x { position: relative; z-index: 2; padding-block: clamp(26px, 4vw, 46px) }
+html[data-theme]:root body .statement { z-index: 2; padding: 20px 0 24px }
+html[data-theme]:root body .statement:before, html[data-theme]:root body .statement:after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; border-top: 2px dashed rgb(27 27 31 / .35); pointer-events: none }
+html[data-theme]:root body .statement:before { top: 7px }
+html[data-theme]:root body .statement:after { bottom: 7px }
+html[data-theme]:root body .st-shine { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 30%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / .45) 45%, rgb(255 255 255 / .1) 55%, transparent); mix-blend-mode: soft-light; animation: st-sweep 6s ease-in-out infinite }
+@keyframes st-sweep { 0% { transform: translateX(-120%) } 60%, 100% { transform: translateX(420%) } }
+/* 3D key chips */
+html[data-theme]:root body .statement-track span b { display: inline-flex; align-items: center; gap: .32em; padding: .14em .55em .2em .2em;
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / .55), 0 6px 0 #1b1b1f, 5px 9px 0 rgb(0 0 0 / .18) }
+html[data-theme]:root body .statement-track b em { display: grid; place-items: center; min-width: 1.5em; height: 1.5em; margin-right: .1em; padding: 0 .2em; border-radius: 10px; background: #1b1b1f; color: #fff;
+  font: 700 .34em var(--mono); font-style: normal; letter-spacing: .04em }
+html[data-theme]:root body .statement-track .st-ico { width: .72em; height: .72em; flex: none }
+/* Blue tools band behind */
+html[data-theme]:root body .statement-back { position: absolute; z-index: 1; top: 50%; left: -56px; right: -56px; overflow: hidden; padding: 12px 0; border-block: 3px solid var(--line);
+  background: radial-gradient(rgb(27 27 31 / .12) 1.3px, transparent 1.8px) 0 0 / 12px 12px, var(--toon-blue); box-shadow: 0 6px 0 var(--drop); transform: translateY(-50%) rotate(2.6deg) }
+@media (min-width: 761px) {
+  html[data-theme]:root body .statement-back { left: calc(-1 * (var(--side) + var(--gut) + var(--pad)) - 40px); right: calc(-1 * (var(--gut) + var(--pad)) - 40px) }
+}
+html[data-theme]:root body .sb-track { display: flex; width: max-content; animation: sb-run 38s linear infinite }
+@keyframes sb-run { from { transform: translateX(-50%) } to { transform: translateX(0) } }
+html[data-theme]:root body .sb-track span { display: inline-flex; align-items: center; gap: 10px; padding-right: 26px; white-space: nowrap; font: 700 clamp(14px, 1.3vw, 18px) var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #1b1b1f }
+html[data-theme]:root body .sb-track svg { width: 1.15em; height: 1.15em; fill: #1b1b1f }
+html[data-theme]:root body .sb-track i { margin-left: 16px; font-style: normal; color: rgb(27 27 31 / .45) }
+@media (prefers-reduced-motion: reduce) { html[data-theme]:root body :is(.sb-track, .st-shine) { animation: none } }
+html[data-theme]:root body .band-x { padding-block: clamp(44px, 6vw, 84px) }
+html[data-theme]:root body .statement-back { transform: translateY(-50%) rotate(5deg) }
+@media (max-width: 760px) { html[data-theme]:root body .statement-back { transform: translateY(-50%) rotate(7deg) } }
+html[data-theme]:root body .band-x .statement { transform: rotate(-2.6deg) }
+html[data-theme]:root body .statement-back { padding: 16px 0; transform: translateY(-50%) rotate(5.4deg) }
+html[data-theme]:root body .sb-track span { font-size: clamp(15px, 1.4vw, 20px) }
+@media (max-width: 760px) { html[data-theme]:root body .band-x .statement { transform: rotate(-3deg) } html[data-theme]:root body .statement-back { transform: translateY(-50%) rotate(8deg) } }
+
+/* ══ About, high-tech edition ═══════════════════════════════════════════
+   Same HUD language as the intro: the main card is an editor window (title bar, blueprint grid, corner
+   brackets, code-style labels); the two notes are 3D cards that tilt toward the pointer with a big outlined
+   number; the education card has a turning 3D coin and the timeline steps are raised keys. */
+html[data-theme]:root body :is(.me-intro, .me-note, .me-journey) { position: relative; isolation: isolate;
+  background: linear-gradient(color-mix(in srgb, var(--line) 6%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 6%, transparent) 1px, transparent 1px) 0 0 / 22px 22px, var(--card) }
+html[data-theme]:root body :is(.me-note, .me-journey):after { content: ""; position: absolute; inset: 9px; z-index: -1; pointer-events: none; opacity: .5;
+  background: linear-gradient(var(--line), var(--line)) left top / 14px 2px, linear-gradient(var(--line), var(--line)) left top / 2px 14px,
+    linear-gradient(var(--line), var(--line)) right top / 14px 2px, linear-gradient(var(--line), var(--line)) right top / 2px 14px,
+    linear-gradient(var(--line), var(--line)) left bottom / 14px 2px, linear-gradient(var(--line), var(--line)) left bottom / 2px 14px,
+    linear-gradient(var(--line), var(--line)) right bottom / 14px 2px, linear-gradient(var(--line), var(--line)) right bottom / 2px 14px; background-repeat: no-repeat }
+html[data-theme]:root body .card-kicker { font-family: var(--mono); letter-spacing: .04em; text-transform: none }
+html[data-theme]:root body .me .card-kicker { color: #1c7ed6 }
+html[data-theme="dark"]:root body .me .card-kicker { color: var(--toon-blue) }
+
+/* Editor window */
+html[data-theme]:root body .me-intro { padding-top: 0 }
+html[data-theme]:root body .me-bar { display: flex; align-items: center; gap: 14px; margin: 0 -28px 2px; padding: 11px 28px; border-bottom: 2.5px solid var(--line); background: var(--card-2) }
+html[data-theme]:root body .me-file { font: 500 12.5px var(--mono); color: var(--text-3) }
+html[data-theme]:root body .me-tag { margin-left: auto; padding: 2px 9px; border: 2px solid var(--line); border-radius: 8px; background: var(--toon-green); color: #1b1b1f; font: 700 11px var(--mono); letter-spacing: .06em }
+html[data-theme]:root body .me-intro .scrub { padding-left: 16px; border-left: 4px solid var(--toon-yellow) }
+
+/* 3D note cards */
+html[data-theme]:root body .me-pair { perspective: 1000px }
+html[data-theme]:root body .me-note { overflow: hidden; transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .25s; transform-style: flat }
+html[data-theme]:root body .me-note:hover { box-shadow: 8px 10px 0 var(--drop) }
+html[data-theme]:root body .me-no { position: absolute; z-index: -1; right: 14px; top: 2px; font: 700 96px/1 var(--display); font-style: normal; color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--line) 22%, transparent) }
+html[data-theme]:root body .me-code { margin-top: 4px; font: 600 11.5px var(--mono); letter-spacing: .04em; color: #1c7ed6 }
+html[data-theme="dark"]:root body .me-code { color: var(--toon-blue) }
+html[data-theme]:root body .me-note h3 { margin-top: 0 }
+html[data-theme]:root body .me-note:before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--toon-blue) }
+html[data-theme]:root body .me-pair > :last-child:before { background: var(--toon-pink) }
+
+/* Education: 3D coin + raised keys */
+html[data-theme]:root body .me-coin { flex: none; width: 64px; height: 64px; perspective: 400px }
+html[data-theme]:root body .me-coin-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; animation: me-coin 7s ease-in-out infinite }
+html[data-theme]:root body .me-coin i { position: absolute; inset: 0; display: grid; place-items: center; border: 3px solid var(--line); border-radius: 50%; background: var(--toon-yellow); color: #1b1b1f;
+  box-shadow: inset 0 0 0 5px rgb(255 255 255 / .35), inset 0 -6px 0 rgb(0 0 0 / .12); backface-visibility: hidden; font: 800 17px var(--display); font-style: normal; letter-spacing: .02em }
+html[data-theme]:root body .me-coin .me-coin-b { background: var(--toon-blue); transform: rotateY(180deg) }
+@keyframes me-coin { 0%, 35% { transform: rotateY(0) } 50%, 85% { transform: rotateY(180deg) } 100% { transform: rotateY(360deg) } }
+html[data-theme]:root body .me-steps-line { top: 7px; height: 6px; border-radius: 6px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--line) 25%, transparent) 0 8px, transparent 8px 14px) }
+html[data-theme]:root body .me-steps-line i { border-radius: 6px; background: linear-gradient(90deg, var(--toon-yellow), var(--toon-blue), var(--toon-green), var(--toon-pink)); box-shadow: inset 0 0 0 1.5px var(--line) }
+html[data-theme]:root body .me-steps li { gap: 10px }
+html[data-theme]:root body .me-key { position: relative; display: grid; justify-items: center; gap: 2px; width: 100%; max-width: 150px; padding: 9px 8px 8px; border: 2px solid var(--line); border-radius: 12px; background: var(--card-2);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .08), 0 4px 0 var(--line); transition: transform .15s, box-shadow .15s }
+html[data-theme]:root body .me-steps li:hover .me-key { transform: translateY(-3px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .08), 0 7px 0 var(--line) }
+html[data-theme]:root body .me-key em { position: absolute; top: -9px; left: 8px; padding: 0 5px; border: 2px solid var(--line); border-radius: 6px; background: var(--card); font: 700 9.5px/14px var(--mono); font-style: normal; color: var(--text) }
+html[data-theme]:root body .me-key > span { font: 500 12.5px/1.35 var(--body); color: var(--text-3) }
+@media (prefers-reduced-motion: reduce) { html[data-theme]:root body .me-coin-in { animation: none } }
+
+/* GitHub board: the calendar stretches to the full width of its box. Week columns share the space (never
+   narrower than 10px, so small screens still scroll sideways), squares stay square, and the day labels
+   follow the row height */
+html[data-theme]:root body .gh-scroll { width: 100% }
+html[data-theme]:root body .gh-months, html[data-theme]:root body .gh-grid { grid-template-columns: repeat(var(--weeks), minmax(10px, 1fr)); gap: clamp(3px, .3vw, 5px) }
+html[data-theme]:root body .gh-grid-wrap { align-items: stretch; min-width: calc(34px + var(--weeks, 53) * 13px) }
+html[data-theme]:root body .gh-grid { flex: 1; min-width: 0 }
+html[data-theme]:root body .gh-week { grid-template-rows: repeat(7, auto); gap: clamp(3px, .3vw, 5px) }
+html[data-theme]:root body .gh-grid .gh-cell { width: 100%; height: auto; aspect-ratio: 1; border-radius: 22% }
+html[data-theme]:root body .gh-days { grid-template-rows: repeat(7, 1fr); gap: clamp(3px, .3vw, 5px); align-items: center; line-height: 1 }
+html[data-theme]:root body .gh-months { min-width: calc(var(--weeks) * 13px) }
+html[data-theme]:root body .gh-week { align-content: start }
+html[data-theme]:root body .gh-months span:last-child { justify-self: end }
+
+/* GitHub board: the sideways scrollbar is always shown (styled as a cartoon track and thumb), so hovering a
+   square near the edge no longer makes one pop in; tooltips stay inside the board near its edges and top */
+html[data-theme]:root body .gh-scroll { overflow-x: scroll; padding-bottom: 10px; scrollbar-width: auto; scrollbar-color: var(--toon-blue) color-mix(in srgb, var(--line) 10%, transparent) }
+html[data-theme]:root body .gh-scroll::-webkit-scrollbar { height: 14px }
+html[data-theme]:root body .gh-scroll::-webkit-scrollbar-track { margin-inline: 4px; border: 2px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--line) 8%, var(--card)) }
+html[data-theme]:root body .gh-scroll::-webkit-scrollbar-thumb { border: 2px solid var(--line); border-radius: 999px; background: var(--toon-blue) }
+html[data-theme]:root body .gh-scroll::-webkit-scrollbar-thumb:hover { background: var(--toon-yellow) }
+html[data-theme]:root body .gh-tip.l { transform: translate(-14px, calc(-100% - 12px)) }
+html[data-theme]:root body .gh-tip.r { transform: translate(calc(-100% + 14px), calc(-100% - 12px)) }
+html[data-theme]:root body .gh-tip.l:after { left: 14px }
+html[data-theme]:root body .gh-tip.r:after { left: auto; right: 9px; margin-left: 0 }
+html[data-theme]:root body .gh-tip.b { transform: translate(-50%, 12px) }
+html[data-theme]:root body .gh-tip.l.b { transform: translate(-14px, 12px) }
+html[data-theme]:root body .gh-tip.r.b { transform: translate(calc(-100% + 14px), 12px) }
+html[data-theme]:root body .gh-tip.b:after { top: -7px; bottom: auto; transform: rotate(-135deg) }
+/* Squares at the edges grow inward on hover, so they never push the board wider */
+html[data-theme]:root body .gh-week:nth-last-child(-n + 2) .gh-cell { transform-origin: right center }
+html[data-theme]:root body .gh-week:nth-child(-n + 2) .gh-cell { transform-origin: left center }
+html[data-theme]:root body .gh-tip.r { transform: translate(calc(-100% + 6px), calc(-100% - 12px)) }
+html[data-theme]:root body .gh-tip.r.b { transform: translate(calc(-100% + 6px), 12px) }
+html[data-theme]:root body .gh-tip.r:after { right: 1px }
+html[data-theme]:root body .gh-tip.l { transform: translate(-6px, calc(-100% - 12px)) }
+html[data-theme]:root body .gh-tip.l.b { transform: translate(-6px, 12px) }
+html[data-theme]:root body .gh-tip.l:after { left: 6px }
+
+/* GitHub board: live badge beside the heading */
+html[data-theme]:root body .gh-live { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding: 1px 8px; border: 2px solid var(--line); border-radius: 999px; background: var(--toon-green); color: #1b1b1f; font: 700 10px var(--mono); font-style: normal; letter-spacing: .04em; text-transform: none; vertical-align: middle }
+html[data-theme]:root body .gh-live i { width: 6px; height: 6px; border-radius: 50%; background: #1b1b1f; animation: hv-blink 1.4s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { html[data-theme]:root body .gh-live i { animation: none } }

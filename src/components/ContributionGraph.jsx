@@ -5,8 +5,8 @@ import { GITHUB_USERNAME, fetchActivity } from '../lib/githubActivity.js'
 
 const GITHUB_PROFILE = `https://github.com/${GITHUB_USERNAME}`
 const SNAPSHOT_URL = '/github-activity.json'
-const CACHE_KEY = 'gh-activity-v1'
-const CACHE_MS = 6 * 60 * 60 * 1000
+const CACHE_KEY = 'gh-activity-v2'
+const CHECK_MS = 3 * 60 * 1000 // how often to ask GitHub for new commits
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const LANG_COLORS = { TypeScript: '#3178c6', JavaScript: '#f1e05a', PHP: '#4f5d95', CSS: '#663399', HTML: '#e34c26', Dart: '#00b4ab', Blade: '#f7523f', Python: '#3572a5', Java: '#b07219' }
 
@@ -45,30 +45,51 @@ export default function ContributionGraph() {
   const [data, setData] = useState(null)
   const [failed, setFailed] = useState(false)
   const [tip, setTip] = useState(null)
+  const [, setNow] = useState(0)
 
-  // Newest of: this browser's cache, the snapshot saved with the build, then a live refresh from GitHub
-  // when both are older than 6 hours. A failed refresh keeps whatever is already showing.
+  // Shows the newest of this browser's cache and the snapshot saved with the build straight away, then asks
+  // GitHub for anything newer: on load, every few minutes while the page is open and visible, and when the
+  // tab comes back into view. Each check only downloads repos pushed to since the last one, so new commits
+  // show up within minutes. A failed check keeps whatever is already showing.
   useEffect(() => {
     let cancelled = false
+    let current = null
+    let busy = false
     const newer = (a, b) => (!a ? b : !b ? a : a.fetchedAt >= b.fetchedAt ? a : b)
+    const refresh = async () => {
+      if (busy || cancelled || document.visibilityState === 'hidden') return
+      if (current && Date.now() - current.fetchedAt < CHECK_MS) return
+      busy = true
+      try {
+        const live = await fetchActivity({ previous: current })
+        if (!cancelled) { current = live; setData(live); writeCache(live) }
+      } catch {
+        if (!cancelled && !current) setFailed(true)
+      } finally { busy = false }
+    }
     const load = async () => {
       let best = readCache()
       try {
-        const response = await fetch(SNAPSHOT_URL)
+        const response = await fetch(SNAPSHOT_URL, { cache: 'no-store' })
         if (response.ok) best = newer(best, await response.json())
       } catch { /* no snapshot */ }
       if (cancelled) return
+      current = best
       if (best) setData(best)
-      if (best && Date.now() - best.fetchedAt < CACHE_MS) return
-      try {
-        const live = await fetchActivity()
-        if (!cancelled) { setData(live); writeCache(live) }
-      } catch {
-        if (!cancelled && !best) setFailed(true)
-      }
+      refresh()
     }
     load()
-    return () => { cancelled = true }
+    const timer = window.setInterval(refresh, CHECK_MS)
+    const onVisible = () => { if (document.visibilityState === 'visible') refresh() }
+    document.addEventListener('visibilitychange', onVisible)
+    // Re-render once a minute so "updated … ago" stays true
+    const tick = window.setInterval(() => setNow(Date.now()), 60000)
+    return () => {
+      cancelled = true
+      window.clearInterval(timer)
+      window.clearInterval(tick)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
   }, [])
 
   const view = useMemo(() => {
@@ -108,7 +129,11 @@ export default function ContributionGraph() {
     if (!cell) return
     const box = event.currentTarget.getBoundingClientRect(), r = cell.getBoundingClientRect()
     const n = Number(cell.dataset.n)
-    setTip({ x: r.left - box.left + r.width / 2, y: r.top - box.top, text: `${n === 0 ? 'No' : n} commit${n === 1 ? '' : 's'}`, date: cell.dataset.date })
+    const x = r.left - box.left + r.width / 2
+    const above = r.top - box.top >= 40
+    // Keep the tooltip inside the scroll area: anchor it to the cell's side near the edges, and below the cell on the top rows
+    const side = `${x < 90 ? 'l' : x > box.width - 90 ? 'r' : ''}${above ? '' : ' b'}`
+    setTip({ x, y: above ? r.top - box.top : r.bottom - box.top, side, text: `${n === 0 ? 'No' : n} commit${n === 1 ? '' : 's'}`, date: cell.dataset.date })
   }
 
   return (
@@ -117,7 +142,7 @@ export default function ContributionGraph() {
         <div className="gh-who">
           {data?.avatar ? <img className="gh-avatar" src={data.avatar} alt="" width="56" height="56" /> : <span className="gh-avatar gh-avatar-empty"><Github size={24} /></span>}
           <div>
-            <span className="gh-kicker">Last 12 months on GitHub</span>
+            <span className="gh-kicker">Last 12 months on GitHub{data && <em className="gh-live"><i /> Live · updated {Date.now() - data.fetchedAt < 60000 ? 'just now' : ago(data.fetchedAt)}</em>}</span>
             <h3>@{GITHUB_USERNAME}</h3>
           </div>
         </div>
@@ -150,7 +175,7 @@ export default function ContributionGraph() {
                       {week.map((day) => <span key={day.date.getTime()} className="gh-cell" data-l={day.level} data-n={day.n} data-date={`${MONTHS[day.date.getMonth()]} ${day.date.getDate()}, ${day.date.getFullYear()}`} />)}
                     </div>
                   ))}
-                  {tip && <span className="gh-tip" style={{ left: tip.x, top: tip.y }}><b>{tip.text}</b> on {tip.date}</span>}
+                  {tip && <span className={`gh-tip ${tip.side}`} style={{ left: tip.x, top: tip.y }}><b>{tip.text}</b> on {tip.date}</span>}
                 </div>
               </div>
             </div>

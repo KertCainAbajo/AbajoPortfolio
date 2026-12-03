@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import ThemeSwitch from './ThemeSwitch.jsx'
 import { scrollToSection } from '../lib/smoothScroll.js'
 import { docTop, getScrollY, onLayoutChange } from '../lib/layoutCache.js'
 import { Menu, X, ChevronsLeft, ChevronsRight, Github, Mail, MapPin, House, UserRound, Layers3, Zap, Award, FolderKanban, Lightbulb, Cpu, Activity, Send } from 'lucide-react'
@@ -135,6 +136,7 @@ export default function Sidebar() {
             <a href="#contact" onClick={(event) => { event.preventDefault(); navigate('contact') }} aria-label="Contact" title="Contact"><Mail size={15} /></a>
           </div>
           <div className="side-controls">
+            <ThemeSwitch />
             <button className="collapse-button" onClick={() => setCompact(!compact)} aria-label={compact ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!compact} title={compact ? 'Expand sidebar' : undefined}><span>Collapse</span>{compact ? <ChevronsRight size={16} /> : <ChevronsLeft size={16} />}</button>
           </div>
         </div>

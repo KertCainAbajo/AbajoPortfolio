@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Code2, Smartphone, Layers3, Sparkles, MapPin, Palmtree, Globe, Bot, Network, Bug, Brain, FileText } from 'lucide-react'
+import { ArrowDown, ArrowRight, Code2, Smartphone, Layers3, Sparkles, MapPin, Globe, Bot, Network, Bug, Brain, FileText, Send, GraduationCap, Palette, Puzzle } from 'lucide-react'
 import Sidebar from './components/Sidebar.jsx'
 import Section from './components/Section.jsx'
 import ProjectShowcase from './components/ProjectShowcase.jsx'
@@ -12,7 +12,6 @@ import Skills from './components/Skills.jsx'
 import Contact from './components/Contact.jsx'
 import ContributionGraph from './components/ContributionGraph.jsx'
 import ToonSky from './components/ToonSky.jsx'
-import ThemeSwitch from './components/ThemeSwitch.jsx'
 import PortraitStage from './components/PortraitStage.jsx'
 import { initSmoothScroll } from './lib/smoothScroll.js'
 import { initInteractions } from './lib/interactions.js'
@@ -254,9 +253,10 @@ const leadership = [
   { years: '2024 — 2025', role: 'Officer · Auditor', org: 'College of Computer Studies', mark: 'CCS' },
   { years: '2023 — 2024', role: 'Officer · Legislative', org: 'Society of Information Technology Education Students', mark: 'SITES' },
 ]
-const stats = [['11', 'Projects built'], ['16', 'Tools & technologies'], ['02', 'Leadership roles']]
-const statement = ['Web development', 'Mobile apps', 'System design', 'Clean design', 'Problem solving']
-const floaters = [{ tech: siReact, label: 'React', cls: 'float-a', depth: 30 }, { tech: siFlutter, label: 'Flutter', cls: 'float-b', depth: -40 }, { tech: siLaravel, label: 'Laravel', cls: 'float-c', depth: 24 }]
+const heroTech = [['React', siReact], ['Laravel', siLaravel], ['TypeScript', siTypescript], ['Tailwind CSS', siTailwindcss], ['PHP', siPhp], ['MySQL', siMysql]]
+const statement = [['Web development', Code2], ['Mobile apps', Smartphone], ['System design', Network], ['Clean design', Palette], ['Problem solving', Puzzle]]
+// Tools that scroll the other way on the band crossing behind the word band
+const bandTech = [['React', siReact], ['Laravel', siLaravel], ['Flutter', siFlutter], ['TypeScript', siTypescript], ['PHP', siPhp], ['MySQL', siMysql], ['Tailwind CSS', siTailwindcss], ['Node.js', siNodedotjs]]
 
 // Types the name, holds it for 5s, erases it, then types it again.
 // Kept in its own component so each keystroke re-renders only this span, not the whole page.
@@ -318,57 +318,70 @@ function App() {
       </div>
       <Sidebar />
       <main className="main-content">
-        <div className="topbar">
-          <span className="topbar-left">Portfolio <i>/</i> 2026</span>
-          <span className="status-pill"><span className="live-dot" /> Available for opportunities</span>
+        <div className="topbar hv-topbar">
+          <a className="hv-logo" href="#top"><b>KCA</b><span>Portfolio<small>2026</small></span></a>
+          <span className="status-pill"><span className="live-dot" /> Available for opportunities
+            <svg className="hv-pulse" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h9l3-6 4 12 4-9 3 3h15" /></svg></span>
         </div>
 
-        <section id="about" className="hero-section">
+        <section id="about" className="hero-section hero-v3">
           <HeroField />
           <div className="hero-waves" aria-hidden="true"><i /><i /><i /></div>
           <span className="hero-sun" aria-hidden="true" />
-          <div className="hero-copy">
-            <span className="hero-badge reveal" style={{ '--d': '150ms' }}><Sparkles size={14} /> IT Graduate <i /> Web &amp; Mobile Developer</span>
+          <div className="hero-copy hv-copy">
+            <span className="hero-badge reveal" style={{ '--d': '150ms' }}><GraduationCap size={15} /> IT Graduate <i /> Web &amp; Mobile Developer</span>
+            <span className="hv-hello reveal" style={{ '--d': '200ms' }}>Hi, I’m <i aria-hidden="true"><b /><b /><b /><b /></i></span>
             <h1 className="reveal" style={{ '--d': '250ms' }} aria-label={title}><span className="hero-name-ghost" aria-hidden="true">{title}</span><TypedName text={title} /></h1>
-            {/* Light mode: a hand-drawn swoosh under the name */}
-            <svg className="hero-swoosh" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 28 C120 8 250 6 372 20 S548 34 594 12" /></svg>
+            <span className="hv-tagline reveal" style={{ '--d': '320ms' }}>Build <i /> Innovate <i /> Deliver</span>
             <p className="hero-description reveal" style={{ '--d': '380ms' }}>I build websites and mobile apps that make everyday tasks easier, like booking a service, tracking a request, or checking in at the gym.</p>
             <div className="hero-actions reveal" style={{ '--d': '480ms' }}>
-              <a className="btn btn-primary" href="#projects" data-magnetic>Explore my work <ArrowUpRight size={16} /></a>
-              <a className="btn btn-ghost" href="#contact" data-magnetic>Let’s connect</a>
+              <a className="btn btn-primary" href="#projects" data-magnetic><ArrowRight size={16} /> Explore my work</a>
+              <a className="btn btn-ghost" href="#contact" data-magnetic><Send size={15} /> Let’s connect</a>
             </div>
-            <dl className="hero-stats reveal" style={{ '--d': '580ms' }}>
-              {stats.map(([value, label]) => <div key={label}><dt data-count={Number(value)}>{value}</dt><dd>{label}</dd></div>)}
-            </dl>
           </div>
 
-          <div className="hero-visual reveal" style={{ '--d': '300ms' }}>
-            {floaters.map((f) => <span className={`floater ${f.cls}`} data-depth={f.depth} key={f.label} aria-hidden="true" style={{ '--brand': `#${f.tech.hex}` }}><span className="floater-inner"><svg viewBox="0 0 24 24"><path d={f.tech.path} /></svg>{f.label}</span></span>)}
-            {/* A tilted 3D orbit ring circling the portrait, with two points of light travelling round it */}
+          <div className="hero-visual hv-visual reveal" style={{ '--d': '300ms' }}>
+            {/* A tilted ring circling the podium, with two points of light travelling round it */}
             <span className="hero-orbit" aria-hidden="true"><i /></span>
-            <div className="portrait-card" data-tilt="6">
-              <div className="visual-topline"><span className="visual-label">The developer</span><ThemeSwitch /></div>
+            {/* Cartoon podium the portrait stands on */}
+            <span className="hv-podium" aria-hidden="true"><i /><i /><i /></span>
+            {/* The portrait card leans back in 3D with two coloured plates stacked behind it; the whole stack tilts with the pointer */}
+            <div className="pc-stack" data-tilt="7" data-tilt-x="2" data-tilt-y="-6">
+            <span className="pc-plate pc-p2" aria-hidden="true" /><span className="pc-plate pc-p1" aria-hidden="true" />
+            <div className="portrait-card">
               <div className="portrait-art" aria-label="Portrait of Kert Cain Arvie P. Abajo" role="img">
                 <PortraitStage>
                   <div className="portrait-speedlines" />
+                  <span className="pc-glare" aria-hidden="true" />
                   <img className="portrait-photo portrait-base" src="/assets/1p-cutout.webp" alt="Kert Cain Arvie P. Abajo" onError={(event) => { event.currentTarget.style.display = 'none' }} />
                   <img className="portrait-photo portrait-base-head" src="/assets/1p-cutout.webp" alt="" aria-hidden="true" onError={(event) => { event.currentTarget.style.display = 'none' }} />
                 </PortraitStage>
               </div>
               <div className="visual-bottomline"><span>Information Technology</span><span><MapPin size={13} /> Davao City, PH</span></div>
             </div>
-            {/* Light mode: a slowly turning postmark stamp over the portrait's corner */}
-            <span className="hero-stamp" aria-hidden="true">
-              <svg viewBox="0 0 200 200"><defs><path id="stamp-ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" /></defs>
-                <text><textPath href="#stamp-ring" textLength="462" lengthAdjust="spacing">WEB &amp; MOBILE DEVELOPER • DAVAO CITY • OPEN TO WORK •</textPath></text></svg>
-              <b><Palmtree size={26} /></b>
-            </span>
+            </div>
+            {/* Floating sticker cards around the portrait; they drift with the pointer (data-depth) */}
+            <span className="hv-float hv-code" data-depth="22" aria-hidden="true"><span><b>&lt;/&gt;</b>Code today.<br />Build tomorrow.</span></span>
+            <span className="hv-float hv-id" data-depth="-18" aria-hidden="true"><span><b>KCA</b><small>Developer</small><small>Problem solver</small><small>Builder</small></span></span>
+            <a className="hv-float hv-tech" data-depth="-28" href="#technologies" aria-label="See all technologies">
+              <span>{heroTech.map(([name, icon]) => <em key={name} style={{ '--brand': `#${icon.hex}` }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} /></svg>{name}</em>)}<u>+ More</u></span>
+            </a>
           </div>
-          <a className="scroll-cue" href="#education"><span>Scroll to explore</span><ArrowDown size={14} /></a>
+
+          <div className="hv-foot">
+            <a className="scroll-cue" href="#education"><ArrowDown size={14} /><span>Scroll down</span></a>
+            <span className="hv-motto"><Sparkles size={14} /> Dream <i /> Develop <i /> Deliver</span>
+            <span className="hv-loc"><MapPin size={13} /> Davao City, PH</span>
+          </div>
         </section>
 
-        <div className="statement" aria-hidden="true">
-          <div className="statement-track">{[0, 1].map((copy) => statement.map((word, i) => <span key={`${copy}-${i}`} className={i % 2 ? 'outline' : ''} style={{ '--n': i }}><b>{word}</b><i>✦</i></span>))}</div>
+        {/* Two crossed bands: the yellow word band in front, the blue tools band behind it running the other way */}
+        <div className="band-x" aria-hidden="true">
+          <div className="statement-back"><div className="sb-track">{[0, 1].map((copy) => bandTech.map(([name, icon]) => <span key={`${copy}-${name}`}><svg viewBox="0 0 24 24"><path d={icon.path} /></svg>{name}<i>/</i></span>))}</div></div>
+          <div className="statement">
+            <span className="st-shine" />
+            <div className="statement-track">{[0, 1].map((copy) => statement.map(([word, Icon], i) => <span key={`${copy}-${i}`} className={i % 2 ? 'outline' : ''} style={{ '--n': i }}><b><em>{String(i + 1).padStart(2, '0')}</em><Icon className="st-ico" strokeWidth={2.4} />{word}</b><i>✦</i></span>))}</div>
+          </div>
         </div>
 
         <Section id="education" number="01" title="A little about me" eyebrow="About">

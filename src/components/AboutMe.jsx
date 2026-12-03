@@ -222,20 +222,26 @@ export default function AboutMe() {
       <div className="me-main">
         <article className="card me-intro reveal">
           <span className="card-mesh" aria-hidden="true" />
-          <span className="card-kicker"><span className="kicker-icon"><UserRound size={14} /></span>The person</span>
+          {/* Editor-style title bar */}
+          <div className="me-bar" aria-hidden="true"><span className="hb-dots"><i /><i /><i /></span><span className="me-file">about-me.md</span><span className="me-tag">README</span></div>
+          <span className="card-kicker"><span className="kicker-icon"><UserRound size={14} /></span>// the_person</span>
           <ScrubText text="I’m an IT graduate from the University of the Immaculate Conception in Davao City. I enjoy taking slow, paper-heavy processes and turning them into simple apps people actually like using." />
           <div className="me-facts">
             {FACTS.map(([Icon, label], k) => <span className="me-fact" key={label} style={{ '--k': k }}><Icon size={15} />{label}</span>)}
           </div>
         </article>
         <div className="me-pair">
-          <article className="card me-note reveal" style={{ '--d': '90ms' }}>
+          <article className="card me-note reveal" data-tilt="8" style={{ '--d': '90ms' }}>
+            <em className="me-no" aria-hidden="true">01</em>
             <span className="me-note-icon"><Code2 size={18} /></span>
+            <small className="me-code">// how_i_work</small>
             <h3>How I work</h3>
             <p>I work on both what users see and what runs behind it. I test my own work carefully, help out with tech support, and use AI tools to move faster, but I always double-check the result.</p>
           </article>
-          <article className="card me-note reveal" style={{ '--d': '180ms' }}>
+          <article className="card me-note reveal" data-tilt="8" style={{ '--d': '180ms' }}>
+            <em className="me-no" aria-hidden="true">02</em>
             <span className="me-note-icon"><Rocket size={18} /></span>
+            <small className="me-code">// whats_next</small>
             <h3>What’s next</h3>
             <p>I’m looking for a team where I can keep learning and build tools that save people time. Leading student organizations taught me to listen first, then build.</p>
           </article>
@@ -246,16 +252,17 @@ export default function AboutMe() {
 
       <article className="card me-journey reveal" style={{ '--d': '120ms' }}>
         <div className="me-journey-head">
-          <span className="education-icon"><GraduationCap size={24} /></span>
+          {/* A 3D coin that turns: graduation cap on the front, the school's initials on the back */}
+          <span className="me-coin" aria-hidden="true"><span className="me-coin-in"><i className="me-coin-f"><GraduationCap size={26} /></i><i className="me-coin-b">UIC</i></span></span>
           <div>
-            <span className="card-kicker">Education</span>
+            <span className="card-kicker">// education</span>
             <h3>Bachelor of Science in Information Technology</h3>
             <p>University of the Immaculate Conception · Davao City, Philippines</p>
           </div>
         </div>
         <div className="me-steps">
           <span className="me-steps-line" aria-hidden="true"><i /></span>
-          <ol>{STEPS.map(([year, label], k) => <li key={label} style={{ '--k': k }}><span className="me-dot" /><b>{year}</b><span>{label}</span></li>)}</ol>
+          <ol>{STEPS.map(([year, label], k) => <li key={label} style={{ '--k': k }}><span className="me-dot" /><span className="me-key"><em>{String(k + 1).padStart(2, '0')}</em><b>{year}</b><span>{label}</span></span></li>)}</ol>
         </div>
       </article>
     </div>

@@ -244,13 +244,19 @@ export function initEffects() {
   // 3D tilt
   document.querySelectorAll('[data-tilt]').forEach((el) => {
     const max = Number(el.dataset.tilt) || 8
+    // Optional resting angle (data-tilt-x / data-tilt-y): the card leans by that much and tilts around it
+    const baseX = Number(el.dataset.tiltX) || 0
+    const baseY = Number(el.dataset.tiltY) || 0
     on(el, 'pointermove', (event) => {
       const box = el.getBoundingClientRect()
       const px = (event.clientX - box.left) / box.width - 0.5
       const py = (event.clientY - box.top) / box.height - 0.5
-      el.style.transform = `perspective(1000px) rotateX(${-py * max}deg) rotateY(${px * max}deg) translateY(-4px)`
+      el.style.transform = `perspective(1200px) rotateX(${baseX * 0.4 - py * max}deg) rotateY(${baseY * 0.4 + px * max}deg) translateY(-4px)`
+      // Where the light glare sits on the card (read by CSS)
+      el.style.setProperty('--gx', `${((px + 0.5) * 100).toFixed(1)}%`)
+      el.style.setProperty('--gy', `${((py + 0.5) * 100).toFixed(1)}%`)
     })
-    on(el, 'pointerleave', () => { el.style.transform = '' })
+    on(el, 'pointerleave', () => { el.style.transform = ''; el.style.removeProperty('--gx'); el.style.removeProperty('--gy') })
   })
 
   return () => cleanups.forEach((fn) => fn())
