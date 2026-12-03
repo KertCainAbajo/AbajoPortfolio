@@ -67,7 +67,19 @@ export default function Sidebar() {
       const link = navRef.current?.querySelector(`[data-id="${activeId}"]`)
       if (link) setIndicator({ top: link.offsetTop, height: link.offsetHeight })
     }
+    // On short screens the link list scrolls: keep the active link fully in view (scrolls the list only, never the page)
+    const reveal = () => {
+      const nav = navRef.current
+      const link = nav?.querySelector(`[data-id="${activeId}"]`)
+      if (!nav || !link || nav.scrollHeight <= nav.clientHeight) return
+      const pad = 18
+      const top = link.offsetTop - pad
+      const bottom = link.offsetTop + link.offsetHeight + pad
+      if (top < nav.scrollTop) nav.scrollTo({ top, behavior: 'smooth' })
+      else if (bottom > nav.scrollTop + nav.clientHeight) nav.scrollTo({ top: bottom - nav.clientHeight, behavior: 'smooth' })
+    }
     measure()
+    reveal()
     const timer = window.setTimeout(measure, 320)
     window.addEventListener('resize', measure)
     return () => {

@@ -392,7 +392,7 @@ function App() {
         </Section>
 
 
-        <Section id="interests" number="06" title="Always curious about" eyebrow="Interests" description="Things I’m learning more about. Tap a panel to open it, and tap again to close it.">
+        <Section id="interests" number="06" title="Always curious about" eyebrow="Interests" description="Things I’m learning more about. Pick one to see it up close.">
           <Interests />
         </Section>
 

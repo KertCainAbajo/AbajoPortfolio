@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Layers, Sparkles, Plug, ShieldCheck, Workflow } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Layers, Sparkles, Plug, ShieldCheck, Workflow } from 'lucide-react'
 
 const ITEMS = [
   { title: 'Apps that keep up as they grow', short: 'Growing apps', icon: Layers, note: 'Making apps that stay quick and easy to update as more people start using them.', art: 'bars' },
@@ -9,7 +9,6 @@ const ITEMS = [
   { title: 'Working well as a team', short: 'Teamwork', icon: Workflow, note: 'Sharing code, reviewing each other’s work, and keeping a group project on track.', art: 'loop' },
 ]
 
-const reset = (a) => (a === null ? null : 0)
 
 // Animated mini-demo per interest (illustrative sample content); plays each time a panel opens.
 function Art({ kind }) {
@@ -61,42 +60,53 @@ function Art({ kind }) {
   )
 }
 
-// Expanding panels: one is open at a time; hover, keyboard focus or tap opens one,
-// clicking the open one closes it. Leaving the row or scrolling it out of view
-// returns to the first panel, unless the user closed them all. After a click-close,
-// hover stays off until the pointer leaves, so panels sliding under it don't reopen.
+const COLORS = ['var(--toon-yellow)', 'var(--toon-blue)', 'var(--toon-green)', 'var(--toon-pink)', 'var(--toon-purple)']
+const no = (i) => String(i + 1).padStart(2, '0')
+
+// Board: the chosen interest is featured on the left (title, note and its animated demo, which replays
+// on every switch); every interest has a sticker tile on the right, and picking one features it.
+// Scrolling the board out of view returns to the first interest.
 export default function Interests() {
   const [active, setActive] = useState(0)
   const ref = useRef(null)
-  const held = useRef(false)
 
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) setActive(reset) }, { threshold: 0 })
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) setActive(0) }, { threshold: 0 })
     io.observe(ref.current)
     return () => io.disconnect()
   }, [])
 
+  const item = ITEMS[active]
+  const Icon = item.icon
   return (
-    <div className="interest-panels reveal" ref={ref} onMouseLeave={() => { held.current = false; setActive(reset) }}>
-      {ITEMS.map((item, i) => {
-        const Icon = item.icon
-        const open = active === i
-        return (
-          <button type="button" className="card interest-panel" data-open={open || undefined} key={item.title}
-            onPointerEnter={(e) => { if (e.pointerType === 'mouse' && !held.current) setActive(i) }}
-            onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) setActive(i) }}
-            onClick={() => { held.current = active === i; setActive(held.current ? null : i) }} aria-expanded={open}>
-            <span className="ip-no">{String(i + 1).padStart(2, '0')}</span>
-            <span className="ip-vertical" aria-hidden="true">{item.short}</span>
-            <span className="ip-body">
-              <span className="icon-tile"><Icon size={20} /></span>
-              <strong>{item.title}</strong>
-              <small>{item.note}</small>
-            </span>
-            <Art kind={item.art} />
-          </button>
-        )
-      })}
+    <div className="ix-board reveal" ref={ref}>
+      <div className="card interest-panel ix-feature" data-open key={active} style={{ '--ic': COLORS[active] }} aria-live="polite">
+        <div className="ix-feature-copy">
+          <span className="ix-feature-top"><span className="ip-no">{no(active)}</span><span className="icon-tile"><Icon size={20} /></span><span className="ix-feature-count">{no(active)} of {no(ITEMS.length - 1)}</span></span>
+          <span className="ip-body">
+            <strong>{item.title}</strong>
+            <small>{item.note}</small>
+          </span>
+          <span className="ix-feature-nav">
+            <button type="button" onClick={() => setActive((active + ITEMS.length - 1) % ITEMS.length)}><ArrowLeft size={16} /> Prev</button>
+            <button type="button" onClick={() => setActive((active + 1) % ITEMS.length)}>Next <ArrowRight size={16} /></button>
+          </span>
+        </div>
+        <div className="ix-stage"><Art kind={item.art} /></div>
+      </div>
+      <div className="ix-tiles" role="tablist" aria-label="Interests">
+        {ITEMS.map((it, i) => {
+          const TileIcon = it.icon
+          return (
+            <button type="button" role="tab" aria-selected={active === i} className="ix-tile" data-on={active === i || undefined} key={it.title}
+              style={{ '--ic': COLORS[i] }} onClick={() => setActive(i)}>
+              <span className="ix-tile-top"><span className="ix-tile-no">{no(i)}</span><span className="ix-tile-icon"><TileIcon size={18} /></span></span>
+              <b>{it.short}</b>
+              {active === i && <span className="ix-tile-on">Showing</span>}
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }

@@ -2974,18 +2974,18 @@ html:not([data-theme="dark"]) .glance { background: linear-gradient(160deg, #fff
    cream ink and black drop shadows. It only restyles; every effect and animation underneath stays.
    Selectors start with `html[data-theme]:root body` so they win over the earlier theme layers. */
 html:root:not([data-theme="dark"]) {
-  --line: #1b1b1f; --drop: #1b1b1f; --paper: #fff3d6; --card: #fffdf6; --card-2: #ffffff;
-  --bg: #fff3d6; --bg-2: #ffe9b8; --surface: #fffdf6; --surface-2: #ffffff; --surface-solid: #ffffff;
-  --text: #1b1b1f; --text-2: #3a3833; --text-3: #6f6a5f; --invert: #fffdf6; --ink: #1b1b1f;
+  --line: #1b1b1f; --drop: #1b1b1f; --paper: #ffffff; --card: #ffffff; --card-2: #fafafa;
+  --bg: #ffffff; --bg-2: #f5f5f5; --surface: #ffffff; --surface-2: #fafafa; --surface-solid: #ffffff;
+  --text: #1b1b1f; --text-2: #3a3a3d; --text-3: #6b6b70; --invert: #ffffff; --ink: #1b1b1f;
   --border: rgb(27 27 31 / .2); --border-strong: rgb(27 27 31 / .45); --grid-line: rgb(27 27 31 / .06); --field: #1b1b1f;
   --accent: #1b1b1f; --sea: #1b1b1f; --cursor: #1b1b1f; --portrait-bg: #bfe3ff;
 }
 html:root[data-theme="dark"] {
-  --line: #f3e8d2; --drop: #04040a; --paper: #15152b; --card: #212140; --card-2: #2a2a4d;
-  --bg: #15152b; --bg-2: #1c1c38; --surface: #212140; --surface-2: #2a2a4d; --surface-solid: #212140;
-  --text: #fbf3e2; --text-2: #e3d9c4; --text-3: #aaa2c4; --invert: #15152b; --ink: #fbf3e2;
+  --line: #f2ede3; --drop: #000000; --paper: #0b0b0c; --card: #161618; --card-2: #1e1e21;
+  --bg: #0b0b0c; --bg-2: #121214; --surface: #161618; --surface-2: #1e1e21; --surface-solid: #161618;
+  --text: #f7f3ea; --text-2: #d9d4ca; --text-3: #9c978e; --invert: #0b0b0c; --ink: #f7f3ea;
   --border: rgb(243 232 210 / .2); --border-strong: rgb(243 232 210 / .45); --grid-line: rgb(243 232 210 / .05); --field: #fbf3e2;
-  --accent: #fbf3e2; --cursor: #fbf3e2; --portrait-bg: #2f2f5c;
+  --accent: #f7f3ea; --cursor: #f7f3ea; --portrait-bg: #232326;
 }
 html:root[data-theme] {
   --toon-yellow: #ffd43b; --toon-pink: #ff8fab; --toon-blue: #74c0fc; --toon-green: #8ce99a; --toon-purple: #b197fc; --toon-orange: #ffa94d;
@@ -3003,7 +3003,7 @@ html[data-theme]:root body:after { opacity: .025 }
 /* Headings in the comic font with a coloured offset shadow */
 html[data-theme]:root body h1, html[data-theme]:root body h2, html[data-theme]:root body h3 { font-family: var(--display); letter-spacing: -.01em }
 html[data-theme]:root body .section-heading h2 { font-weight: 700; text-shadow: 3px 3px 0 var(--toon-yellow) }
-html[data-theme="dark"]:root body .section-heading h2 { text-shadow: 3px 3px 0 #6741d9 }
+html[data-theme="dark"]:root body .section-heading h2 { text-shadow: 3px 3px 0 #b8860b }
 html[data-theme]:root body .section-heading h2 .split-char { color: var(--text) }
 html[data-theme]:root body .section-ghost { -webkit-text-stroke: 2px color-mix(in srgb, var(--line) 16%, transparent); font-family: var(--display) }
 html[data-theme]:root body .eyebrow { color: var(--text-2); font-weight: 700 }
@@ -3052,7 +3052,7 @@ html[data-theme]:root body .side-progress:before { background: var(--line) }
 
 /* Hero: comic lettering, sticker stats, a framed portrait */
 html[data-theme]:root body .hero-name-typed { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--text); text-shadow: 4px 4px 0 var(--toon-pink); font-family: var(--display); font-weight: 700 }
-html[data-theme="dark"]:root body .hero-name-typed { text-shadow: 4px 4px 0 #6741d9 }
+html[data-theme="dark"]:root body .hero-name-typed { text-shadow: 4px 4px 0 #c2456e }
 html[data-theme]:root body .hero-swoosh path { stroke: var(--toon-pink); stroke-width: 8; opacity: 1 }
 html[data-theme]:root body .hero-stats div, html[data-theme]:root body .hero-stats div + div { margin: 0; padding: 14px 18px 12px; border: 2.5px solid var(--line); border-radius: 16px; background: var(--toon-yellow); color: #1b1b1f; box-shadow: 4px 4px 0 var(--drop); transform: rotate(-2deg) }
 html[data-theme]:root body .hero-stats div:nth-child(2) { background: var(--toon-blue); transform: rotate(1.5deg) }
@@ -3097,27 +3097,29 @@ html[data-theme]:root body .lead-span em { color: #1b1b1f; font-family: var(--di
 html[data-theme]:root body .emblem-core { border: 2.5px solid #1b1b1f; background: var(--toon-yellow); color: #1b1b1f; box-shadow: 3px 3px 0 var(--drop) }
 html[data-theme]:root body .lead-chip { border: 2px solid var(--line); background: var(--card-2); box-shadow: 2px 2px 0 var(--drop) }
 
-/* ══ Cartoon background scene (simple) ══════════════════════════════
-   Flat paper with halftone dots; a sun peeking in and two slow clouds by day, a moon and a few stars by night. */
+/* ══ Cartoon background, grown-up edition ═══════════════════════════
+   Flat paper, halftone dot fades in two corners, and thin ink doodles at low opacity. */
 .toon-sky { position: absolute; inset: 0; overflow: hidden }
-.toon-day, .toon-night { position: absolute; inset: 0 }
-html[data-theme="dark"] .toon-day, html:not([data-theme="dark"]) .toon-night { display: none }
-html[data-theme]:root body .backdrop { background: radial-gradient(color-mix(in srgb, var(--line) 8%, transparent) 1.3px, transparent 1.8px) 0 0 / 20px 20px, var(--paper) }
-html[data-theme="dark"]:root body .beach { display: none }
-html:not([data-theme="dark"]) .beach { display: none }
-.toon-sky svg { position: absolute; overflow: visible; stroke: var(--line); stroke-width: 3; stroke-linejoin: round }
-.toon-sun { top: -46px; right: -40px; width: 170px; height: 170px; fill: #ffd43b }
-.toon-cloud { left: 0; width: 140px; height: 70px; fill: #fff; will-change: transform; animation: toon-drift 150s linear infinite }
-.toon-cloud.cl-1 { top: 14vh; animation-delay: -40s }
-.toon-cloud.cl-2 { top: 58vh; width: 110px; height: 55px; animation-duration: 190s; animation-delay: -130s }
-@keyframes toon-drift { from { transform: translateX(-180px) } to { transform: translateX(calc(100vw + 40px)) } }
-.toon-moon { top: 26px; right: 28px; width: 96px; height: 96px; fill: #ffe8a3 }
-.toon-star { width: 20px; height: 20px; fill: #ffd43b; stroke-width: 2.5; animation: toon-twinkle 3.5s ease-in-out infinite }
-.toon-star.st-1 { top: 18vh; right: 22vw }
-.toon-star.st-2 { top: 46vh; right: 6vw; width: 16px; height: 16px; animation-delay: -1.2s }
-.toon-star.st-3 { top: 72vh; right: 30vw; width: 14px; height: 14px; animation-delay: -2.4s }
-@keyframes toon-twinkle { 50% { transform: scale(.7) rotate(18deg) } }
-@media (max-width: 760px) { .toon-sun { width: 120px; height: 120px; top: -34px; right: -30px } .toon-moon { width: 70px; height: 70px; top: 70px } }
+html[data-theme]:root body .backdrop { background: var(--paper) }
+html[data-theme]:root body .beach { display: none }
+.toon-sky:before, .toon-sky:after { content: ""; position: absolute; width: 62vmax; height: 62vmax;
+  background: radial-gradient(color-mix(in srgb, var(--line) 16%, transparent) 1.6px, transparent 2.2px) 0 0 / 14px 14px }
+.toon-sky:before { top: -18vmax; right: -16vmax; -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent) }
+.toon-sky:after { bottom: -24vmax; left: -10vmax; -webkit-mask-image: radial-gradient(closest-side, #000 10%, transparent); mask-image: radial-gradient(closest-side, #000 10%, transparent); opacity: .8 }
+.toon-sky svg { position: absolute; overflow: visible; fill: none; stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .16 }
+.sk-rings { top: -120px; right: -110px; width: 420px; height: 420px; opacity: .14; animation: sk-turn 120s linear infinite }
+.sk-arc { bottom: 9vh; left: 34vw; width: 300px; height: 160px; stroke-width: 3; opacity: .2 }
+.sk-plus { width: 22px; height: 22px; stroke-width: 2.5; opacity: .22 }
+.sk-plus.p1 { top: 22vh; left: 42vw }
+.sk-plus.p2 { top: 62vh; right: 7vw; width: 18px; height: 18px }
+.sk-plus.p3 { top: 82vh; left: 22vw; width: 16px; height: 16px }
+.sk-squiggle { top: 40vh; right: 18vw; width: 120px; height: 24px; opacity: .18; animation: sk-drift 14s ease-in-out infinite }
+.sk-tri { top: 12vh; left: 66vw; width: 30px; height: 30px; opacity: .18; animation: sk-turn 60s linear infinite reverse }
+.sk-spark { top: 70vh; left: 58vw; width: 28px; height: 28px; opacity: .2 }
+.sk-zig { top: 30vh; left: 24vw; width: 90px; height: 20px; opacity: .14 }
+@keyframes sk-turn { to { transform: rotate(360deg) } }
+@keyframes sk-drift { 50% { transform: translate(-14px, 8px) } }
+@media (max-width: 760px) { .sk-rings { width: 260px; height: 260px; top: -80px; right: -80px } .sk-arc, .sk-zig, .sk-squiggle { display: none } }
 @media (prefers-reduced-motion: reduce) { .toon-sky * { animation: none !important } }
 
 /* Cartoon theme: the word band as a tilted strip of comic tape with sticker words */
@@ -3173,7 +3175,7 @@ html[data-theme]:root body .me-rays { background: repeating-conic-gradient(from 
 /* Cartoon theme: Tech stack. Layer colours: 1 Frontend yellow, 2 Backend blue, 3 Mobile green */
 html[data-theme]:root body .layers-visual { border: 2.5px solid var(--line); box-shadow: 6px 6px 0 var(--drop);
   background: radial-gradient(color-mix(in srgb, var(--line) 10%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, #cfeaff }
-html[data-theme="dark"]:root body .layers-visual { background: radial-gradient(color-mix(in srgb, var(--line) 8%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, #2d2756 }
+html[data-theme="dark"]:root body .layers-visual { background: radial-gradient(color-mix(in srgb, var(--line) 8%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, #1a1a1d }
 html[data-theme]:root body .layers-visual:before, html[data-theme]:root body .layers-visual:after { display: none }
 html[data-theme]:root body .layer-plate { border: 3px solid #1b1b1f; background: var(--toon-yellow); box-shadow: none; opacity: 1 }
 html[data-theme]:root body .layer-plate:nth-child(2) { background: var(--toon-blue) }
@@ -3216,7 +3218,7 @@ html[data-theme]:root body .skill-tab-bar { height: 5px; left: 12px; width: calc
 
 html[data-theme]:root body .skill-stage-visual { border: 2.5px solid var(--line);
   background: radial-gradient(color-mix(in srgb, var(--line) 10%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, #cfeaff }
-html[data-theme="dark"]:root body .skill-stage-visual { background: radial-gradient(color-mix(in srgb, var(--line) 8%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, #2d2756 }
+html[data-theme="dark"]:root body .skill-stage-visual { background: radial-gradient(color-mix(in srgb, var(--line) 8%, transparent) 1.4px, transparent 1.9px) 0 0 / 16px 16px, #1a1a1d }
 html[data-theme]:root body .skill-stage-visual:before, html[data-theme]:root body .skill-stage-visual:after { display: none }
 html[data-theme]:root body .sx-window, html[data-theme]:root body .sx-page, html[data-theme]:root body .sx-term { border: 2.5px solid var(--line); box-shadow: 6px 6px 0 var(--drop) }
 html[data-theme]:root body .sx-phone { border: 3px solid var(--line); box-shadow: 6px 6px 0 var(--drop) }
@@ -3365,11 +3367,66 @@ html[data-theme]:root body .pre-kicker { color: var(--text-2); font-weight: 700 
 html[data-theme]:root body .pre-name { font: 700 clamp(42px, 7.4vw, 112px)/1 var(--display); letter-spacing: -.01em; gap: 0 .24em }
 html[data-theme]:root body .pre-word span { color: var(--text); text-shadow: 5px 5px 0 var(--toon-pink) }
 html[data-theme]:root body .pre-word:last-child span { color: var(--toon-yellow); -webkit-text-stroke: 3px var(--line); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--drop) }
-html[data-theme="dark"]:root body .pre-word span { text-shadow: 5px 5px 0 #6741d9 }
-html[data-theme="dark"]:root body .pre-word:last-child span { -webkit-text-stroke-color: #1b1b1f; text-shadow: 5px 5px 0 #6741d9 }
+html[data-theme="dark"]:root body .pre-word span { text-shadow: 5px 5px 0 #c2456e }
+html[data-theme="dark"]:root body .pre-word:last-child span { -webkit-text-stroke-color: #1b1b1f; text-shadow: 5px 5px 0 #000 }
 html[data-theme]:root body .pre-line { height: 14px; border: 2.5px solid var(--line); border-radius: 999px; background: var(--card-2); box-shadow: 3px 3px 0 var(--drop); box-sizing: content-box }
 html[data-theme]:root body .pre-line i { border-radius: 999px; background: var(--toon-pink) }
 html[data-theme]:root body .pre-line:after { display: none }
 html[data-theme]:root body .pre-stage-label { padding: 5px 12px; border: 2px solid var(--line); border-radius: 999px; background: var(--toon-yellow); color: #1b1b1f; font-weight: 700; box-shadow: 2px 2px 0 var(--drop) }
 html[data-theme]:root body .pre-count { font-family: var(--display); color: var(--text); text-shadow: 4px 4px 0 var(--toon-yellow) }
 html[data-theme]:root body .pre-hint { color: var(--text-2); font-weight: 700 }
+/* Cartoon theme: room for the stickers' hard shadows inside the scrolling link list */
+html[data-theme]:root body .side-nav { padding: 4px 8px 12px 2px; margin-right: -8px; scroll-padding-block: 18px }
+
+/* Interests board: the featured interest on the left, a sticker tile for each interest on the right */
+.ix-board { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: stretch }
+.ix-feature { min-height: 460px; cursor: default; animation: ix-feature-in .5s cubic-bezier(.3, 1.4, .5, 1) both }
+@keyframes ix-feature-in { from { opacity: 0; transform: translateY(10px) scale(.98) } }
+.ix-tiles { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 14px }
+.ix-tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 128px; padding: 16px; text-align: left; font: inherit; cursor: pointer;
+  border: 2.5px solid var(--line); border-radius: 18px; color: #1b1b1f; box-shadow: 4px 4px 0 var(--drop);
+  background: radial-gradient(rgb(27 27 31 / .1) 1.3px, transparent 1.8px) 0 0 / 14px 14px, var(--ic);
+  transform: rotate(-1.4deg); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), box-shadow .15s ease }
+.ix-tile:nth-child(even) { transform: rotate(1.4deg) }
+.ix-tile:last-child { grid-column: span 2; flex-direction: row; align-items: center; justify-content: flex-start; min-height: 0 }
+.ix-tile:hover { transform: rotate(0) translate(-2px, -2px); box-shadow: 6px 6px 0 var(--drop) }
+.ix-tile[data-on] { transform: rotate(0) translate(3px, 3px); box-shadow: 1px 1px 0 var(--drop) }
+.ix-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.ix-tile:last-child .ix-tile-top { flex-direction: row-reverse; gap: 12px }
+.ix-tile-no { font: 700 13px var(--display); opacity: .75 }
+.ix-tile-icon { width: 38px; height: 38px; display: grid; place-items: center; border: 2px solid #1b1b1f; border-radius: 12px; background: #fff; box-shadow: 2px 2px 0 #1b1b1f; transform: rotate(-6deg) }
+.ix-tile b { font: 700 clamp(16px, 1.4vw, 19px)/1.2 var(--display) }
+.ix-tile-on { position: absolute; top: -12px; right: 12px; padding: 3px 9px; border: 2px solid #1b1b1f; border-radius: 999px; background: #fff; color: #1b1b1f; font: 700 10.5px var(--display); letter-spacing: .04em; box-shadow: 2px 2px 0 #1b1b1f; animation: ix-tag-in .35s cubic-bezier(.3, 1.6, .5, 1) both }
+.ix-tile:last-child .ix-tile-on { position: static; margin-left: auto }
+@keyframes ix-tag-in { from { opacity: 0; transform: scale(.6) rotate(-8deg) } }
+@media (max-width: 1100px) {
+  .ix-board { grid-template-columns: 1fr }
+  .ix-tiles { grid-auto-rows: auto }
+  .ix-tile { min-height: 96px }
+}
+@media (prefers-reduced-motion: reduce) { .ix-feature, .ix-tile-on { animation: none } }
+
+/* Interests: the featured card fills its box. Copy on the left (top row, title, note, prev/next),
+   the animated demo on a full-height coloured stage on the right */
+html[data-theme]:root body .ix-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px; padding: 22px; justify-content: stretch }
+.ix-feature-copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; padding: 6px 4px }
+.ix-feature-top { display: flex; align-items: center; gap: 12px }
+.ix-feature-top .icon-tile { width: 44px; height: 44px }
+.ix-feature-count { margin-left: auto; font: 700 12px var(--mono); color: var(--text-3) }
+html[data-theme]:root body .ix-feature .ip-body { position: static; width: auto; flex: 1; justify-content: center; gap: 16px; opacity: 1; transform: none }
+html[data-theme]:root body .ix-feature .ip-body strong { font-size: clamp(28px, 2.8vw, 40px); line-height: 1.08 }
+html[data-theme]:root body .ix-feature .ip-body small { font-size: 16px }
+.ix-feature-nav { display: flex; gap: 10px }
+.ix-feature-nav button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border: 2.5px solid var(--line); border-radius: 14px; background: var(--card-2); color: var(--text);
+  font: 600 14px var(--display); cursor: pointer; box-shadow: 3px 3px 0 var(--drop); transition: transform .12s ease, box-shadow .12s ease }
+.ix-feature-nav button + button { background: var(--ic); color: #1b1b1f }
+.ix-feature-nav button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--drop) }
+.ix-feature-nav button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--drop) }
+.ix-stage { position: relative; display: grid; place-items: center; min-height: 380px; padding: 24px; overflow: hidden; border: 2.5px solid var(--line); border-radius: 18px; box-shadow: inset 0 0 0 0 transparent;
+  background: radial-gradient(rgb(27 27 31 / .12) 1.4px, transparent 1.9px) 0 0 / 15px 15px, var(--ic) }
+html[data-theme]:root body .ix-feature .ix-stage .ia { position: static; inset: auto; width: min(340px, 100%); margin: 0; transform: scale(1.12); transform-origin: center }
+@media (max-width: 1100px) {
+  html[data-theme]:root body .ix-feature { grid-template-columns: 1fr; min-height: 0 }
+  .ix-stage { min-height: 300px }
+  html[data-theme]:root body .ix-feature .ix-stage .ia { transform: none }
+}
