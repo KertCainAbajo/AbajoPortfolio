@@ -28,13 +28,21 @@ export function onLayoutChange(fn) {
   return () => listeners.delete(fn)
 }
 
-// Current scroll position, read in the scroll event (the start of a frame, where reading it is free).
-// Per-frame code uses this instead of window.scrollY: reading that after another handler has written
-// styles in the same frame makes the browser recalculate style right there, several times a frame.
+// Current scroll position without forcing the browser to recalculate style mid-frame.
+// While Lenis is easing the page it already knows the exact position, so that value is used directly.
+// Otherwise a native scroll only marks the cached value stale, and the first reader in the next frame
+// (always inside requestAnimationFrame, before any style writes) reads window.scrollY once.
 let scrollTop = window.scrollY
-window.addEventListener('scroll', () => { scrollTop = window.scrollY }, { passive: true })
-window.addEventListener('resize', () => { scrollTop = window.scrollY }, { passive: true })
-export const getScrollY = () => scrollTop
+let stale = false
+let smooth = null
+window.addEventListener('scroll', () => { stale = true }, { passive: true })
+window.addEventListener('resize', () => { stale = true }, { passive: true })
+export function setScrollSource(lenis) { smooth = lenis }
+export const getScrollY = () => {
+  if (smooth && smooth.isScrolling === 'smooth') return smooth.animatedScroll
+  if (stale) { scrollTop = window.scrollY; stale = false }
+  return scrollTop
+}
 
 // Top of an element in document coordinates, ignoring transforms (so reveal/tilt motion doesn't skew it)
 export function docTop(el) {

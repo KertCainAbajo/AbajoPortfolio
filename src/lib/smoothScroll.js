@@ -1,5 +1,6 @@
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
+import { setScrollSource } from './layoutCache.js'
 
 let lenis = null
 let frame = 0
@@ -38,6 +39,7 @@ export function initSmoothScroll() {
     // Let inner scroll areas (sidebar nav, GitHub year list, textarea) scroll natively
     allowNestedScroll: true,
   })
+  setScrollSource(lenis)
   // Capture phase, so the loop is awake before Lenis handles the same wheel or touch
   WAKE_EVENTS.forEach((type) => window.addEventListener(type, wake, { capture: true, passive: true }))
   wake()
@@ -47,6 +49,7 @@ export function initSmoothScroll() {
     frame = 0
     lenis?.destroy()
     lenis = null
+    setScrollSource(null)
   }
 }
 

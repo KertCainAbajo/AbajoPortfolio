@@ -138,7 +138,7 @@ export function initEffects() {
   const sectionIo = new IntersectionObserver((entries) => entries.forEach((entry) => {
     entry.target.classList.toggle('anim-paused', !entry.isIntersecting)
   }), { rootMargin: '150px 0px' })
-  document.querySelectorAll('.hero-section, .section-shell, .statement, .quote-section, .contact-section').forEach((el) => sectionIo.observe(el))
+  document.querySelectorAll('.hx-top, .hero-section, .band-x, .section-shell, .quote-section, .contact-section, .site-footer').forEach((el) => sectionIo.observe(el))
   cleanups.push(() => { sectionIo.disconnect(); document.querySelectorAll('.anim-paused').forEach((el) => el.classList.remove('anim-paused')) })
 
   // Statement band: constant drift, faster and skewed with scroll velocity

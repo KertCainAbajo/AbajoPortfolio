@@ -4334,3 +4334,13 @@ html[data-theme]:root body .brand-copy small { display: block; white-space: nowr
 @media (max-width: 360px) {
   html[data-theme]:root body .hx-badge { font-size: 11px; gap: 5px; padding-inline: 10px; white-space: nowrap }
 }
+
+/* Performance: off-screen pausing also covers decorations drawn with ::before / ::after inside a section */
+.anim-paused *::before, .anim-paused *::after { animation-play-state: paused !important }
+/* Performance: the tech stickers float on their outer <li> (a single transform) while the inner chip keeps its
+   tilt and pop-in, so the float runs on the graphics card instead of being redrawn every frame */
+@keyframes hx-float { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) } 50% { transform: translate3d(0, -8px, 0) rotate(2deg) } }
+html[data-theme]:root body .hx-chip span { animation: none }
+html[data-theme].reveal-ready:root body .hx-chip span { animation: hx-pop .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--k) * 90ms + .6s) backwards }
+html[data-theme]:root body .hx-chip { animation: hx-float 4.4s ease-in-out calc(var(--k) * -.8s) infinite }
+@media (prefers-reduced-motion: reduce) { html[data-theme]:root body .hx-chip { animation: none } }

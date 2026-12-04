@@ -13,7 +13,10 @@ export default function HeroField() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let width = 0
     let height = 0
-    let points = []
+    // Grid columns / rows with their wave terms precomputed: sin(a + t) = sin a·cos t + cos a·sin t,
+    // so each frame needs only four trig calls instead of two per dot
+    let cols = []
+    let rows = []
     let frame = 0
     let visible = true
     const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 }
@@ -28,8 +31,10 @@ export default function HeroField() {
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      points = []
-      for (let y = GAP / 2; y < height; y += GAP) for (let x = GAP / 2; x < width; x += GAP) points.push([x, y])
+      cols = []
+      rows = []
+      for (let x = GAP / 2; x < width; x += GAP) cols.push([x, Math.sin(x * 0.011), Math.cos(x * 0.011)])
+      for (let y = GAP / 2; y < height; y += GAP) rows.push([y, Math.cos(y * 0.013), Math.sin(y * 0.013)])
     }
 
     const draw = (time) => {
@@ -37,24 +42,43 @@ export default function HeroField() {
       mouse.y += (mouse.ty - mouse.y) * 0.12
       ctx.clearRect(0, 0, width, height)
       ctx.fillStyle = color
-      for (const [px, py] of points) {
-        const dx = px - mouse.x
+      const st = Math.sin(time * 0.0011)
+      const ct = Math.cos(time * 0.0011)
+      const sv = Math.sin(time * 0.0009)
+      const cv = Math.cos(time * 0.0009)
+      for (const [py, cy, sy] of rows) {
+        const cosRow = cy * cv - sy * sv // cos(py·0.013 + t·0.0009)
         const dy = py - mouse.y
-        const dist = Math.hypot(dx, dy) || 1
-        const force = Math.max(0, 1 - dist / RADIUS)
-        const wave = Math.sin(px * 0.011 + time * 0.0011) * Math.cos(py * 0.013 + time * 0.0009)
-        const x = px + (dx / dist) * force * 18
-        const y = py + (dy / dist) * force * 18 + wave * 2
-        const size = 1.2 + force * 2.2
-        ctx.globalAlpha = Math.min(1, 0.13 + wave * 0.07 + force * 0.75)
-        ctx.fillRect(x - size / 2, y - size / 2, size, size)
+        const rowNear = Math.abs(dy) < RADIUS
+        for (const [px, sx, cx] of cols) {
+          const wave = (sx * ct + cx * st) * cosRow // sin(px·0.011 + t·0.0011) · cos(…)
+          let x = px
+          let y = py + wave * 2
+          let force = 0
+          const dx = px - mouse.x
+          // Only dots inside the pointer's reach need the push math
+          if (rowNear && Math.abs(dx) < RADIUS) {
+            const dist = Math.hypot(dx, dy) || 1
+            force = Math.max(0, 1 - dist / RADIUS)
+            x += (dx / dist) * force * 18
+            y += (dy / dist) * force * 18
+          }
+          const size = 1.2 + force * 2.2
+          ctx.globalAlpha = Math.min(1, 0.13 + wave * 0.07 + force * 0.75)
+          ctx.fillRect(x - size / 2, y - size / 2, size, size)
+        }
       }
       ctx.globalAlpha = 1
     }
 
     // The loop runs only while the hero is on screen; off screen it stops asking for frames at all
+    // While the pointer is still, the slow 2px wave is redrawn every other frame (it looks the same at that pace);
+    // as soon as the pointer moves, every frame is drawn so the ripple stays fluid
+    let odd = false
     const loop = (time) => {
-      draw(time)
+      const settled = Math.abs(mouse.tx - mouse.x) < 0.5 && Math.abs(mouse.ty - mouse.y) < 0.5
+      odd = !odd
+      if (!settled || odd) draw(time)
       frame = visible ? requestAnimationFrame(loop) : 0
     }
 
