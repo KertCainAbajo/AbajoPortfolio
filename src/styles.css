@@ -4344,3 +4344,90 @@ html[data-theme]:root body .hx-chip span { animation: none }
 html[data-theme].reveal-ready:root body .hx-chip span { animation: hx-pop .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--k) * 90ms + .6s) backwards }
 html[data-theme]:root body .hx-chip { animation: hx-float 4.4s ease-in-out calc(var(--k) * -.8s) infinite }
 @media (prefers-reduced-motion: reduce) { html[data-theme]:root body .hx-chip { animation: none } }
+
+/* ===== Project details popup: comic style (ink outlines, hard shadows, accent stickers), kept calm and readable ===== */
+html[data-theme]:root body .pm { background: rgb(8 8 10 / .72) }
+html:root:not([data-theme="dark"]) body .pm { background: rgb(27 27 31 / .55) }
+html[data-theme]:root body .pm-panel { --pc: var(--toon-yellow); padding: 0 32px 32px; border: 3px solid var(--line); border-radius: 26px; box-shadow: 10px 10px 0 var(--drop);
+  background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--line) 9%, transparent) 1px, transparent 1.6px) 0 0 / 22px 22px, var(--card) }
+
+/* Top bar */
+html[data-theme]:root body .pm-top { margin: 0 -32px; padding: 14px 32px; border-bottom: 2.5px solid var(--line); background: var(--card) }
+html[data-theme]:root body .pm-index { padding: 4px 10px; border: 2px solid var(--line); border-radius: 10px; background: var(--card-2); box-shadow: 2px 2px 0 var(--drop); font: 600 12.5px var(--mono); color: var(--text-2) }
+html[data-theme]:root body .pm-index b { color: var(--text) }
+html[data-theme]:root body .pm-top .showcase-badge { border: 2px solid var(--line); background: var(--toon-blue); color: #1b1b1f; box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .pm-icon-btn { width: 42px; height: 42px; border: 2.5px solid var(--line); border-radius: 12px; background: var(--card-2); color: var(--text); box-shadow: 3px 3px 0 var(--drop); transition: transform .15s ease, box-shadow .15s ease, background-color .2s }
+html[data-theme]:root body .pm-icon-btn:hover { background: var(--card-2); color: var(--text); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--drop) }
+html[data-theme]:root body .pm-icon-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--drop) }
+html[data-theme]:root body .pm-close, html[data-theme]:root body .pm-close:hover { background: var(--toon-yellow); color: #1b1b1f }
+
+/* Intro */
+html[data-theme]:root body .pm-hero { gap: 38px; padding: 34px 0 30px }
+html[data-theme]:root body .pm-intro .card-kicker { display: inline-flex; padding: 4px 10px; border: 2px solid var(--line); border-radius: 8px; background: var(--pc); color: #1b1b1f; box-shadow: 2px 2px 0 var(--drop); font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase }
+html[data-theme]:root body .pm-intro h2 { margin: 16px 0 16px; font: 700 clamp(34px, 4vw, 54px)/1.02 var(--display); letter-spacing: -.02em; color: var(--text); background: none; -webkit-text-fill-color: currentColor }
+html[data-theme]:root body .pm-intro h2:after { content: ""; display: block; width: 72px; height: 7px; margin-top: 14px; border: 2px solid var(--line); border-radius: 6px; background: var(--pc); box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .pm-lede { font-size: 16.5px; line-height: 1.7; color: var(--text-2) }
+html[data-theme]:root body .pm-intro .chip { border: 2px solid var(--line); background: var(--card-2); color: var(--text); box-shadow: 2px 2px 0 var(--drop); font-weight: 600 }
+html[data-theme]:root body .pm-live { border: 2.5px solid var(--line); background: var(--toon-green); color: #1b1b1f; box-shadow: 4px 4px 0 var(--drop); transition: transform .15s ease, box-shadow .15s ease }
+html[data-theme]:root body .pm-live:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--drop) }
+html[data-theme]:root body .pm-live:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--drop) }
+html[data-theme]:root body .pm-live .live-dot { background: #1b1b1f }
+
+/* Screen panel: accent-tinted halftone behind the device */
+html[data-theme]:root body .pm-visual { border: 2.5px solid var(--line); border-radius: 22px; box-shadow: 6px 6px 0 var(--drop);
+  background: radial-gradient(circle at 1px 1px, color-mix(in srgb, #1b1b1f 22%, transparent) 1.1px, transparent 1.7px) 0 0 / 14px 14px, color-mix(in srgb, var(--pc) 32%, var(--card-2)) }
+html[data-theme]:root body .pm-glow { display: none }
+html[data-theme]:root body .pm-visual .device { border: 2.5px solid #1b1b1f; box-shadow: 6px 6px 0 #1b1b1f }
+
+/* Quick facts: comic tiles with a coloured tab */
+html[data-theme]:root body .pm-facts { gap: 14px }
+html[data-theme]:root body .pm-facts div { position: relative; padding: 16px 16px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--card-2); box-shadow: 4px 4px 0 var(--drop); overflow: hidden }
+html[data-theme]:root body .pm-facts div:before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; border-bottom: 2px solid var(--line); background: var(--tc, var(--toon-yellow)) }
+html[data-theme]:root body .pm-facts div:nth-child(6n + 2) { --tc: var(--toon-blue) }
+html[data-theme]:root body .pm-facts div:nth-child(6n + 3) { --tc: var(--toon-pink) }
+html[data-theme]:root body .pm-facts div:nth-child(6n + 4) { --tc: var(--toon-green) }
+html[data-theme]:root body .pm-facts div:nth-child(6n + 5) { --tc: var(--toon-purple) }
+html[data-theme]:root body .pm-facts div:nth-child(6n + 6) { --tc: var(--toon-orange) }
+html[data-theme]:root body .pm-facts dt { margin-top: 4px; color: var(--text-3) }
+html[data-theme]:root body .pm-facts dd { font: 600 15px/1.35 var(--body); color: var(--text) }
+
+/* Section titles: a small ink-outlined accent block before the words */
+html[data-theme]:root body .pm-block { padding-top: 38px }
+html[data-theme]:root body .pm-h { gap: 12px; font: 700 23px var(--display); letter-spacing: -.01em; color: var(--text) }
+html[data-theme]:root body .pm-h:before { width: 16px; height: 16px; border: 2px solid var(--line); border-radius: 5px; background: var(--pc); box-shadow: 2px 2px 0 var(--drop); transform: rotate(-8deg) }
+
+/* What it does */
+html[data-theme]:root body .pm-features { gap: 16px }
+html[data-theme]:root body .pm-feature { gap: 8px; padding: 18px 18px 20px; border: 2px solid var(--line); border-radius: 16px; background: var(--card-2); box-shadow: 4px 4px 0 var(--drop); transition: transform .2s ease, box-shadow .2s ease }
+html[data-theme]:root body .pm-feature:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--drop) }
+html[data-theme]:root body .pm-feature-no { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 4px; border: 2px solid var(--line); border-radius: 9px; background: var(--fc, var(--toon-yellow)); color: #1b1b1f; box-shadow: 2px 2px 0 var(--drop); font: 700 12px var(--mono) }
+html[data-theme]:root body .pm-feature:nth-child(4n + 2) { --fc: var(--toon-blue) }
+html[data-theme]:root body .pm-feature:nth-child(4n + 3) { --fc: var(--toon-pink) }
+html[data-theme]:root body .pm-feature:nth-child(4n + 4) { --fc: var(--toon-green) }
+html[data-theme]:root body .pm-feature b { font: 650 16.5px var(--display); color: var(--text) }
+html[data-theme]:root body .pm-feature p { color: var(--text-3) }
+
+/* How it works: numbered steps joined like a comic strip */
+html[data-theme]:root body .pm-flow { gap: 12px }
+html[data-theme]:root body .pm-flow li { position: relative; padding: 7px 16px 7px 7px; border: 2px solid var(--line); border-radius: 999px; background: var(--card-2); box-shadow: 3px 3px 0 var(--drop); color: var(--text) }
+html[data-theme]:root body .pm-flow li span { border: 2px solid var(--line); background: var(--toon-yellow); color: #1b1b1f }
+
+/* Built with */
+html[data-theme]:root body .pm-stack { gap: 16px }
+html[data-theme]:root body .pm-stack-group { border: 2px solid var(--line); border-radius: 16px; background: var(--card-2); box-shadow: 4px 4px 0 var(--drop) }
+html[data-theme]:root body .pm-stack-label { display: inline-block; padding: 3px 8px; border: 2px solid var(--line); border-radius: 7px; background: var(--card); color: var(--text-2) }
+html[data-theme]:root body .pm-tool { border: 2px solid var(--line); background: var(--card); color: var(--text); box-shadow: 2px 2px 0 var(--drop) }
+html[data-theme]:root body .pm-tool-logo { border: 2px solid var(--line); box-shadow: none }
+
+/* Footer steps */
+html[data-theme]:root body .pm-foot { margin-top: 38px; padding-top: 22px; border-top: 2.5px dashed color-mix(in srgb, var(--line) 45%, transparent) }
+html[data-theme]:root body .pm-step { padding: 11px 18px; border: 2.5px solid var(--line); background: var(--card-2); color: var(--text); box-shadow: 4px 4px 0 var(--drop); transition: transform .15s ease, box-shadow .15s ease }
+html[data-theme]:root body .pm-step:last-child { background: var(--toon-yellow); color: #1b1b1f }
+html[data-theme]:root body .pm-step:hover { background: var(--card-2); color: var(--text); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--drop) }
+html[data-theme]:root body .pm-step:last-child:hover { background: var(--toon-yellow); color: #1b1b1f }
+html[data-theme]:root body .pm-step:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--drop) }
+
+@media (max-width: 760px) {
+  html[data-theme]:root body .pm-panel { padding: 0 16px 24px; border: 0; border-radius: 0; box-shadow: none }
+  html[data-theme]:root body .pm-top { margin: 0 -16px; padding: 12px 16px }
+}

@@ -60,7 +60,7 @@ export default function ProjectModal({ project, index, total, visual, onClose, o
 
   return createPortal(
     <div className="pm" data-lenis-prevent onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
-      <div className="pm-panel" ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="pm-title" key={project.number}>
+      <div className="pm-panel" ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="pm-title" key={project.number} style={{ '--pc': project.accent }}>
         <header className="pm-top">
           <span className="pm-index"><b>{no}</b> / {String(total).padStart(2, '0')}</span>
           <span className="showcase-badge">{isMobile ? <Smartphone size={13} /> : <Globe size={13} />}{isMobile ? 'Mobile app' : 'Web app'}</span>
