@@ -104,7 +104,7 @@ function Device({ project }) {
 
 // Project theater: the active project's screen stands centre stage, its neighbours angled to either side
 // in 3D. Drag/swipe the stage (it follows the pointer, then settles on the nearest project), click a side
-// project, use the arrows, the arrow keys or the strip below. Clicking the centre screen opens the details.
+// project, use the arrows or the arrow keys. Clicking the centre screen opens the details.
 // Slide transforms are set inline from one position value per slide, so dragging only moves composited layers.
 const STEP = 0.58 // how far apart neighbours sit, as a fraction of a slide's width
 
@@ -117,7 +117,13 @@ function place(p) {
   }
 }
 
-// First real screen of each walkthrough, used as the rail thumbnail (projects without one show their symbol)
+// Distance from the centre card on a loop, so projects sit on both sides (e.g. the last one is left of the first)
+function loopOff(x, total) {
+  const w = ((x % total) + total) % total
+  return w > total / 2 ? w - total : w
+}
+
+// First real screen of each walkthrough, used as the "Live now" thumbnail (projects without one show their symbol)
 const THUMBS = { crochet: 'crochet-home', pos: 'pos-store', mechanic: 'mechanic-login', gym: 'gym-login', itso: 'itso-home', reflux: 'reflux-login', matako: 'matako-home', pocket: 'pocket-home', pickle: 'pickle-serve' }
 
 export default function ProjectShowcase({ projects }) {
@@ -131,24 +137,7 @@ export default function ProjectShowcase({ projects }) {
   const justDragged = useRef(false)
   const activeRef = useRef(0)
   activeRef.current = active
-  const railRef = useRef(null)
-  const [railProgress, setRailProgress] = useState(0)
-
-  // Keep the selected card in view inside the rail (scrolls the rail only, never the page)
-  useEffect(() => {
-    const rail = railRef.current
-    const card = rail?.children[active]
-    if (!card) return
-    const target = card.offsetLeft - (rail.clientWidth - card.offsetWidth) / 2
-    rail.scrollTo({ left: Math.max(0, target), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-  }, [active])
-  const onRailScroll = useCallback((event) => {
-    const rail = event.currentTarget
-    const max = rail.scrollWidth - rail.clientWidth
-    setRailProgress(max > 0 ? rail.scrollLeft / max : 0)
-  }, [])
-
-  const go = useCallback((i) => setActive(Math.max(0, Math.min(total - 1, i))), [total])
+  const go = useCallback((i) => setActive(((i % total) + total) % total), [total])
 
   // Drag / swipe: the slides follow the pointer (position = index - active - drag), then settle
   useEffect(() => {
@@ -160,10 +149,7 @@ export default function ProjectShowcase({ projects }) {
       frame = 0
       if (!drag) return
       const shift = drag.dx / drag.stepPx
-      // Rubber band past the first / last project
-      const edge = activeRef.current - shift
-      const damped = edge < 0 ? shift + edge * 0.7 : edge > total - 1 ? shift + (edge - (total - 1)) * 0.7 : shift
-      slides().forEach((el, i) => Object.assign(el.style, place(i - activeRef.current + damped)))
+      slides().forEach((el, i) => Object.assign(el.style, place(loopOff(i - activeRef.current + shift, total))))
     }
     const down = (event) => {
       if (event.button !== 0 || event.target.closest('a, button')) return
@@ -196,8 +182,8 @@ export default function ProjectShowcase({ projects }) {
       // Settle on the nearest project; a quick flick of a third of a step is enough to move one
       const shift = dx / stepPx
       const target = Math.abs(shift) < 0.33 ? activeRef.current : activeRef.current - Math.round(shift + Math.sign(shift) * 0.17)
-      const next = Math.max(0, Math.min(total - 1, target))
-      slides().forEach((el, i) => Object.assign(el.style, place(i - next)))
+      const next = ((target % total) + total) % total
+      slides().forEach((el, i) => Object.assign(el.style, place(loopOff(i - next, total))))
       setActive(next)
     }
     const noSelect = (event) => { if (drag?.moved) event.preventDefault() }
@@ -276,7 +262,7 @@ export default function ProjectShowcase({ projects }) {
         <div className="theater-stage" ref={stageRef} aria-roledescription="carousel" aria-label="Projects">
           <span className="theater-spot" aria-hidden="true" />
           {projects.map((p, i) => {
-            const off = i - active
+            const off = loopOff(i - active, total)
             return (
               <div className="slide" key={p.number} data-pos={off === 0 ? '0' : off < 0 ? '-' : '+'} style={{ ...place(off), '--pc': p.accent }}
                 aria-hidden={off !== 0} onClick={() => { if (justDragged.current) return; if (off === 0) setOpen(i); else go(i) }}>
@@ -289,8 +275,8 @@ export default function ProjectShowcase({ projects }) {
               </div>
             )
           })}
-          <button type="button" className="theater-arrow prev" onClick={() => go(active - 1)} disabled={active === 0} aria-label="Previous project"><ArrowLeft size={20} /></button>
-          <button type="button" className="theater-arrow next" onClick={() => go(active + 1)} disabled={active === total - 1} aria-label="Next project"><ArrowRight size={20} /></button>
+          <button type="button" className="theater-arrow prev" onClick={() => go(active - 1)} aria-label="Previous project"><ArrowLeft size={20} /></button>
+          <button type="button" className="theater-arrow next" onClick={() => go(active + 1)} aria-label="Next project"><ArrowRight size={20} /></button>
           <span className="theater-hint" aria-hidden="true"><MousePointer2 size={13} /> Drag to explore</span>
         </div>
 
@@ -336,28 +322,6 @@ export default function ProjectShowcase({ projects }) {
           </div>
         </div>
 
-        <div className="theater-rail-wrap">
-          <div className="theater-rail-head">
-            <span className="sc-label">All projects</span>
-            <span className="rail-count"><b>{no(active)}</b> of {no(total - 1)}</span>
-          </div>
-          <div className="theater-strip theater-rail" role="tablist" aria-label="Choose a project" ref={railRef} onScroll={onRailScroll}>
-            {projects.map((p, i) => (
-              <button type="button" role="tab" aria-selected={i === active} className="strip-item rail-card" data-on={i === active || undefined} key={p.number} style={{ '--pc': p.accent }} onClick={() => go(i)}>
-                <span className="rail-thumb" data-mobile={p.platform === 'mobile' || undefined}>
-                  {THUMBS[p.demo] ? <img src={`/assets/projects/${THUMBS[p.demo]}.webp`} alt="" loading="lazy" decoding="async" draggable="false" /> : <i>{p.symbol}</i>}
-                  {p.live && <span className="rail-live"><span className="live-dot" /> Live</span>}
-                </span>
-                <span className="rail-text">
-                  <span className="strip-no">{no(i)} · {p.platform === 'mobile' ? 'Mobile' : 'Web'}</span>
-                  <b>{p.title}</b>
-                  <small>{p.category}</small>
-                </span>
-              </button>
-            ))}
-          </div>
-          <span className="rail-progress" aria-hidden="true"><i style={{ transform: `scaleX(${Math.max(0.08, railProgress)})` }} /></span>
-        </div>
       </div>
 
       {open !== null && (

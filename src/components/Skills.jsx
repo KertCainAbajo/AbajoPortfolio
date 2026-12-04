@@ -9,10 +9,10 @@ function Scene({ index }) {
     case 0: return (
       <div className="sc sx-web">
         <div className="sx-window">
-          <div className="sx-bar"><span className="sx-dots"><i /><i /><i /></span><span className="sx-url">rpic.app/requests</span></div>
+          <div className="sx-bar"><span className="sx-dots"><i /><i /><i /></span><span className="sx-url">itso.app/requests</span></div>
           <div className="sx-split">
             <div className="sx-side">
-              <b>RPIC</b>
+              <b>ITSO</b>
               {['Dashboard', 'Requests', 'Schedule', 'Reports'].map((t, k) => <span key={t} className={k === 1 ? 'on' : ''} style={{ '--k': k }}>{t}</span>)}
             </div>
             <div className="sx-app">
@@ -36,7 +36,7 @@ function Scene({ index }) {
             ))}
             <div className="sx-nav"><i className="on" /><i /><i /><i /></div>
           </div>
-          <div className="sx-toast"><b>TechSustain</b>You saved 3 plastic cups this week!</div>
+          <div className="sx-toast"><b>Daily habits</b>You saved 3 plastic cups this week!</div>
         </div>
       </div>
     )

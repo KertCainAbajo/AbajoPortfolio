@@ -222,8 +222,6 @@ const projects = [
         ['Hosting', [['GitHub Pages', siGithubpages]]],
       ],
     }, mock: 'scan', url: '', title: 'Pickle Rally', category: 'Browser pickleball game', symbol: '●', description: 'A pickleball game for the browser, played to official rules, with computer players, practice drills, tournaments and online play.', tags: ['Browser game', '3D', 'Online play'] },
-  { platform: 'web', number: 2, accent: '#6366f1', mock: 'calendar', url: 'RPIC · Defense schedule', title: 'RPIC Research Management System', category: 'Research management', symbol: 'R/', description: 'Keeps research papers, defense schedules, files, and publications in one place, so nothing gets lost along the way.', tags: ['Research', 'Scheduling', 'Data organization'] },
-  { platform: 'mobile', number: 6, accent: '#10b981', mock: 'habit', url: '', details: { stack: [['Mobile app', [['Flutter', siFlutter], ['Dart', siDart]]]] }, title: 'TechSustain', category: 'Flutter app', symbol: '↗', description: 'A Flutter app that helps people build small eco-friendly habits, with simple tips and a personal tracker.', tags: ['Flutter', 'Sustainability', 'Habit tracking'] },
 
 ]
 

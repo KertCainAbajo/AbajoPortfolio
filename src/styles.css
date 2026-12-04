@@ -4266,7 +4266,7 @@ html[data-theme]:root body .hx-loc { display: inline-flex; align-items: center; 
   html[data-theme]:root body .hx-chip.t4, html[data-theme]:root body .hx-chip.t5 { display: none }
   html[data-theme]:root body .hx-chip span { padding: 4px 9px 4px 7px; font-size: 11.5px }
   html[data-theme]:root body .hx-btn { height: 46px; padding: 0 16px; font-size: 14.5px }
-  html[data-theme]:root body .hx-ask { grid-template-columns: 1fr; gap: 12px }
+  html[data-theme]:root body .hx-ask { grid-template-columns: minmax(0, 1fr); gap: 12px }
   html[data-theme]:root body .hx-bubble:before { left: 18px; top: -11px; bottom: auto; transform: rotate(135deg) }
   html[data-theme]:root body .hx-tagline { letter-spacing: .2em; font-size: 12px }
   html[data-theme]:root body .hx-foot { flex-wrap: wrap; justify-content: center }
@@ -4307,3 +4307,30 @@ html[data-theme]:root body .statement-track i.st-star svg { width: 58%; height: 
 @keyframes st-float { 0%, 100% { transform: translateY(0) rotate(-6deg) } 50% { transform: translateY(-.06em) rotate(-2deg) } }
 @keyframes st-float-b { 0%, 100% { transform: translateY(0) rotate(6deg) } 50% { transform: translateY(-.06em) rotate(2deg) } }
 @media (prefers-reduced-motion: reduce) { html[data-theme]:root body .statement-track i.st-star { animation: none } }
+
+/* ===== Responsive pass: phones (320–430) and tablets / iPads (768–1180) ===== */
+/* Contact: two columns only when there is room; columns may shrink instead of pushing the form out of the card */
+html[data-theme]:root body .contact-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) }
+@media (max-width: 960px) { html[data-theme]:root body .contact-grid { grid-template-columns: minmax(0, 1fr) } }
+html[data-theme]:root body .contact-form, html[data-theme]:root body .contact-info { min-width: 0 }
+
+/* GitHub: panels and feed shrink with the card, long commit messages wrap on small screens */
+html[data-theme]:root body .gh-panels { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) }
+@media (max-width: 1100px) { html[data-theme]:root body .gh-panels { grid-template-columns: minmax(0, 1fr) } }
+html[data-theme]:root body .gh-feed li { min-width: 0 }
+@media (max-width: 560px) {
+  html[data-theme]:root body .gh-feed-text b { white-space: normal; overflow-wrap: anywhere }
+  html[data-theme]:root body .gh-sticker span { white-space: normal; line-height: 1.2 }
+}
+
+/* Sidebar on tablets: the subtitle shortens with "…" instead of being cut */
+html[data-theme]:root body .brand-copy small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+
+/* Intro name on phones: sized to the screen so "Abajo" and its marker never get cut */
+@media (max-width: 560px) {
+  html[data-theme]:root body .hx-name { font-size: clamp(32px, 11.2vw, 46px) }
+}
+/* Smallest phones (≤360): the intro badge stays on one line */
+@media (max-width: 360px) {
+  html[data-theme]:root body .hx-badge { font-size: 11px; gap: 5px; padding-inline: 10px; white-space: nowrap }
+}
