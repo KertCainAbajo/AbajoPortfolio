@@ -4431,3 +4431,17 @@ html[data-theme]:root body .pm-step:active { transform: translate(4px, 4px); box
   html[data-theme]:root body .pm-panel { padding: 0 16px 24px; border: 0; border-radius: 0; box-shadow: none }
   html[data-theme]:root body .pm-top { margin: 0 -16px; padding: 12px 16px }
 }
+
+/* Very narrow windows (e.g. DevTools docked beside the page): no fixed 320px floor, the page shrinks with the window */
+html[data-theme]:root body { min-width: 0 }
+/* The custom cursor only belongs to mouse/trackpad screens; on touch (or a phone preview) the normal cursor returns */
+@media (hover: none), (pointer: coarse) {
+  html.has-cursor .cursor-dot, html.has-cursor .cursor-ring { display: none }
+  html.has-cursor, html.has-cursor * { cursor: auto !important }
+}
+/* Extra-narrow screens (under 340px): long words wrap instead of being cut */
+@media (max-width: 340px) {
+  html[data-theme]:root body .hx-badge { white-space: normal; flex-wrap: wrap; row-gap: 2px }
+  html[data-theme]:root body .contact-details a { min-width: 0; overflow-wrap: anywhere }
+  html[data-theme]:root body .gh-toon h3, html[data-theme]:root body .gh-who, html[data-theme]:root body .gh-who * { min-width: 0; overflow-wrap: anywhere }
+}
